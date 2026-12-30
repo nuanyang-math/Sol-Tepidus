@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="506" viewBox="0 0 900 506">
+<rect width="900" height="506" fill="#d9eee5"/>
+<path d="M-60 438Q451 422 523 166T843 213Q879 282 940 300" stroke="#49736b" fill="none" stroke-width="6" stroke-dasharray="9 14"/><g transform="translate(655 272) rotate(-30)" fill="#112e29" stroke="#112e29"><path d="M-24 -15l-12-59-56-26M-25 15l-11 59-56 26M-9-12l26-83h53M-9 12l26 83h53M14 -23l47-37 47 6M14 23l47 37 47-6M77 -22L120-72M77 22l43 50" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-86" rx="58" ry="47"/><circle r="31"/><circle cx="67" r="39"/><circle cx="83" cy="-16" r="5" fill="white"/><circle cx="83" cy="16" r="5" fill="white"/></g><rect x="802" y="326" width="70" height="70" fill="#ffad16" rx="9" transform="rotate(20 837 361)" />
+<g fill="#163c36" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" font-weight="900"><text x="54" y="256" font-size="60" stroke="#163c36" stroke-width="1.1">蚁步之遥</text>
+<text x="58" y="303" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">ANT STEP</text></g></svg>

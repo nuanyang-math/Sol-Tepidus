@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#f8f8f6">
+ <title>Sol-Tepidus · 游戏与网站</title>
+ <meta name="description" content="Sol-Tepidus 的个人作品。在线玩《符码·沉灯地底》《课间推理社》等 12 款游戏，访问数学图志和心鉴 Sym Gen。">
+ <meta property="og:title" content="Sol-Tepidus · 游戏与网站">
+ <meta property="og:image" content="https://nuanyang-math.github.io/Sol-Tepidus/sigil.webp">
+ <link rel="icon" href="sun.svg" type="image/svg+xml">
+ <link rel="preload" href="brand.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="style.css">
+ <script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.3a2 2 0 0 1 3-1.7l13 7.7a2 2 0 0 1 0 3.4L8 21.4a2 2 0 0 1-3-1.7Z"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><g stroke="none" fill="currentColor"><rect x="2" y="2" width="8.6" height="8.6" rx="1.8"/><rect x="13.4" y="2" width="8.6" height="8.6" rx="1.8"/><rect x="2" y="13.4" width="8.6" height="8.6" rx="1.8"/><rect x="13.4" y="13.4" width="8.6" height="8.6" rx="1.8"/></g></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><path stroke-width="2.6" d="M3 5h1m5 0h12M3 12h1m5 0h12M3 19h1m5 0h12"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6M7 10l-3 3a5 5 0 0 0 7 7l3-3m-4-10 3-3a5 5 0 0 1 7 7l-3 3"/></symbol>
+ <symbol id="i-wide" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></symbol>
+</svg>
+<div class="shell" id="home">
+<header>
+ <h1><a href="./" class="brand"><img width="40" height="40" src="sun.svg" alt="">Sol-Tepidus</a></h1>
+ <nav aria-label="个人主页">
+ <a href="https://github.com/nuanyang-math" target="_blank" rel="noopener">GitHub<svg class="ico"><use href="#i-arrow"/></svg></a>
+ <a href="https://www.taptap.cn/developer/531353" target="_blank" rel="noopener">TapTap<svg class="ico"><use href="#i-arrow"/></svg></a>
+ <a href="https://xhslink.cn/o/6fejQWcufd5" target="_blank" rel="noopener">小红书<svg class="ico"><use href="#i-arrow"/></svg></a>
+ </nav>
+</header>
+<main>
+ <div class="toolbar">
+  <div class="filters" role="group" aria-label="按作品类型筛选">
+    <button data-filter="all" aria-pressed="true">全部作品<sup>14</sup></button>
+    <button data-filter="game" aria-pressed="false">游戏<sup>12</sup></button>
+    <button data-filter="site" aria-pressed="false">网站<sup>2</sup></button>
+  </div>
+  <div class="tools">
+   <label class="search"><svg class="ico"><use href="#i-search"/></svg><input type="search" id="q" placeholder="搜索作品" autocomplete="off" aria-label="搜索作品"></label>
+   <div class="mode" role="group" aria-label="浏览方式">
+    <button data-view="grid" title="封面视图" aria-label="封面视图" aria-pressed="true"><svg class="ico"><use href="#i-grid"/></svg></button>
+    <button data-view="list" title="链接列表" aria-label="链接列表" aria-pressed="false"><svg class="ico"><use href="#i-list"/></svg></button>
+   </div>
+  </div>
+ </div>
+ <div id="items" class="grid">
+<article class="entry major sigil" data-kind="game" data-id="sigil">
+ <a class="poster" href="?play=sigil"  aria-label="符码 · 沉灯地底，开始游戏">
+   <img src="sigil.webp" alt="" fetchpriority="high" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="?play=sigil" >符码 · 沉灯地底</a></h2><a class="go" href="?play=sigil"  aria-label="符码 · 沉灯地底，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <p class="description">连接法术节点，探索六片地下区域。</p>
+  <a class="url" href="?play=sigil">https://nuanyang-math.github.io/Sol-Tepidus/?play=sigil</a>
+  <div class="extra"><span>键鼠 · 149 MB</span><a class="more" href="https://www.taptap.cn/app/1235483" target="_blank" rel="noopener">TapTap 预约<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+ </div>
+</article>
+<article class="entry major atlas" data-kind="site" data-id="atlas">
+ <a class="poster" href="https://nuanyang-math.github.io/math-atlas/" target="_blank" rel="noopener" aria-label="数学图志，访问网站">
+   <img src="atlas.webp" alt="" fetchpriority="high" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>访问网站</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="https://nuanyang-math.github.io/math-atlas/" target="_blank" rel="noopener">数学图志</a></h2><a class="go" href="https://nuanyang-math.github.io/math-atlas/" target="_blank" rel="noopener" aria-label="数学图志，访问网站"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span>访问网站</span></a></div>
+  <p class="description">从小学到本科，沿星图探索数学。</p>
+  <a class="url" href="https://nuanyang-math.github.io/math-atlas/" target="_blank" rel="noopener">https://nuanyang-math.github.io/math-atlas/</a>
+  <div class="extra"><span>网站</span><a class="more" href="https://nuanyang-math.github.io/math-atlas/labs.html" target="_blank" rel="noopener">实验室<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="more" href="https://nuanyang-math.github.io/math-atlas/universe.html" target="_blank" rel="noopener">星图<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+ </div>
+</article>
+<article class="entry  club" data-kind="game" data-id="club">
+ <a class="poster" href="?play=club"  aria-label="课间推理社，开始游戏">
+   <img src="club-banner.webp" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="?play=club" >课间推理社</a></h2><a class="go" href="?play=club"  aria-label="课间推理社，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <p class="description">从同学的证词里找出说谎的人。</p>
+  <a class="url" href="?play=club">https://nuanyang-math.github.io/Sol-Tepidus/?play=club</a>
+  <div class="extra"><span>逻辑推理</span><a class="more" href="https://www.taptap.cn/app/1130039" target="_blank" rel="noopener">TapTap 测试<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+ </div>
+</article>
+<article class="entry  night" data-kind="game" data-id="night">
+ <a class="poster" href="?play=night"  aria-label="暮灯便利店，开始游戏">
+   <img src="night-banner.webp" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="?play=night" >暮灯便利店</a></h2><a class="go" href="?play=night"  aria-label="暮灯便利店，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <p class="description">白天备餐卖货，夜里用收入守住店门。</p>
+  <a class="url" href="?play=night">https://nuanyang-math.github.io/Sol-Tepidus/?play=night</a>
+  <div class="extra"><span>模拟经营</span></div>
+ </div>
+</article>
+<article class="entry  popcorn" data-kind="game" data-id="popcorn">
+ <a class="poster" href="?play=popcorn"  aria-label="寰宇爆米花，开始游戏">
+   <img src="popcorn-banner.webp" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="?play=popcorn" >寰宇爆米花</a></h2><a class="go" href="?play=popcorn"  aria-label="寰宇爆米花，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <p class="description">滑动热锅，把玉米爆成一片星海。</p>
+  <a class="url" href="?play=popcorn">https://nuanyang-math.github.io/Sol-Tepidus/?play=popcorn</a>
+  <div class="extra"><span>增量休闲</span></div>
+ </div>
+</article>
+<article class="entry  tide" data-kind="game" data-id="tide">
+ <a class="poster" href="?play=tide"  aria-label="星潮天平，开始游戏">
+   <img src="tide-banner.webp" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="?play=tide" >星潮天平</a></h2><a class="go" href="?play=tide"  aria-label="星潮天平，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <p class="description">摆下方块消行，别让天平翻倒。</p>
+  <a class="url" href="?play=tide">https://nuanyang-math.github.io/Sol-Tepidus/?play=tide</a>
+  <div class="extra"><span>物理解谜</span></div>
+ </div>
+</article>
+<article class="entry  store" data-kind="game" data-id="store">
+ <a class="poster" href="?play=store"  aria-label="开店有方，开始游戏">
+   <img src="store-banner.webp" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="?play=store" >开店有方</a></h2><a class="go" href="?play=store"  aria-label="开店有方，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <p class="description">划分区域，给顾客留出一条好逛的路。</p>
+  <a class="url" href="?play=store">https://nuanyang-math.github.io/Sol-Tepidus/?play=store</a>
+  <div class="extra"><span>空间规划</span></div>
+ </div>
+</article>
+<article class="entry  forge" data-kind="game" data-id="forge">
+ <a class="poster" href="?play=forge"  aria-label="天工铸剑，开始游戏">
+   <img src="forge-banner.webp" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="?play=forge" >天工铸剑</a></h2><a class="go" href="?play=forge"  aria-label="天工铸剑，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <p class="description">掌握落锤时机，打造自己的神兵。</p>
+  <a class="url" href="?play=forge">https://nuanyang-math.github.io/Sol-Tepidus/?play=forge</a>
+  <div class="extra"><span>武器锻造</span></div>
+ </div>
+</article>
+<article class="entry  inn" data-kind="game" data-id="inn">
+ <a class="poster" href="?play=inn"  aria-label="山岚汤宿，开始游戏">
+   <img src="inn-banner.webp" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="?play=inn" >山岚汤宿</a></h2><a class="go" href="?play=inn"  aria-label="山岚汤宿，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <p class="description">在雪山脚下建一间温泉旅馆。</p>
+  <a class="url" href="?play=inn">https://nuanyang-math.github.io/Sol-Tepidus/?play=inn</a>
+  <div class="extra"><span>模拟经营</span></div>
+ </div>
+</article>
+<article class="entry  problab" data-kind="game" data-id="problab">
+ <a class="poster" href="?play=problab"  aria-label="概率怪奇研究所，开始游戏">
+   <img src="problab-banner.svg" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="?play=problab" >概率怪奇研究所</a></h2><a class="go" href="?play=problab"  aria-label="概率怪奇研究所，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <p class="description">用 160 道实验题挑战概率直觉。</p>
+  <a class="url" href="?play=problab">https://nuanyang-math.github.io/Sol-Tepidus/?play=problab</a>
+  <div class="extra"><span>互动数学</span></div>
+ </div>
+</article>
+<article class="entry  erase" data-kind="game" data-id="erase">
+ <a class="poster" href="?play=erase"  aria-label="删除整个世界，开始游戏">
+   <img src="erase-banner.webp" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="?play=erase" >删除整个世界</a></h2><a class="go" href="?play=erase"  aria-label="删除整个世界，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <p class="description">从一张试卷开始，擦掉整个世界。</p>
+  <a class="url" href="?play=erase">https://nuanyang-math.github.io/Sol-Tepidus/?play=erase</a>
+  <div class="extra"><span>增量休闲</span></div>
+ </div>
+</article>
+<article class="entry  ant" data-kind="game" data-id="ant">
+ <a class="poster" href="?play=ant"  aria-label="蚁步之遥，开始游戏">
+   <img src="ant-banner.svg" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="?play=ant" >蚁步之遥</a></h2><a class="go" href="?play=ant"  aria-label="蚁步之遥，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <p class="description">调换路径的接缝，让蚂蚁找到方糖。</p>
+  <a class="url" href="?play=ant">https://nuanyang-math.github.io/Sol-Tepidus/?play=ant</a>
+  <div class="extra"><span>空间解谜</span></div>
+ </div>
+</article>
+<article class="entry  seam" data-kind="game" data-id="seam">
+ <a class="poster" href="?play=seam"  aria-label="维度织造者，开始游戏">
+   <img src="seam-banner.svg" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="?play=seam" >维度织造者</a></h2><a class="go" href="?play=seam"  aria-label="维度织造者，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <p class="description">剪开线段，翻转纸片，让光穿过空间。</p>
+  <a class="url" href="?play=seam">https://nuanyang-math.github.io/Sol-Tepidus/?play=seam</a>
+  <div class="extra"><span>几何解谜</span></div>
+ </div>
+</article>
+<article class="entry  symgen" data-kind="site" data-id="symgen">
+ <a class="poster" href="https://miracleqihe.github.io/symgene/" target="_blank" rel="noopener" aria-label="心鉴 Sym Gen，访问网站">
+   <img src="symgen-banner.svg" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>访问网站</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="https://miracleqihe.github.io/symgene/" target="_blank" rel="noopener">心鉴 Sym Gen</a></h2><a class="go" href="https://miracleqihe.github.io/symgene/" target="_blank" rel="noopener" aria-label="心鉴 Sym Gen，访问网站"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span>访问网站</span></a></div>
+  <p class="description">心理健康科普网站，我负责前沿综述模块。</p>
+  <a class="url" href="https://miracleqihe.github.io/symgene/" target="_blank" rel="noopener">https://miracleqihe.github.io/symgene/</a>
+  <div class="extra"><span>协作项目</span><a class="more" href="https://github.com/nuanyang-math/symgene" target="_blank" rel="noopener">项目仓库<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+ </div>
+</article>
+ </div>
+ <div role="status" id="empty" hidden>没有匹配的作品。<button>显示全部</button></div>
+</main>
+<footer><small>© Sol-Tepidus</small><a href="credits.txt" target="_blank" rel="noopener">作品与素材署名</a></footer>
+</div>
+<div id="player" hidden>
+ <div class="gamebar">
+  <a href="./" id="return"><svg class="ico"><use href="#i-back"/></svg>作品集</a>
+  <strong id="now"></strong>
+  <div>
+   <button id="copy" title="复制游戏链接" aria-label="复制游戏链接"><svg class="ico"><use href="#i-link"/></svg></button>
+   <button id="full" title="全屏" aria-label="全屏"><svg class="ico"><use href="#i-wide"/></svg></button>
+  </div>
+ </div>
+ <div id="stage"></div>
+ <div id="message" role="status" hidden></div>
+</div>
+</body>
+</html>
