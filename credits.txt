@@ -1,8 +1,25 @@
 Sol-Tepidus 游戏库 · 作品与素材署名
 
-本站提供网页版游戏。下列声明中提及的 Windows 独立版及平台组件只用于说明作品来源。网页使用单线程 Godot Web 模板，未附带 Windows 运行库或平台 SDK。
+本站提供网页版游戏。下列声明中提及的 Windows 独立版及平台组件只用于说明作品来源。《符码》使用单线程 Godot Web 模板，《塔罗 · 黄金黎明》使用 Unity Web 构建。本站未附带 Windows 运行库或平台 SDK。
 
 网页游戏素材取自各自的发行版和个人项目，保留原有许可和署名。
+
+《塔罗 · 黄金黎明》网页版使用 Noto Serif SC 字体子集。© 2017-2023 Adobe (http://www.adobe.com/). 完整 SIL OFL 1.1 见下文。
+
+Noto Sans SC & Noto Serif SC (Subsetted Static Instances)
+Copyright 2014-2023 Adobe / Google LLC.
+
+These font files (NotoSansSC-Sub.ttf, NotoSerifSC-Sub.ttf) are subsetted static
+weight instances generated from Google Noto Sans SC & Noto Serif SC Variable
+Fonts, licensed under the SIL Open Font License, Version 1.1:
+
+https://scripts.sil.org/OFL
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+the Font Software, to use, study, copy, merge, embed, modify, redistribute, and
+sell modified and unmodified copies of the Font Software, subject to the
+conditions of the SIL Open Font License, Version 1.1.
+
 
 -------------------- barlow-OFL.txt --------------------
 

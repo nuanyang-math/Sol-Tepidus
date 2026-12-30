@@ -4,7 +4,7 @@
   const query = new URLSearchParams(location.search);
   const key = query.get('game');
   const data = window.packs;
-  const native = ['sigil','seam','ant'].includes(key);
+  const native = key==='sigil';
   const text = document.getElementById('message');
   const note = document.getElementById('note');
   const bar = document.getElementById('progress');
@@ -13,11 +13,17 @@
   const fail = e => {
     console.error(e);
     text.textContent='游戏未能启动';
-    note.textContent=e.message || String(e);
+    note.textContent=e?.message || String(e);
     bar.hidden=true;
     wait.querySelector('button').hidden=false;
+    wait.querySelector('a').hidden=false;
   };
-  if(!Object.hasOwn(data,key) || key==='godot') return fail(Error('找不到游戏，请从游戏库重新选择。'));
+  if(!Object.hasOwn(data,key) || key==='godot') {
+    text.textContent='这个游戏链接已经失效';
+    bar.hidden=true;
+    wait.querySelector('a').hidden=false;
+    return;
+  }
   const decoder = new TextDecoder();
   const parts = native ? [...data.godot,...data[key]] : data[key];
   const size = parts.reduce((n,p)=>n+p[1],0);
@@ -73,6 +79,35 @@
       el.src=src;document.head.append(el);
     });
   }
+  async function goldenDawn(){
+    if(!window.WebAssembly||!window.WebGL2RenderingContext)throw Error('《塔罗》需要 WebGL 2 和 WebAssembly。请使用电脑浏览器打开。');
+    canvas.style.cssText='width:100%;height:100%;display:block;touch-action:none';
+    wait.style.zIndex='2';
+    const heading='《塔罗 · 黄金黎明》';
+    const load=unpack(data.tarot.filter(p=>p[0].startsWith('tarot-d')));
+    const code=unpack(data.tarot.filter(p=>p[0].startsWith('tarot-w')));
+    const [dataUrl,codeUrl]=await Promise.all([
+      load.then(a=>URL.createObjectURL(new Blob([a],{type:'application/octet-stream'}))),
+      code.then(a=>URL.createObjectURL(new Blob([a],{type:'application/wasm'}))),
+      script('dawn.loader.js')
+    ]);
+    try{
+      const config={
+        dataUrl,codeUrl,frameworkUrl:'dawn.framework.js',streamingAssetsUrl:'StreamingAssets',
+        productName:'Golden Dawn',companyName:'Sol-Tepidus',productVersion:'3.0.0',
+        devicePixelRatio:Math.max(.7,Math.min(2,window.devicePixelRatio,2000/Math.max(1,innerWidth))),
+        showBanner:(message,level)=>{if(level==='error')fail(Error(message));else console.warn(message)}
+      };
+      await createUnityInstance(canvas,config,progress=>{
+        bar.max=100;bar.value=100*progress;text.textContent='正在布置牌桌';
+        note.textContent=heading+'  ·  '+Math.floor(progress*100)+'%';
+      });
+      wait.remove();canvas.focus();submitReady();
+    }finally{
+      URL.revokeObjectURL(dataUrl);URL.revokeObjectURL(codeUrl);
+    }
+  }
+
   async function godot() {
     await script('play.js');
     const missing=Engine.getMissingFeatures({threads:false});
@@ -138,7 +173,8 @@
   }
   try{
     if(typeof DecompressionStream==='undefined')throw Error('请使用支持解压功能的新版 Chrome、Edge、Firefox 或 Safari。');
-    if(native)await godot();
+    if(key==='tarot')await goldenDawn();
+    else if(native)await godot();
     else web(await unpack(data[key]));
   }catch(err){fail(err)}
 })();

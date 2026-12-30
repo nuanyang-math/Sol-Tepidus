@@ -1,19 +1,18 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="lobbyMode">
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
  <meta name="theme-color" content="#0c0c0d">
- <title>Sol-Tepidus · 游戏与网站</title>
- <meta name="description" content="Sol-Tepidus 的个人作品。在线玩《符码·沉灯地底》《课间推理社》等 12 款游戏，访问数学图志和心鉴 Sym Gen。">
- <meta property="og:title" content="Sol-Tepidus · 游戏与网站">
+ <title>Sol-Tepidus · 个人主页</title>
+ <meta name="description" content="Sol-Tepidus 的作品和玩家档案。《符码》《塔罗》、开发中的《ROOT：//WORLD》（暂定名）、9 款在线小游戏，以及数学图志和心鉴 Sym Gen。">
+ <meta property="og:title" content="Sol-Tepidus · 个人主页">
  <meta property="og:image" content="https://nuanyang-math.github.io/Sol-Tepidus/sigil.webp">
  <link rel="icon" href="sun.svg" type="image/svg+xml">
  <link rel="preload" href="brand.woff2" as="font" type="font/woff2" crossorigin>
- <link rel="preload" href="type.woff2" as="font" type="font/woff2" crossorigin>
- <link rel="preload" href="depths.webp" as="image">
- <link rel="stylesheet" href="style.css?v=archive3">
- <script defer src="app.js?v=archive3"></script>
+ <link rel="preload" href="type.woff2?v=studio" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="style.css?v=studio">
+ <script defer src="app.js?v=studio"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -34,29 +33,238 @@
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0 15 8 23 6 18 13 23 19 15 17 12 24 9 17 1 19 6 13 1 6 9 8Z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M2 10 12 2l10 8v2h-3v9h-5v-7h-4v7H5v-9H2Z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.45 21.45c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.7-1.3-3.7-1.3-.5-1.28-1.23-1.62-1.23-1.62-1-.7.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.7 2.57 1.2 3.22.92.1-.71.38-1.2.7-1.47-2.44-.27-5.01-1.22-5.01-5.44 0-1.21.43-2.2 1.14-2.97-.11-.28-.49-1.41.11-2.92 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.52 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.51.22 2.64.11 2.92a4.26 4.26 0 0 1 1.14 2.97c0 4.23-2.58 5.16-5.03 5.43.4.35.75 1.02.75 2.06v3c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/></symbol>
+<symbol id="i-atlas" viewBox="0 0 28 28">
+ <ellipse cx="14" cy="14" rx="13" ry="5.6" transform="rotate(-34 14 14)"/>
+ <ellipse cx="14" cy="14" rx="13" ry="5.6" transform="rotate(34 14 14)"/>
+ <circle cx="14" cy="14" r="2.6" fill="currentColor" stroke="none"/><path d="M15 3h5m-2.5-2.5v5"/>
+</symbol>
+<symbol id="i-mind" viewBox="0 0 28 28">
+ <ellipse cx="14" cy="14" rx="5.8" ry="12.6" transform="rotate(45 14 14)"/>
+ <ellipse cx="14" cy="14" rx="5.8" ry="12.6" transform="rotate(-45 14 14)"/>
+ <ellipse cx="14" cy="14" rx="5.8" ry="12.6"/>
+ <ellipse cx="14" cy="14" rx="12.6" ry="5.8"/>
+ <circle cx="14" cy="14" r="2.6" fill="currentColor" stroke="none"/>
+</symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19" stroke-width="3.5"/></symbol>
 </svg>
-<div id="home">
-<div class="mural" aria-hidden="true"><div>ST<span>◈</span>SO<b>L</b></div><div class="stamp">SOL TEPIDUS<i>PORTFOLIO</i><b>ST</b></div><div>ST ∞ △</div></div>
+<div id="home" class="onLanding">
+<div class="mural" aria-hidden="true"><div class="lane huge first"><div class="repeat"><b>ST</b><span>◈</span><b>SOL</b></div><div class="repeat"><b>ST</b><span>◈</span><b>SOL</b></div><div class="repeat"><b>ST</b><span>◈</span><b>SOL</b></div></div><div class="lane stamp"><div class="repeat">SOL TEPIDUS<i>PORTFOLIO</i><b>ST</b></div><div class="repeat">SOL TEPIDUS<i>PORTFOLIO</i><b>ST</b></div><div class="repeat">SOL TEPIDUS<i>PORTFOLIO</i><b>ST</b></div></div><div class="lane huge last"><div class="repeat"><b>ST</b> ∞ △</div><div class="repeat"><b>ST</b> ∞ △</div><div class="repeat"><b>ST</b> ∞ △</div></div></div>
 <header>
- <h1><a href="./" class="brand" aria-label="Sol-Tepidus 主页"><span><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></span>Sol-Tepidus</a></h1>
+ <div class="homeTools"><h1><a href="#top" class="brand" aria-label="Sol-Tepidus 主页" title="返回个人主页"><span><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></span><b id="brandName">Sol-Tepidus</b></a></h1>
+ <button type="button" id="motionButton" aria-label="暂停背景滚动" title="暂停背景滚动">
+  <svg class="ico pause" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+  <svg class="ico resume" aria-hidden="true"><use href="#i-play"/></svg>
+ </button>
+ </div>
  <nav aria-label="个人主页">
   <a class="xhs" href="https://www.xiaohongshu.com/user/profile/5d123eb50000000016019fd2" target="_blank" rel="noopener">小红书主页<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   <a class="tap" href="https://www.taptap.cn/developer/531353" target="_blank" rel="noopener" aria-label="TapTap 开发者主页">TapTap</a>
   <a class="git" href="https://github.com/nuanyang-math" target="_blank" rel="noopener" aria-label="GitHub 主页" title="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg></a>
  </nav>
 </header>
-<main id="focus">
+<main id="landing" aria-label="Sol-Tepidus 个人主页">
+ <div id="top" class="intro">
+  <div class="set" aria-hidden="true">
+    <div class="celluloid"><div class="lane printed"><div class="repeat"><b>◉</b><i></i><b>SOL-TEPIDUS</b><em></em><b>ST</b></div><div class="repeat"><b>◉</b><i></i><b>SOL-TEPIDUS</b><em></em><b>ST</b></div><div class="repeat"><b>◉</b><i></i><b>SOL-TEPIDUS</b><em></em><b>ST</b></div></div></div>
+    <div class="grain"></div>
+  </div>
+  <div class="lobby">
+    <div class="destination">
+      <div class="logotype">
+        <div class="flag"><b>个人作品集</b><i>PORTFOLIO</i><em></em></div>
+        <h2>Sol<span>-</span>Tepidus</h2>
+        <svg class="undersign" viewBox="0 0 510 27" preserveAspectRatio="none" aria-hidden="true">
+          <path d="m3 19 458-17-18 15L71 15l12 8Z" fill="#f9e211"/><path d="m472 2-17 15 12 1L484 2zm21 0-17 16h12l19-16z" fill="#fff"/>
+        </svg>
+      </div>
+      <p class="about">我做独立游戏，也为「数学图志」设计交互实验。<br>常玩《Apex 英雄》《原神》和《绝区零》。</p>
+      <div class="gates" aria-label="作品分类">
+        <a class="gate libraryGate" id="enterLibrary" href="#library">
+          <span class="gateIcon"><svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg></span>
+          <b>中大型游戏</b><span class="amount">03 款</span>
+          <span class="goIcon"><svg class="ico" aria-hidden="true"><use href="#i-start"/></svg></span>
+        </a>
+        <div class="siteGates">
+          <a class="gate miniGate" href="#mini">
+            <span class="gateIcon"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg></span>
+            <b>小游戏</b><small>09</small><svg class="ico arrow" aria-hidden="true"><use href="#i-next"/></svg>
+          </a>
+          <a class="gate siteGate" href="#sites">
+            <span class="gateIcon"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>
+            <b>网站作品</b><small>02</small><svg class="ico arrow" aria-hidden="true"><use href="#i-next"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <section class="viewer" aria-label="作品展示">
+      <div class="settop"><span class="bulb"></span><strong id="previewKind">中大型游戏</strong><i></i><span class="vents"></span><b>ST</b></div>
+      <div class="bezel">
+        <a id="displayLink" class="tv" href="#library/sigil" aria-label="查看《符码 · 沉灯地底》的游戏档案">
+          <img width="1920" height="1080" id="keyArt" fetchpriority="high" src="sigil.webp?v=studio" alt="符码 · 沉灯地底">
+          <img id="coverLogo" loading="lazy" src="dawn-logo.webp" alt="" hidden>
+        </a>
+        <span id="inProgress" hidden>暂定名 · 开发中</span>
+        <button id="viewBig" class="inspect" type="button" aria-label="放大展示图" title="放大展示图"><svg class="ico" aria-hidden="true"><use href="#i-wide"/></svg></button>
+      </div>
+      <div class="console">
+        <div class="nowShowing">
+          <span class="tally"><strong id="currentCount">01</strong><b>/</b><i id="gameCount">03</i></span>
+          <a id="showName" aria-live="polite" href="#library/sigil">符码 · 沉灯地底</a>
+        </div>
+        <div class="switches">
+          <button id="turnLeft" type="button" aria-label="上一张展示图"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <button id="turnRight" type="button" aria-label="下一张展示图"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="homeFloor">
+    <a class="logJump" href="#profile"><span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></span>我的玩家档案 <small>PLAYER LOG</small></a>
+    <span class="hint"><kbd>←</kbd><kbd>→</kbd> 切换展示图</span>
+    <span class="hintSwipe">左右滑动切换展示图</span>
+  </div>
+ </div>
+<section id="sites" aria-labelledby="sitesTitle" tabindex="-1">
+ <div class="recordPane">
+  <div class="recordHeading">
+   <div><div class="flag"><b>网站作品</b><i>WEBSITES</i><em></em></div>
+    <h2 id="sitesTitle">我的网站项目<span>.</span></h2></div>
+  </div>
+  <div class="webPair">
+   <article class="webProject atlasProject">
+    <a class="webShot" href="https://nuanyang-math.github.io/math-atlas/" target="_blank" rel="noopener" aria-label="打开数学图志">
+     <img loading="lazy" src="atlas.webp?v=studio" width="1600" height="498" alt="数学图志的知识星图">
+    </a>
+    <div class="roleTag"><svg class="ico" aria-hidden="true"><use href="#i-atlas"/></svg>独立建设</div>
+    <h3><a target="_blank" rel="noopener" href="https://nuanyang-math.github.io/math-atlas/">数学图志<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
+    <p>我把从小学到本科的数学知识串成一张星图。顺着概念之间的连线探索，再去实验室动手试试。</p>
+    <div class="webLinks">
+     <a target="_blank" rel="noopener" href="https://nuanyang-math.github.io/math-atlas/">访问网站 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+     <a target="_blank" rel="noopener" href="https://nuanyang-math.github.io/math-atlas/universe.html">知识星图</a>
+     <a target="_blank" rel="noopener" href="https://nuanyang-math.github.io/math-atlas/labs.html">数学实验室</a>
+    </div>
+   </article>
+   <article class="webProject symgenProject">
+    <a class="webShot" href="https://miracleqihe.github.io/symgene/" target="_blank" rel="noopener" aria-label="打开心鉴 Sym Gen">
+     <img loading="lazy" src="symgen-banner.svg" width="900" height="506" alt="心鉴 Sym Gen">
+    </a>
+    <div class="roleTag"><svg class="ico" aria-hidden="true"><use href="#i-mind"/></svg>参与建设</div>
+    <h3><a target="_blank" rel="noopener" href="https://miracleqihe.github.io/symgene/">心鉴 <em>Sym Gen</em><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
+    <p>和团队一起做的心理健康科普网站。我负责「前沿综述」模块，整理心理健康领域的研究进展。</p>
+    <div class="webLinks">
+     <a target="_blank" rel="noopener" href="https://miracleqihe.github.io/symgene/">访问网站 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+     <a target="_blank" rel="noopener" href="https://github.com/nuanyang-math/symgene">项目仓库</a>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+<section id="profile" aria-labelledby="profileTitle" tabindex="-1">
+ <div class="recordPane">
+  <div class="recordHeading">
+   <div>
+    <div class="flag"><b>玩家档案</b><i>PLAYER LOG</i><em></em></div>
+    <h2 id="profileTitle">我在玩什么<span>?</span></h2>
+   </div>
+   <p>在 Steam 上，我把一半多的游戏时间都给了《Apex 英雄》。<br>离开战场，我也喜欢在《城市：天际线 2》里慢慢建一座城。</p>
+  </div>
+  <div class="recordLayout">
+   <section class="pcLog" aria-label="Steam 游玩记录">
+    <div class="pcTop">
+     <h3><svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg>Steam</h3>
+     <span><b>91</b> 款游戏</span><span><b>4,264</b> 小时</span>
+    </div>
+    <table class="historyTable" aria-label="我的 Steam 游戏选录，按总时长排列">
+     <thead><tr><th scope="col">游戏</th><th scope="col">总时长</th><th scope="col">成就</th></tr></thead>
+     <tbody>
+      <tr><th scope="row"><span>01</span>Apex 英雄</th><td>2,311.1 <small>h</small></td><td>12/12<i aria-hidden="true" style="--part:100.00%"></i></td></tr>
+      <tr><th scope="row"><span>02</span>星际战甲</th><td>644.3 <small>h</small></td><td>164/193<i aria-hidden="true" style="--part:84.97%"></i></td></tr>
+      <tr><th scope="row"><span>03</span>城市：天际线 2</th><td>207.2 <small>h</small></td><td>15/44<i aria-hidden="true" style="--part:34.09%"></i></td></tr>
+      <tr><th scope="row"><span>04</span>战地风云 2042</th><td>100.9 <small>h</small></td><td>19/34<i aria-hidden="true" style="--part:55.88%"></i></td></tr>
+      <tr><th scope="row"><span>05</span>幻兽帕鲁</th><td>58.1 <small>h</small></td><td>8/10<i aria-hidden="true" style="--part:80.00%"></i></td></tr>
+      <tr><th scope="row"><span>06</span>怪物猎人：世界</th><td>51.3 <small>h</small></td><td>30/100<i aria-hidden="true" style="--part:30.00%"></i></td></tr>
+     </tbody>
+     <tbody hidden>
+      <tr><th scope="row"><span>07</span>僵尸世界大战：劫后余生</th><td>47.6 <small>h</small></td><td>16/35<i aria-hidden="true" style="--part:45.71%"></i></td></tr>
+      <tr><th scope="row"><span>08</span>影之刃零</th><td>36.8 <small>h</small></td><td>53/66<i aria-hidden="true" style="--part:80.30%"></i></td></tr>
+      <tr><th scope="row"><span>09</span>双人成行</th><td>35.7 <small>h</small></td><td>11/20<i aria-hidden="true" style="--part:55.00%"></i></td></tr>
+      <tr><th scope="row"><span>10</span>暖雪</th><td>34.8 <small>h</small></td><td>105/158<i aria-hidden="true" style="--part:66.46%"></i></td></tr>
+      <tr><th scope="row"><span>11</span>极限竞速：地平线 6</th><td>32.9 <small>h</small></td><td>36/57<i aria-hidden="true" style="--part:63.16%"></i></td></tr>
+      <tr><th scope="row"><span>12</span>城市：天际线</th><td>31.7 <small>h</small></td><td>2/124<i aria-hidden="true" style="--part:1.61%"></i></td></tr>
+     </tbody>
+     <tbody hidden>
+      <tr><th scope="row"><span>13</span>极限竞速：地平线 5</th><td>29.4 <small>h</small></td><td>49/137<i aria-hidden="true" style="--part:35.77%"></i></td></tr>
+      <tr><th scope="row"><span>14</span>战地风云 1</th><td>26.8 <small>h</small></td><td>9/50<i aria-hidden="true" style="--part:18.00%"></i></td></tr>
+      <tr><th scope="row"><span>15</span>双点博物馆</th><td>26.2 <small>h</small></td><td>20/44<i aria-hidden="true" style="--part:45.45%"></i></td></tr>
+      <tr><th scope="row"><span>16</span>木筏</th><td>25.9 <small>h</small></td><td>34/104<i aria-hidden="true" style="--part:32.69%"></i></td></tr>
+      <tr><th scope="row"><span>17</span>死亡细胞</th><td>25.4 <small>h</small></td><td>74/121<i aria-hidden="true" style="--part:61.16%"></i></td></tr>
+      <tr><th scope="row"><span>18</span>海狸浮生记</th><td>23.7 <small>h</small></td><td>—</td></tr>
+     </tbody>
+     <tbody hidden>
+      <tr><th scope="row"><span>19</span>黑神话：悟空</th><td>23.6 <small>h</small></td><td>70/81<i aria-hidden="true" style="--part:86.42%"></i></td></tr>
+      <tr><th scope="row"><span>20</span>霍格沃茨之遗</th><td>22.7 <small>h</small></td><td>21/45<i aria-hidden="true" style="--part:46.67%"></i></td></tr>
+      <tr><th scope="row"><span>21</span>赛博朋克 2077</th><td>20.4 <small>h</small></td><td>11/44<i aria-hidden="true" style="--part:25.00%"></i></td></tr>
+      <tr><th scope="row"><span>22</span>双影奇境</th><td>20.4 <small>h</small></td><td>6/20<i aria-hidden="true" style="--part:30.00%"></i></td></tr>
+      <tr><th scope="row"><span>23</span>森林</th><td>20.1 <small>h</small></td><td>13/45<i aria-hidden="true" style="--part:28.89%"></i></td></tr>
+      <tr><th scope="row"><span>24</span>土豆兄弟</th><td>20.1 <small>h</small></td><td>40/83<i aria-hidden="true" style="--part:48.19%"></i></td></tr>
+     </tbody>
+     <tbody hidden>
+      <tr><th scope="row"><span>25</span>鲁特里一家死了</th><td>20 <small>h</small></td><td>11/22<i aria-hidden="true" style="--part:50.00%"></i></td></tr>
+      <tr><th scope="row"><span>26</span>戴森球计划</th><td>20 <small>h</small></td><td>—</td></tr>
+      <tr><th scope="row"><span>27</span>哈迪斯 2</th><td>19.4 <small>h</small></td><td>13/50<i aria-hidden="true" style="--part:26.00%"></i></td></tr>
+      <tr><th scope="row"><span>28</span>致命公司</th><td>19.3 <small>h</small></td><td>—</td></tr>
+      <tr><th scope="row"><span>29</span>通神榜</th><td>19.2 <small>h</small></td><td>108/124<i aria-hidden="true" style="--part:87.10%"></i></td></tr>
+      <tr><th scope="row"><span>30</span>怪物猎人：崛起</th><td>14.7 <small>h</small></td><td>4/100<i aria-hidden="true" style="--part:4.00%"></i></td></tr>
+     </tbody>
+    </table>
+    <div class="rankControls">
+     <span>常玩选录 <b>30</b> 款</span>
+     <div class="switches">
+      <button type="button" id="priorPage" aria-label="上一页游玩记录"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <span id="recordPage" aria-live="polite">1 / 5</span>
+      <button type="button" id="nextPage" aria-label="下一页游玩记录"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+     </div>
+    </div>
+   </section>
+   <div class="passCase">
+    <section class="pass sky" aria-label="原神游玩记录">
+     <svg class="emblem" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="74" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M100 0 123 77 200 100 123 123 100 200 77 123 0 100 77 77zm0 55L84 100l16 45 16-45Z" fill="currentColor" fill-rule="evenodd"/>
+      <path d="M25 25 75 53 53 75ZM175 175l-50-28 22-22ZM25 175l28-50 22 22Zm150-150-28 50-22-22Z" fill="currentColor"/>
+     </svg>
+     <div class="passTop"><h3>原神</h3><span>Lv. 60</span><b>GENSHIN IMPACT</b></div>
+     <div class="days"><span>活跃</span><strong>2,263</strong> 天</div>
+     <dl><div><dt>成就</dt><dd>1,743</dd></div><div><dt>角色</dt><dd>101</dd></div><div><dt>深境螺旋</dt><dd>12-3</dd></div></dl>
+    </section>
+    <section class="pass city" aria-label="绝区零游玩记录">
+     <svg class="emblem" viewBox="0 0 200 200" aria-hidden="true"><path d="M118 0h53l-60 78h73L44 200l39-90H21Z" fill="currentColor"/><path d="M25 58h26m-40 16h27m117 55h37m-54 16h33" fill="none" stroke="currentColor" stroke-width="8"/></svg>
+     <div class="passTop"><h3>绝区零</h3><span>Lv. 60</span><b>ZENLESS ZONE ZERO</b></div>
+     <div class="days"><span>活跃</span><strong>901</strong> 天</div>
+     <dl><div><dt>危局强袭战 <i>HARD</i></dt><dd>65,000</dd></div><div><dt>式舆防卫战</dt><dd>135,397</dd></div></dl>
+    </section>
+   </div>
+  </div>
+  <div class="snapshotNote">游玩记录整理于 2026 年 12 月，手动更新。</div>
+  <div class="endLinks"><a href="#top" class="jump"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg>返回顶部</a>
+   <a target="_blank" rel="noopener" href="credits.txt">作品与素材署名<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+   <a class="jump playMore" href="#library">进入游戏库 <svg class="ico" aria-hidden="true"><use href="#i-start"/></svg></a>
+  </div>
+ </div>
+</section>
+</main>
+<main id="focus" aria-label="游戏库与作品档案" hidden>
  <div class="roster">
   <button id="previous" aria-label="上一件作品"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
   <div class="rail" id="rail" aria-label="选择作品"></div>
   <button id="next" aria-label="下一件作品"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
  </div>
  <div class="display">
-  <div class="reel" aria-hidden="true"><div class="tape"><b>◉</b><i>ST</i><strong id="code"></strong><b>▰ ◉</b><em></em></div></div>
+  <div class="reel" aria-hidden="true"><div class="tape"><div class="lane filmPrint"><div class="repeat"><b>◉</b><i>ST</i><strong class="filmCode">SIGIL</strong><b>▰ ◉</b><em></em></div><div class="repeat"><b>◉</b><i>ST</i><strong class="filmCode">SIGIL</strong><b>▰ ◉</b><em></em></div><div class="repeat"><b>◉</b><i>ST</i><strong class="filmCode">SIGIL</strong><b>▰ ◉</b><em></em></div></div></div></div>
   <a id="art"><div class="still" id="still"></div>
    <span class="signature"><span id="filmword"></span><small id="filmname"></small></span>
   </a>
-  <div class="counter" aria-hidden="true"><span>NO.</span><b id="number">01</b><i></i><em id="total">14</em></div>
+  <div class="counter" aria-hidden="true"><span>NO.</span><b id="number">01</b><i></i><em id="total">03</em></div>
  </div>
  <section class="dossier" aria-live="polite" aria-label="当前作品">
   <div class="panel">
@@ -64,7 +272,7 @@
    <div class="identity">
     <div class="idtag"><span id="kindMark"></span><span id="category"></span></div>
     <h2 id="title"></h2><p id="word"></p>
-    <div class="crest" id="crest"></div>
+    <button type="button" class="crest" id="crest" title="放大作品封面" aria-label="放大作品封面"></button>
    </div>
    <button class="hub" title="复制作品链接" aria-label="复制作品链接" id="share"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></button>
    <div class="information">
@@ -74,24 +282,22 @@
    </div>
   </div>
  </section>
- <button id="openShelf" aria-controls="shelf"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>作品一览 <svg class="ico" aria-hidden="true"><use href="#i-start"/></svg></button>
- <div class="tabs" role="group" aria-label="切换档案分类">
-  <button data-scope="all" aria-pressed="true"><span>全部作品</span></button>
-  <button data-scope="game" aria-pressed="false"><span><svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg>游戏</span></button>
-  <button data-scope="site" aria-pressed="false"><span><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>网站</span></button>
+ <button id="openShelf" aria-controls="shelf"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>游戏一览 <svg class="ico" aria-hidden="true"><use href="#i-start"/></svg></button>
+ <div class="tabs" role="group" aria-label="切换游戏分类">
+   <button data-scope="major" aria-pressed="true"><span><svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg>中大型游戏</span></button>
+   <button data-scope="mini" aria-pressed="false"><span><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>小游戏</span></button>
  </div>
  <a class="attribution" target="_blank" rel="noopener" href="credits.txt">作品与素材署名</a>
 </main>
-<section id="shelf" hidden aria-label="全部作品与链接">
- <div class="shelfTop"><button id="back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg> 返回档案</button><h2>作品一览</h2></div>
+<section id="shelf" hidden aria-label="游戏一览与链接">
+ <div class="shelfTop"><button id="back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg> 返回档案</button><h2>游戏一览</h2></div>
  <div class="toolbar">
-  <div class="filters" role="group" aria-label="按作品类型筛选">
-    <button data-filter="all" aria-pressed="true">全部作品<sup>14</sup></button>
-    <button data-filter="game" aria-pressed="false">游戏<sup>12</sup></button>
-    <button data-filter="site" aria-pressed="false">网站<sup>2</sup></button>
+  <div class="filters" role="group" aria-label="按游戏类型筛选">
+    <button data-filter="major" aria-pressed="true">中大型游戏<sup>3</sup></button>
+    <button data-filter="mini" aria-pressed="false">小游戏<sup>9</sup></button>
   </div>
   <div class="tools">
-   <label class="search"><svg class="ico"><use href="#i-search"/></svg><input type="search" id="q" placeholder="搜索作品" autocomplete="off" aria-label="搜索作品"></label>
+   <label class="search"><svg class="ico"><use href="#i-search"/></svg><input type="search" id="q" placeholder="搜索游戏" autocomplete="off" aria-label="搜索游戏"></label>
    <div class="mode" role="group" aria-label="浏览方式">
     <button data-view="grid" title="封面视图" aria-label="封面视图" aria-pressed="true"><svg class="ico"><use href="#i-grid"/></svg></button>
     <button data-view="list" title="链接列表" aria-label="链接列表" aria-pressed="false"><svg class="ico"><use href="#i-list"/></svg></button>
@@ -99,9 +305,9 @@
   </div>
  </div>
  <div id="items" class="grid">
-<article class="entry major sigil" data-kind="game" data-id="sigil">
+<article class="entry major sigil" data-kind="major" data-id="sigil">
  <a class="poster" href="?play=sigil"  aria-label="符码 · 沉灯地底，开始游戏">
-   <img src="sigil.webp" alt="" fetchpriority="high" decoding="async">
+   <img src="sigil.webp?v=studio" alt="" loading="lazy" decoding="async">
    <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
  </a>
  <div class="caption">
@@ -111,21 +317,33 @@
   <div class="extra"><span>键鼠 · 149 MB</span><a class="more" href="https://www.taptap.cn/app/1235483" target="_blank" rel="noopener">TapTap 预约<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
  </div>
 </article>
-<article class="entry major atlas" data-kind="site" data-id="atlas">
- <a class="poster" href="https://nuanyang-math.github.io/math-atlas/" target="_blank" rel="noopener" aria-label="数学图志，访问网站">
-   <img src="atlas.webp" alt="" fetchpriority="high" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>访问网站</span>
+<article class="entry major tarot" data-kind="major" data-id="tarot">
+ <a class="poster" href="?play=tarot"  aria-label="塔罗 · 黄金黎明，网页试玩">
+   <img src="tarot.webp?v=studio" alt="" loading="lazy" decoding="async"><img class="dawnMark" src="dawn-logo.webp" alt="" loading="lazy">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>网页试玩</span>
  </a>
  <div class="caption">
-  <div class="item-line"><h2><a href="https://nuanyang-math.github.io/math-atlas/" target="_blank" rel="noopener">数学图志</a></h2><a class="go" href="https://nuanyang-math.github.io/math-atlas/" target="_blank" rel="noopener" aria-label="数学图志，访问网站"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span>访问网站</span></a></div>
-  <p class="description">从小学到本科，沿星图探索数学。</p>
-  <a class="url" href="https://nuanyang-math.github.io/math-atlas/" target="_blank" rel="noopener">https://nuanyang-math.github.io/math-atlas/</a>
-  <div class="extra"><span>网站</span><a class="more" href="https://nuanyang-math.github.io/math-atlas/labs.html" target="_blank" rel="noopener">实验室<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="more" href="https://nuanyang-math.github.io/math-atlas/universe.html" target="_blank" rel="noopener">星图<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  <div class="item-line"><h2><a href="?play=tarot" >塔罗 · 黄金黎明</a></h2><a class="go" href="?play=tarot"  aria-label="塔罗 · 黄金黎明，网页试玩"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>网页试玩</span></a></div>
+  <p class="description">翻转塔罗牌，组合牌阵，在烛火熄灭前得分。</p>
+  <a class="url" href="?play=tarot">https://nuanyang-math.github.io/Sol-Tepidus/?play=tarot</a>
+  <div class="extra"><span>键鼠 · 103 MB</span></div>
  </div>
 </article>
-<article class="entry  club" data-kind="game" data-id="club">
+<article class="entry major economy" data-kind="major" data-id="economy" data-status="development">
+ <a class="poster" href="#library/economy" aria-label="ROOT：//WORLD，查看开发画面">
+   <img src="economy.webp?v=studio" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-wide"/></svg>查看开发画面</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="#library/economy">ROOT：//WORLD</a></h2><a class="go" href="#library/economy" aria-label="查看 ROOT：//WORLD 的开发画面"><svg class="ico" aria-hidden="true"><use href="#i-wide"/></svg><span>查看画面</span></a></div>
+  <p class="description">改变一国的政策，观察全球贸易的连锁反应。</p>
+  <a class="url" href="#library/economy">https://nuanyang-math.github.io/Sol-Tepidus/#library/economy</a>
+  <div class="extra"><span>暂定名 · 开发中</span></div>
+ </div>
+</article>
+<article class="entry  club" data-kind="mini" data-id="club">
  <a class="poster" href="?play=club"  aria-label="课间推理社，开始游戏">
-   <img src="club-banner.webp" alt="" loading="lazy" decoding="async">
+   <img src="club-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
    <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
  </a>
  <div class="caption">
@@ -135,9 +353,9 @@
   <div class="extra"><span>逻辑推理</span><a class="more" href="https://www.taptap.cn/app/1130039" target="_blank" rel="noopener">TapTap 测试<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
  </div>
 </article>
-<article class="entry  night" data-kind="game" data-id="night">
+<article class="entry  night" data-kind="mini" data-id="night">
  <a class="poster" href="?play=night"  aria-label="暮灯便利店，开始游戏">
-   <img src="night-banner.webp" alt="" loading="lazy" decoding="async">
+   <img src="night-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
    <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
  </a>
  <div class="caption">
@@ -147,9 +365,9 @@
   <div class="extra"><span>模拟经营</span></div>
  </div>
 </article>
-<article class="entry  popcorn" data-kind="game" data-id="popcorn">
+<article class="entry  popcorn" data-kind="mini" data-id="popcorn">
  <a class="poster" href="?play=popcorn"  aria-label="寰宇爆米花，开始游戏">
-   <img src="popcorn-banner.webp" alt="" loading="lazy" decoding="async">
+   <img src="popcorn-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
    <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
  </a>
  <div class="caption">
@@ -159,9 +377,9 @@
   <div class="extra"><span>增量休闲</span></div>
  </div>
 </article>
-<article class="entry  tide" data-kind="game" data-id="tide">
+<article class="entry  tide" data-kind="mini" data-id="tide">
  <a class="poster" href="?play=tide"  aria-label="星潮天平，开始游戏">
-   <img src="tide-banner.webp" alt="" loading="lazy" decoding="async">
+   <img src="tide-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
    <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
  </a>
  <div class="caption">
@@ -171,9 +389,9 @@
   <div class="extra"><span>物理解谜</span></div>
  </div>
 </article>
-<article class="entry  store" data-kind="game" data-id="store">
+<article class="entry  store" data-kind="mini" data-id="store">
  <a class="poster" href="?play=store"  aria-label="开店有方，开始游戏">
-   <img src="store-banner.webp" alt="" loading="lazy" decoding="async">
+   <img src="store-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
    <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
  </a>
  <div class="caption">
@@ -183,9 +401,9 @@
   <div class="extra"><span>空间规划</span></div>
  </div>
 </article>
-<article class="entry  forge" data-kind="game" data-id="forge">
+<article class="entry  forge" data-kind="mini" data-id="forge">
  <a class="poster" href="?play=forge"  aria-label="天工铸剑，开始游戏">
-   <img src="forge-banner.webp" alt="" loading="lazy" decoding="async">
+   <img src="forge-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
    <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
  </a>
  <div class="caption">
@@ -195,9 +413,9 @@
   <div class="extra"><span>武器锻造</span></div>
  </div>
 </article>
-<article class="entry  inn" data-kind="game" data-id="inn">
+<article class="entry  inn" data-kind="mini" data-id="inn">
  <a class="poster" href="?play=inn"  aria-label="山岚汤宿，开始游戏">
-   <img src="inn-banner.webp" alt="" loading="lazy" decoding="async">
+   <img src="inn-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
    <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
  </a>
  <div class="caption">
@@ -207,7 +425,7 @@
   <div class="extra"><span>模拟经营</span></div>
  </div>
 </article>
-<article class="entry  problab" data-kind="game" data-id="problab">
+<article class="entry  problab" data-kind="mini" data-id="problab">
  <a class="poster" href="?play=problab"  aria-label="概率怪奇研究所，开始游戏">
    <img src="problab-banner.svg" alt="" loading="lazy" decoding="async">
    <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
@@ -219,9 +437,9 @@
   <div class="extra"><span>互动数学</span></div>
  </div>
 </article>
-<article class="entry  erase" data-kind="game" data-id="erase">
+<article class="entry  erase" data-kind="mini" data-id="erase">
  <a class="poster" href="?play=erase"  aria-label="删除整个世界，开始游戏">
-   <img src="erase-banner.webp" alt="" loading="lazy" decoding="async">
+   <img src="erase-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
    <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
  </a>
  <div class="caption">
@@ -231,50 +449,28 @@
   <div class="extra"><span>增量休闲</span></div>
  </div>
 </article>
-<article class="entry  ant" data-kind="game" data-id="ant">
- <a class="poster" href="?play=ant"  aria-label="蚁步之遥，开始游戏">
-   <img src="ant-banner.svg" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
- </a>
- <div class="caption">
-  <div class="item-line"><h2><a href="?play=ant" >蚁步之遥</a></h2><a class="go" href="?play=ant"  aria-label="蚁步之遥，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
-  <p class="description">调换路径的接缝，让蚂蚁找到方糖。</p>
-  <a class="url" href="?play=ant">https://nuanyang-math.github.io/Sol-Tepidus/?play=ant</a>
-  <div class="extra"><span>空间解谜</span></div>
- </div>
-</article>
-<article class="entry  seam" data-kind="game" data-id="seam">
- <a class="poster" href="?play=seam"  aria-label="维度织造者，开始游戏">
-   <img src="seam-banner.svg" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
- </a>
- <div class="caption">
-  <div class="item-line"><h2><a href="?play=seam" >维度织造者</a></h2><a class="go" href="?play=seam"  aria-label="维度织造者，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
-  <p class="description">剪开线段，翻转纸片，让光穿过空间。</p>
-  <a class="url" href="?play=seam">https://nuanyang-math.github.io/Sol-Tepidus/?play=seam</a>
-  <div class="extra"><span>几何解谜</span></div>
- </div>
-</article>
-<article class="entry  symgen" data-kind="site" data-id="symgen">
- <a class="poster" href="https://miracleqihe.github.io/symgene/" target="_blank" rel="noopener" aria-label="心鉴 Sym Gen，访问网站">
-   <img src="symgen-banner.svg" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>访问网站</span>
- </a>
- <div class="caption">
-  <div class="item-line"><h2><a href="https://miracleqihe.github.io/symgene/" target="_blank" rel="noopener">心鉴 Sym Gen</a></h2><a class="go" href="https://miracleqihe.github.io/symgene/" target="_blank" rel="noopener" aria-label="心鉴 Sym Gen，访问网站"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span>访问网站</span></a></div>
-  <p class="description">心理健康科普网站，我负责前沿综述模块。</p>
-  <a class="url" href="https://miracleqihe.github.io/symgene/" target="_blank" rel="noopener">https://miracleqihe.github.io/symgene/</a>
-  <div class="extra"><span>协作项目</span><a class="more" href="https://github.com/nuanyang-math/symgene" target="_blank" rel="noopener">项目仓库<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
- </div>
-</article>
- </div>
- <div role="status" id="empty" hidden>没有匹配的作品。<button>显示全部</button></div>
+</div>
+ <div role="status" id="empty" hidden>没有匹配的游戏。<button>重置筛选</button></div>
 </section>
 <footer hidden><small>© Sol-Tepidus</small><a href="credits.txt" target="_blank" rel="noopener">作品与素材署名</a></footer>
 </div>
+<dialog id="picture" aria-labelledby="pictureTitle">
+ <div class="pictureBody">
+  <div class="largeFrame"><img id="largeArt" alt=""><img id="largeLogo" src="dawn-logo.webp" alt="" hidden loading="lazy"></div>
+  <div class="pictureBar">
+   <strong id="pictureTitle"></strong>
+   <div class="switches" id="picTurns">
+    <button type="button" id="prevArt" aria-label="上一张作品图"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+    <span id="picIndex" aria-live="polite"></span>
+    <button type="button" id="nextArt" aria-label="下一张作品图"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+   </div>
+   <button type="button" id="dismiss" aria-label="关闭大图" autofocus><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+ </div>
+</dialog>
 <div id="player" hidden>
  <div class="gamebar">
-  <a href="./" id="return"><svg class="ico"><use href="#i-back"/></svg>作品集</a>
+  <a href="#library" id="return"><svg class="ico"><use href="#i-back"/></svg>游戏库</a>
   <strong id="now"></strong>
   <div>
    <button id="copy" title="复制游戏链接" aria-label="复制游戏链接"><svg class="ico"><use href="#i-link"/></svg></button>
