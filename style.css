@@ -462,11 +462,10 @@ html.lobbyMode #home{overflow:clip;--gap:max(5vw,calc((100vw - 1690px)/2));--ph:
 #home.onLanding:before{height:100svh}
 #landing{--lm:min(1vw,18.8px);--heavy:900 1em/1 var(--strong);--electric:#ffe600;--deep:#101012;--t-size:clamp(44px,4.6vw,84px)}
 .intro{position:relative;display:flex;align-items:center;min-height:100svh;padding:calc(var(--ph) + 7vh) var(--gap) calc(6.5vh + 56px);isolation:isolate;overflow:hidden}
-.set,.grain,.celluloid:before,.celluloid:after{position:absolute;inset:0;pointer-events:none}
-.set{z-index:-1;overflow:hidden}
-.celluloid{position:absolute;top:50%;left:74%;height:180%;width:calc(18 * var(--lm));transform:translate(-50%,-50%) rotate(24deg);background:repeating-linear-gradient(45deg,transparent 0 2px,#0002 2px 4px),var(--electric);border:solid #09090a;border-width:0 calc(var(--lm)*1.8);box-shadow:0 0 0 .35vw #2d2d2f,0 0 0 .63vw #09090a;display:flex;align-items:center;justify-content:center;gap:1.5vw;color:#0c0c0c;font:900 calc(5*var(--lm))/.94 var(--num);letter-spacing:-.07em;writing-mode:vertical-rl;white-space:nowrap}
-.celluloid:before,.celluloid:after{content:"";background:repeating-linear-gradient(180deg,#373738 0 49%,transparent 50% 100%) top/100% calc(2*var(--lm));width:var(--lm);left:auto;right:calc(-1.43 * var(--lm))}
-.celluloid:after{right:auto;left:calc(-1.43 * var(--lm))}
+.set,.grain{position:absolute;inset:0;pointer-events:none}
+.set{z-index:-1;overflow:hidden;container-type:size}
+/* The wrapper supplies only the angle and anchor. The whole film travels inside it. */
+.celluloid{position:absolute;z-index:1;top:50%;left:74%;width:calc(18 * var(--lm));transform:translateX(-50%) rotate(24deg);color:#0c0c0c;font:900 calc(5*var(--lm))/.94 var(--num);letter-spacing:-.07em;white-space:nowrap}
 .celluloid i,.celluloid em,.flag em{display:block;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 3px,currentColor 3px 6px,transparent 6px 9px,currentColor 9px 11px,transparent 11px 14px,currentColor 14px 15px,transparent 15px 16px)}
 .celluloid i,.celluloid em{height:14vh;width:7vw;background:repeating-linear-gradient(180deg,currentColor 0 3px,transparent 3px 5px,currentColor 5px 7px,transparent 7px 11px)}
 .celluloid b:nth-of-type(2){font-size:1.9em;line-height:.9}
@@ -481,7 +480,8 @@ html.lobbyMode #home{overflow:clip;--gap:max(5vw,calc((100vw - 1690px)/2));--ph:
 .logotype h2{position:relative;font:900 calc(6.85*var(--lm))/.98 var(--num);letter-spacing:-.062em;white-space:nowrap;paint-order:stroke fill;-webkit-text-stroke:.108em #070709;filter:drop-shadow(.038em .065em 0 #000);margin-left:-.018em}
 .logotype h2 span{color:var(--electric)}
 .undersign{display:block;position:relative;width:98%;height:calc(1.95*var(--lm));margin-top:.37vw;filter:drop-shadow(2px 4px #050505)}
-.about{font-size:clamp(15px,1.28vw,24px);line-height:1.85;color:#f1f1f3;font-weight:650;margin:0 0 calc(2.45*var(--lm)) .22em;text-shadow:1px 2px 1px #080808}
+.about span{display:block;text-wrap:balance}
+.about{font-size:clamp(15px,1.28vw,24px);line-height:1.7;color:#f1f1f3;font-weight:650;margin:0 0 calc(2.45*var(--lm)) .22em;text-shadow:1px 2px 1px #080808}
 .gates{width:94%;display:grid;gap:calc(1.1*var(--lm))}
 .siteGates{display:grid;grid-template-columns:.96fr 1.04fr;gap:calc(1.1*var(--lm))}
 .gate,.gateIcon,.goIcon,.homeFloor,.logJump,.logJump span,.switches,.switches button,.inspect,#dismiss,.nowShowing,.console,.tally,.settop,.pictureBar{display:flex;align-items:center}
@@ -589,7 +589,7 @@ html.lobbyMode #home{overflow:clip;--gap:max(5vw,calc((100vw - 1690px)/2));--ph:
  #home.onLanding .mural{top:0;height:105svh;font-size:60vw}
  #landing{--lm:min(2.2vw,14px)}
  .intro{flex-direction:column;justify-content:center;padding:calc(max(22px,env(safe-area-inset-top)) + var(--ph) + clamp(24px,3.65vh,46px)) var(--gap) max(20px,env(safe-area-inset-bottom));min-height:100svh}
- .celluloid{left:56%;top:64%;width:calc(12*var(--lm));height:156%;transform:translate(-50%,-50%) rotate(51deg);background-color:#ffdf05}
+ .celluloid{left:56%;top:65%;width:calc(14*var(--lm));transform:translateX(-50%) rotate(51deg);--electric:#ffdf05}
  .set{mask-image:linear-gradient(180deg,#0002,black 47%,black)}
  .grain{opacity:.6}
  .lobby{display:flex;flex-direction:column;gap:clamp(20px,3.8vh,44px);width:100%;max-width:625px;margin:auto;align-items:stretch}
@@ -923,10 +923,22 @@ html.lobbyMode #home{overflow:clip;--gap:max(5vw,calc((100vw - 1690px)/2));--ph:
 .mural .stamp{animation-duration:34s;animation-direction:reverse;padding-inline:0}
 .mural .stamp .repeat{justify-content:center;gap:5vw}
 .mural .stamp b{padding:.03em .5em}
-.celluloid{writing-mode:horizontal-tb;overflow:hidden}
 .printed,.tape>.filmPrint{display:flex;align-items:stretch;flex-direction:column;position:absolute;top:50%;height:max-content;writing-mode:horizontal-tb;overflow:visible}
-.printed{width:100%;animation:feedPrint 19s linear infinite}
-.printed .repeat{flex:none;display:flex;flex-direction:row;justify-content:space-evenly;align-items:center;gap:.5em;writing-mode:vertical-rl;min-height:116svh;padding:.24em 0;white-space:nowrap}
+/* Text, hatch, rails and perforations share this single transform. */
+.printed{
+  left:0;width:100%;transform:translateY(-50%);animation:feedPrint 19s linear -2.4s infinite;
+  background:var(--electric);border-inline:calc(1.8 * var(--lm)) solid #09090a;
+  box-shadow:0 0 0 .35vw #2d2d2f,0 0 0 .63vw #09090a
+}
+.printed .repeat{position:relative;flex:none;display:flex;flex-direction:row;justify-content:space-evenly;align-items:center;gap:.5em;writing-mode:vertical-rl;min-height:116svh;padding:.24em 0;white-space:nowrap;
+  background:linear-gradient(45deg,#0002 25%,transparent 25% 50%,#0002 50% 75%,transparent 75%) 0 0/5.66px 5.66px repeat round
+}
+/* Fit a whole number of holes per repeat so the edges meet on every loop. */
+.printed .repeat::before,.printed .repeat::after{
+  content:"";position:absolute;top:0;bottom:0;left:calc(-1.43 * var(--lm));right:auto;width:var(--lm);
+  background:linear-gradient(to bottom,transparent 25%,#373738 25% 75%,transparent 75%) 0 0/100% calc(2 * var(--lm)) no-repeat round
+}
+.printed .repeat::after{left:auto;right:calc(-1.43 * var(--lm))}
 .printed .repeat i,.printed .repeat em{height:18svh;width:58%}
 .tape>.filmPrint{width:11%;right:0;animation:feedPrint 18s linear infinite reverse}
 .filmPrint .repeat{flex:none;display:flex;flex-direction:column;align-items:stretch;justify-content:space-evenly;gap:2.4svh;min-height:110svh;padding-block:1.2svh}
@@ -936,7 +948,6 @@ html.lobbyMode #home{overflow:clip;--gap:max(5vw,calc((100vw - 1690px)/2));--ph:
 @keyframes feedPrint{from{transform:translateY(calc(-100% / 3))}to{transform:translateY(calc(-200% / 3))}}
 html:not(.motionOn) .lane,.browsing .lane,.motionOff .lane{animation-play-state:paused}
 @media(max-aspect-ratio:11/10){
- .printed .repeat{min-height:max(119svh,245vw)}
  .mural .repeat{min-width:200vw}
  .mural .stamp .repeat{min-width:132vw}
  .mural .stamp{font-size:6vw}
@@ -953,12 +964,9 @@ html:not(.motionOn) .lane,.browsing .lane,.motionOff .lane{animation-play-state:
 }
 
 
-.celluloid{overflow:visible}
-.printed{animation-delay:-2.4s}
 .filmPrint{animation-delay:-3s!important}
 @media(max-aspect-ratio:11/10){
- .printed .repeat{min-height:112svh;gap:.4em}
+ .printed .repeat{min-height:112svh;min-height:max(112svh,116cqh);gap:.4em}
  .printed .repeat i,.printed .repeat em{height:9svh}
- .celluloid{width:calc(14*var(--lm));top:65%}
  .printed b:nth-of-type(2){font-size:1.77em}
 }
