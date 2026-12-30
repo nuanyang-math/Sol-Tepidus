@@ -3,15 +3,17 @@
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
- <meta name="theme-color" content="#f8f8f6">
+ <meta name="theme-color" content="#0c0c0d">
  <title>Sol-Tepidus · 游戏与网站</title>
  <meta name="description" content="Sol-Tepidus 的个人作品。在线玩《符码·沉灯地底》《课间推理社》等 12 款游戏，访问数学图志和心鉴 Sym Gen。">
  <meta property="og:title" content="Sol-Tepidus · 游戏与网站">
  <meta property="og:image" content="https://nuanyang-math.github.io/Sol-Tepidus/sigil.webp">
  <link rel="icon" href="sun.svg" type="image/svg+xml">
  <link rel="preload" href="brand.woff2" as="font" type="font/woff2" crossorigin>
- <link rel="stylesheet" href="style.css">
- <script defer src="app.js"></script>
+ <link rel="preload" href="type.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="depths.webp" as="image">
+ <link rel="stylesheet" href="style.css?v=archive3">
+ <script defer src="app.js?v=archive3"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -23,17 +25,65 @@
  <symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6M7 10l-3 3a5 5 0 0 0 7 7l3-3m-4-10 3-3a5 5 0 0 1 7 7l-3 3"/></symbol>
  <symbol id="i-wide" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></symbol>
+<symbol id="i-pad" viewBox="0 0 24 24"><path d="M6 5h12c2.3 0 3.6 5.4 4.5 11.4.5 3.7-2.7 4-4.5 2.2L15.4 16H8.6L6 18.6C4.2 20.4 1 20.1 1.5 16.4 2.4 10.4 3.7 5 6 5Z" fill="currentColor" stroke="none"/><path d="M7.7 8.3v4.5M5.45 10.55H10m5.4.7h.1m2.5-2h.1" stroke="#141414" stroke-width="2"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M2.5 12h19M12 2.5c-5 4-5 15 0 19 5-4 5-15 0-19Z"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7" stroke-width="4"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" stroke-width="4"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z" fill="currentColor"/><path d="M6 11h12m-12 4h8" stroke="var(--bg,#141414)"/></symbol>
+<symbol id="i-start" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 4h6l6 8-6 8H1l6-8zm10 0h6l6 8-6 8h-6l6-8z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0 15 8 23 6 18 13 23 19 15 17 12 24 9 17 1 19 6 13 1 6 9 8Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M2 10 12 2l10 8v2h-3v9h-5v-7h-4v7H5v-9H2Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.45 21.45c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.7-1.3-3.7-1.3-.5-1.28-1.23-1.62-1.23-1.62-1-.7.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.7 2.57 1.2 3.22.92.1-.71.38-1.2.7-1.47-2.44-.27-5.01-1.22-5.01-5.44 0-1.21.43-2.2 1.14-2.97-.11-.28-.49-1.41.11-2.92 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.52 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.51.22 2.64.11 2.92a4.26 4.26 0 0 1 1.14 2.97c0 4.23-2.58 5.16-5.03 5.43.4.35.75 1.02.75 2.06v3c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/></symbol>
 </svg>
-<div class="shell" id="home">
+<div id="home">
+<div class="mural" aria-hidden="true"><div>ST<span>◈</span>SO<b>L</b></div><div class="stamp">SOL TEPIDUS<i>PORTFOLIO</i><b>ST</b></div><div>ST ∞ △</div></div>
 <header>
- <h1><a href="./" class="brand"><img width="40" height="40" src="sun.svg" alt="">Sol-Tepidus</a></h1>
+ <h1><a href="./" class="brand" aria-label="Sol-Tepidus 主页"><span><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></span>Sol-Tepidus</a></h1>
  <nav aria-label="个人主页">
- <a href="https://github.com/nuanyang-math" target="_blank" rel="noopener">GitHub<svg class="ico"><use href="#i-arrow"/></svg></a>
- <a href="https://www.taptap.cn/developer/531353" target="_blank" rel="noopener">TapTap<svg class="ico"><use href="#i-arrow"/></svg></a>
- <a href="https://xhslink.cn/o/6fejQWcufd5" target="_blank" rel="noopener">小红书<svg class="ico"><use href="#i-arrow"/></svg></a>
+  <a class="xhs" href="https://www.xiaohongshu.com/user/profile/5d123eb50000000016019fd2" target="_blank" rel="noopener">小红书主页<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a class="tap" href="https://www.taptap.cn/developer/531353" target="_blank" rel="noopener" aria-label="TapTap 开发者主页">TapTap</a>
+  <a class="git" href="https://github.com/nuanyang-math" target="_blank" rel="noopener" aria-label="GitHub 主页" title="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg></a>
  </nav>
 </header>
-<main>
+<main id="focus">
+ <div class="roster">
+  <button id="previous" aria-label="上一件作品"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+  <div class="rail" id="rail" aria-label="选择作品"></div>
+  <button id="next" aria-label="下一件作品"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+ </div>
+ <div class="display">
+  <div class="reel" aria-hidden="true"><div class="tape"><b>◉</b><i>ST</i><strong id="code"></strong><b>▰ ◉</b><em></em></div></div>
+  <a id="art"><div class="still" id="still"></div>
+   <span class="signature"><span id="filmword"></span><small id="filmname"></small></span>
+  </a>
+  <div class="counter" aria-hidden="true"><span>NO.</span><b id="number">01</b><i></i><em id="total">14</em></div>
+ </div>
+ <section class="dossier" aria-live="polite" aria-label="当前作品">
+  <div class="panel">
+   <div class="cap"><b>PROJECT INFO</b><i></i><em>SOL-TEPIDUS</em></div>
+   <div class="identity">
+    <div class="idtag"><span id="kindMark"></span><span id="category"></span></div>
+    <h2 id="title"></h2><p id="word"></p>
+    <div class="crest" id="crest"></div>
+   </div>
+   <button class="hub" title="复制作品链接" aria-label="复制作品链接" id="share"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></button>
+   <div class="information">
+    <div class="stats"><div class="stat"><span>类型</span><b id="genre"></b></div><div class="stat"><span id="accessLabel">操作</span><b id="control"></b></div></div>
+    <p id="phrase"></p>
+    <div id="actions"></div>
+   </div>
+  </div>
+ </section>
+ <button id="openShelf" aria-controls="shelf"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>作品一览 <svg class="ico" aria-hidden="true"><use href="#i-start"/></svg></button>
+ <div class="tabs" role="group" aria-label="切换档案分类">
+  <button data-scope="all" aria-pressed="true"><span>全部作品</span></button>
+  <button data-scope="game" aria-pressed="false"><span><svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg>游戏</span></button>
+  <button data-scope="site" aria-pressed="false"><span><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>网站</span></button>
+ </div>
+ <a class="attribution" target="_blank" rel="noopener" href="credits.txt">作品与素材署名</a>
+</main>
+<section id="shelf" hidden aria-label="全部作品与链接">
+ <div class="shelfTop"><button id="back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg> 返回档案</button><h2>作品一览</h2></div>
  <div class="toolbar">
   <div class="filters" role="group" aria-label="按作品类型筛选">
     <button data-filter="all" aria-pressed="true">全部作品<sup>14</sup></button>
@@ -219,8 +269,8 @@
 </article>
  </div>
  <div role="status" id="empty" hidden>没有匹配的作品。<button>显示全部</button></div>
-</main>
-<footer><small>© Sol-Tepidus</small><a href="credits.txt" target="_blank" rel="noopener">作品与素材署名</a></footer>
+</section>
+<footer hidden><small>© Sol-Tepidus</small><a href="credits.txt" target="_blank" rel="noopener">作品与素材署名</a></footer>
 </div>
 <div id="player" hidden>
  <div class="gamebar">

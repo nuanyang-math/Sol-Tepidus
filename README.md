@@ -1,6 +1,6 @@
 # Sol-Tepidus
 
-[打开作品集](https://nuanyang-math.github.io/Sol-Tepidus/) · [数学图志](https://nuanyang-math.github.io/math-atlas/) · [TapTap](https://www.taptap.cn/developer/531353)
+[打开作品集](https://nuanyang-math.github.io/Sol-Tepidus/) · [小红书主页](https://www.xiaohongshu.com/user/profile/5d123eb50000000016019fd2) · [数学图志](https://nuanyang-math.github.io/math-atlas/) · [TapTap](https://www.taptap.cn/developer/531353)
 
 ## 在线游戏
 
