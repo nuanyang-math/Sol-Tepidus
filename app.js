@@ -472,7 +472,7 @@ const filmArt = {
 const details = {
   sigil:   ['SIGIL', '#19dacf', '法术构筑', '键盘 / 鼠标', 81],
   tarot:   ['GOLDEN DAWN', '#f2c376', '塔罗构筑', '键盘 / 鼠标', 77],
-  economy: ['WORLD ROOT', '#3ce6cf', '经济策略', '开发中', 49],
+  economy: ['ROOT://WORLD', '#3ce6cf', '经济策略', '开发中', 49],
   club:    ['RECESS CLUB', '#ffae63', '逻辑推理', '触屏 / 鼠标', 73],
   night:   ['NIGHT SHIFT', '#f9ab46', '模拟经营', '触屏 / 鼠标', 86],
   popcorn: ['POPCORN', '#ffca38', '增量休闲', '触屏 / 鼠标', 80],
@@ -961,12 +961,12 @@ function selectWork(card, animate = false, dir = 1) {
   textOf('total', n2(pool.length));
   all('.filmCode').forEach(e => e.textContent = word);
   textOf('filmword', word);
-  textOf('filmname', card.dataset.status ? '暂定名 · 开发中' : title);
+  textOf('filmname', title);
   textOf('word', card.dataset.status ? 'IN DEVELOPMENT' : word);
   textOf('title', title);
   el('title').classList.toggle('long', title.length >= 7);
   el('kindMark').innerHTML = iconOf('pad');
-  textOf('category', card.dataset.status ? '暂定名 · 开发中' : card.dataset.kind === 'major' ? '中大型游戏' : '小游戏');
+  textOf('category', card.dataset.status ? '开发中' : card.dataset.kind === 'major' ? '中大型游戏' : '小游戏');
   textOf('genre', genre);
   textOf('control', card.dataset.status ? 'Unity' : control);
   textOf('accessLabel', card.dataset.status ? '引擎' : '操作');

@@ -45,7 +45,7 @@
 |:--|:--|:--|
 | [符码](https://nuanyang-math.github.io/Sol-Tepidus/?play=sigil) | Godot · 搭建完整法术节点构筑与伤害/法力数值体系（代表链路 35 节点、34 连线、172 魔力） | [TapTap 预约](https://www.taptap.cn/app/1235483) |
 | [黄金黎明](https://nuanyang-math.github.io/Sol-Tepidus/?play=tarot) | Unity · 设计全量卡牌数值与牌阵连锁，并通过自动化分布模拟标定通关分数 | [游戏档案](https://nuanyang-math.github.io/Sol-Tepidus/#library/tarot) |
-| [世界根权限](https://nuanyang-math.github.io/Sol-Tepidus/#library/economy) | Unity · 176 个国家节点、995 条连接、14 部门 72 项政策，按周滞后传导贸易与能源价格 | 暂定名 · 开发中 |
+| [世界根权限](https://nuanyang-math.github.io/Sol-Tepidus/#library/economy) | Unity · 176 个国家节点、995 条连接、14 部门 72 项政策，按周滞后传导贸易与能源价格 | 开发中 |
 
 ## [小游戏（09 款）](https://nuanyang-math.github.io/Sol-Tepidus/#mini)
 

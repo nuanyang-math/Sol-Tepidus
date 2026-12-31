@@ -185,7 +185,7 @@ html:not(.browsing),.playing{overflow:hidden}
 .brand .ico{width:.93em;height:.93em}
 #home nav{gap:.78vw;font-size:inherit}
 #home nav a{height:calc(var(--ph)*.89);min-height:0;justify-content:center;font:900 1em var(--strong);line-height:1;padding:0 .85em;letter-spacing:0;gap:.34em}
-#home nav .xhs{background:#ee1f40;border-color:#ff5470;transform:skewX(-8deg)}
+#home nav .xhs{background:#ee1f40;border-color:#ff5470}
 .xhs .ico{stroke-width:3}
 #home nav .git{padding:0;aspect-ratio:1}
 .git .ico{width:1.65em;height:1.65em}
@@ -246,7 +246,7 @@ html:not(.browsing),.playing{overflow:hidden}
 .counter span{font-size:.81em;color:var(--tone);margin-right:.23em}
 .counter i{height:1em;transform:skewX(-24deg);width:4px;background:var(--tone);margin:0 .32em;box-shadow:0 0 0 3px #080808}
 .counter em{font-style:normal}
-#openShelf{height:calc(var(--ph)*1.03);display:flex;align-items:center;gap:.54em;position:absolute;left:var(--gap);bottom:5.3vh;font:900 clamp(15px,1.42vw,26px)/1 var(--strong);padding:0 .9em;transform:skew(-10deg);border-color:#ffffff60}
+#openShelf{height:calc(var(--ph)*1.03);display:flex;align-items:center;gap:.54em;position:absolute;left:var(--gap);bottom:5.3vh;font:900 clamp(15px,1.42vw,26px)/1 var(--strong);padding:0 .9em;border-color:#ffffff60}
 #openShelf .ico:first-child{color:var(--tone)}
 #openShelf .ico:last-child{width:1em}
 
