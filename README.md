@@ -1,25 +1,29 @@
-# 暖阳 · Sol-Tepidus | 个人求职作品集
+# 暖阳 · Sol-Tepidus｜个人求职作品集
 
-[在线作品集](https://nuanyang-math.github.io/Sol-Tepidus/) · [游戏库](https://nuanyang-math.github.io/Sol-Tepidus/#library) · [游戏经历](https://nuanyang-math.github.io/Sol-Tepidus/#profile) · [数学图志](https://nuanyang-math.github.io/math-atlas/) · [TapTap 开发者](https://www.taptap.cn/developer/531353) · [小红书](https://www.xiaohongshu.com/user/profile/5d123eb50000000016019fd2)
+[在线作品集](https://nuanyang-math.github.io/Sol-Tepidus/) · [数值与系统拆解](https://nuanyang-math.github.io/Sol-Tepidus/#analysis) · [游戏库](https://nuanyang-math.github.io/Sol-Tepidus/#library) · [游戏经历](https://nuanyang-math.github.io/Sol-Tepidus/#profile) · [个人简历（PDF）](resume.pdf)
 
-> 四川大学数学专业在读研究生，聚焦数学建模驱动的游戏数值与系统设计，独立开发多款可玩中大型与休闲游戏原型及数学可视化网站。
+> 四川大学计算数学在读硕士（2027 届），求职方向为**游戏数值策划（战斗数值 / 系统与经济）**与系统策划。围绕数学建模、可复算表格与独立可玩原型构建作品集。
 
-[数值与系统拆解](https://nuanyang-math.github.io/Sol-Tepidus/#analysis) · [个人简历（PDF）](resume.pdf)
+## 面试官 3 分钟速览
 
-## 数值与系统拆解
+- **联系与简历**：公开邮箱 `3440820590@qq.com` · [查看 PDF 简历](resume.pdf) · [TapTap 开发者](https://www.taptap.cn/developer/531353) · [小红书](https://www.xiaohongshu.com/user/profile/5d123eb50000000016019fd2)
+- **优先查看**：[10 篇数值与系统拆解（附 Excel/CSV 复算模型）](https://nuanyang-math.github.io/Sol-Tepidus/#analysis) · [3 款中大型独立原型与五分钟实机](https://nuanyang-math.github.io/Sol-Tepidus/#library)
+- **分工边界**：本人主导规则架构、数值结构、公式推导与参数校验；AI 用于加速引擎工程落地与大样本测试脚本。
 
-| 项目 | 研究问题 | 配套资料 |
+## 数值与系统拆解（10 篇）
+
+| 项目 | 核心问题 | 配套资料 |
 |:--|:--|:--|
 | 《绝区零》 · 星见雅 / 南宫羽 / 浮波柚叶 | 五蓄一大，落霜够用吗？ | [全文](docs/zzz-rotation.md) · [Excel](docs/zzz-rotation.xlsx) |
 | 《绝区零》 · 伤害公式推导 | 一刀伤害，经过了哪些乘区？ | [全文](docs/zzz-damage.md) · [CSV](docs/zzz-damage.csv) |
 | 《原神》 · 深境螺旋与玛薇卡 | 深渊血量翻了三倍，输出也要翻三倍吗？ | [全文](docs/genshin.md) · [Excel](docs/genshin.xlsx) |
 | 《异环》 · 国服 1.0–1.4 | 卡池结束前，能攒够多少抽？ | [全文](docs/nte.md) · [Excel](docs/nte.xlsx) |
 | 《Apex 英雄》 · 地图与英雄 | 同一段转点，掩体能替你挡多少伤害？ | [全文](docs/apex-map.md) · [CSV](docs/apex-map.csv) |
-| 《城市:天际线 II》 · 动态模型 | 一座百万人口的城市，怎样维持平衡？ | [全文](docs/cities-growth.md) · [Excel](docs/cities-growth.xlsx) |
-| Apex 英雄 | 扩容一发子弹，击倒时间和换弹机会怎样变化？ | [全文](docs/apex-ttk.md) · [Excel](docs/apex-ttk.xlsx) |
-| 城市:天际线 II | 税率和租金分别怎样影响家庭结余？ | [全文](docs/cities-economy.md) · [Excel](docs/cities-economy.xlsx) |
-| 六道镇灵录 | 固定预算后，短路和密 S 哪条守得更久？ | [全文](docs/six-paths.md) · [Excel](docs/six-paths.xlsx) |
-| GameJam 动作卡牌 | 从看到相关牌到购齐核心牌，还差几次奖励？ | [全文](docs/gamejam.md) · [Excel](docs/gamejam.xlsx) |
+| 《城市：天际线 II》 · 动态模型 | 一座百万人口的城市，怎样维持平衡？ | [全文](docs/cities-growth.md) · [Excel](docs/cities-growth.xlsx) |
+| 《Apex 英雄》 · S29–S30 枪械 | 多一发子弹，能改变多少次交火？ | [全文](docs/apex-ttk.md) · [Excel](docs/apex-ttk.xlsx) |
+| 《城市：天际线 II》 · Economy 2.0 | 工资没变，家庭结余为什么少了近一半？ | [全文](docs/cities-economy.md) · [Excel](docs/cities-economy.xlsx) |
+| `[自研复盘]` 《六道镇灵录》 · Godot 0.12.1 | 让玩家自己画路，怎样避免只剩长 S？ | [全文](docs/six-paths.md) · [Excel](docs/six-paths.xlsx) |
+| `[自研复盘]` GameJam 动作卡牌 · 技能表 V0.2 | 99.2% 能看到相关牌，为什么还是凑不齐？ | [全文](docs/gamejam.md) · [Excel](docs/gamejam.xlsx) |
 
 ## [中大型游戏（03 款）](https://nuanyang-math.github.io/Sol-Tepidus/#library)
 
@@ -33,28 +37,28 @@
 
 ### 开发与数值建模工具
 
-- **独立开发与 AI 协同**:全部游戏均独立开发，调用 Codex、Gemini 等模型驱动 **Unity / Godot / H5** 实现。
-- **数值建模与自助验证**:使用 **Python / Excel** 建模，编写自定义 **Skill** 进行自动化测试与平衡校验。
-- **文档沉淀**:使用 **Markdown** 撰写系统与数值策划文档。
+- **数值建模与平衡验证**：使用 **Excel 参数配表与公式审计**、**MATLAB** 与 **Python** 搭建伤害、消耗及通关期望模型，编写自定义 **Skill** 跑自动化仿真并复核参数边界。
+- **系统拆解与文档沉淀**：使用 **Markdown** 沉淀规则推导、受控实验与可复算工作簿。
+- **AI 协同独立原型开发**：本人主导规则与数值架构，调用 Codex、Gemini 等模型辅助 **Unity / Godot / H5** 工程实现。
 
 | 游戏 | 独立开发职责与核心设计 | 其他入口 |
 |:--|:--|:--|
-| [符码 · 沉灯地底](https://nuanyang-math.github.io/Sol-Tepidus/?play=sigil) | Godot · 负责完整法术体系搭建、系统构建及伤害/法力消耗等数值体系 | [TapTap 预约](https://www.taptap.cn/app/1235483) |
-| [塔罗 · 黄金黎明](https://nuanyang-math.github.io/Sol-Tepidus/?play=tarot) | Unity · 负责卡牌作用数值与核心玩法，并通过自动化测试确立通关分数 | [游戏档案](https://nuanyang-math.github.io/Sol-Tepidus/#library/tarot) |
-| [ROOT://WORLD](https://nuanyang-math.github.io/Sol-Tepidus/#library/economy) | Unity · 176 个国家节点、995 条连接，按周更新政策与贸易、航道和能源价格 | 暂定名 · 开发中 |
+| [符码 · 沉灯地底](https://nuanyang-math.github.io/Sol-Tepidus/?play=sigil) | Godot · 搭建完整法术节点构筑与伤害/法力数值体系（代表链路 35 节点、34 连线、172 魔力） | [TapTap 预约](https://www.taptap.cn/app/1235483) |
+| [塔罗 · 黄金黎明](https://nuanyang-math.github.io/Sol-Tepidus/?play=tarot) | Unity · 设计全量卡牌数值与牌阵连锁，并通过自动化分布模拟标定通关分数 | [游戏档案](https://nuanyang-math.github.io/Sol-Tepidus/#library/tarot) |
+| [ROOT://WORLD](https://nuanyang-math.github.io/Sol-Tepidus/#library/economy) | Unity · 176 个国家节点、995 条连接、14 部门 72 项政策，按周滞后传导贸易与能源价格 | 暂定名 · 开发中 |
 
 ## [小游戏（09 款）](https://nuanyang-math.github.io/Sol-Tepidus/#mini)
 
 | 游戏 | 玩法 | 其他入口 |
 |:--|:--|:--|
+| [概率怪奇研究所](https://nuanyang-math.github.io/Sol-Tepidus/?play=problab) | 用 160 道实验题挑战概率直觉。 |  |
 | [课间推理社](https://nuanyang-math.github.io/Sol-Tepidus/?play=club) | 从同学的证词里找出说谎的人。 | [TapTap 测试](https://www.taptap.cn/app/1130039) |
 | [暮灯便利店](https://nuanyang-math.github.io/Sol-Tepidus/?play=night) | 白天备餐卖货，夜里用收入守住店门。 |  |
-| [寰宇爆米花](https://nuanyang-math.github.io/Sol-Tepidus/?play=popcorn) | 滑动热锅，把玉米爆成一片星海。 |  |
-| [星潮天平](https://nuanyang-math.github.io/Sol-Tepidus/?play=tide) | 摆下方块消行，别让天平翻倒。 |  |
 | [开店有方](https://nuanyang-math.github.io/Sol-Tepidus/?play=store) | 划分区域，给顾客留出一条好逛的路。 |  |
+| [星潮天平](https://nuanyang-math.github.io/Sol-Tepidus/?play=tide) | 摆下方块消行，别让天平翻倒。 |  |
 | [天工铸剑](https://nuanyang-math.github.io/Sol-Tepidus/?play=forge) | 掌握落锤时机，打造自己的神兵。 |  |
 | [山岚汤宿](https://nuanyang-math.github.io/Sol-Tepidus/?play=inn) | 在雪山脚下建一间温泉旅馆。 |  |
-| [概率怪奇研究所](https://nuanyang-math.github.io/Sol-Tepidus/?play=problab) | 用 160 道实验题挑战概率直觉。 |  |
+| [寰宇爆米花](https://nuanyang-math.github.io/Sol-Tepidus/?play=popcorn) | 滑动热锅，把玉米爆成一片星海。 |  |
 | [删除整个世界](https://nuanyang-math.github.io/Sol-Tepidus/?play=erase) | 从一张试卷开始，擦掉整个世界。 |  |
 
 ## [网站作品（02 个）](https://nuanyang-math.github.io/Sol-Tepidus/#sites)
@@ -66,9 +70,9 @@
 
 在仓库根目录运行 `python -m http.server 8080 --bind 127.0.0.1`，打开 [本地主页](http://127.0.0.1:8080/)。可分别用 `#analysis`、`#library`、`#mini` 和 `#sites` 检查报告、游戏和网站入口。
 
-- 联系信息与公开简历由 app.js 的 PORTFOLIO_CONFIG 指定。
-- NUMERICAL_REPORTS 管理文章及 docs 下的 Markdown、Excel 链接。仅 published 条目会出现在页面上。
-- designHighlights 与 gameDossiers 管理各项目说明。五分钟实机优先使用 videoSrc 指向的 720p 网页版，bilibiliBvid 保留 B 站原片入口。仅在实机预览页加载播放器。PORTFOLIO_CONFIG.previewVolume 控制初始音量，默认为 10%，可手动调节。只支持硬件调音的设备默认静音。
+- 联系信息与公开简历由 `app.js` 的 `PORTFOLIO_CONFIG` 指定。
+- `NUMERICAL_REPORTS` 管理文章及 `docs/` 下的 Markdown、Excel/CSV 链接，支持 `#analysis/<id>` 深链分享与站内展开全文。仅 `published` 条目会出现在页面上。
+- `designHighlights` 与 `gameDossiers` 管理各项目说明。五分钟实机优先使用 `videoSrc` 指向的 720p 网页版，`bilibiliBvid` 保留 B 站原片入口。仅在实机预览页加载播放器。`PORTFOLIO_CONFIG.previewVolume` 控制初始音量，默认为 10%，可手动调节。只支持硬件调音的设备默认静音。
 - 图片、字体、游戏数据包和 [素材署名](credits.txt) 与前端代码分开维护。更新前端不需要重新上传游戏包。
 
 发布前运行 `node --check app.js`、`git diff --check` 和 `git diff --stat`，确认变更范围后从功能分支发起 PR。

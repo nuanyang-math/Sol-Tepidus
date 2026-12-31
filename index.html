@@ -4,23 +4,28 @@
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
  <meta name="theme-color" content="#0c0c0d">
- <title>暖阳 · Sol-Tepidus | 游戏与数学交互作品集</title>
- <meta name="description" content="暖阳（Sol-Tepidus）的个人求职作品集:四川大学数学专业在读研究生，聚焦数值与系统设计、独立游戏原型开发与数学可视化。包含《符码》《塔罗》《ROOT://WORLD》及 9 款在线可玩小游戏。">
+ <title>暖阳 · Sol-Tepidus | 游戏数值策划与独立开发作品集</title>
+ <link rel="canonical" href="https://nuanyang-math.github.io/Sol-Tepidus/">
+ <meta name="description" content="暖阳（Sol-Tepidus）的个人求职作品集：四川大学计算数学在读硕士（2027 届），求职方向为游戏数值策划与系统策划。收录 10 篇附 Excel / CSV 复算模型的数值与系统拆解、《符码》《塔罗》《ROOT://WORLD》及 9 款在线可玩小游戏。">
  <meta property="og:type" content="website">
+ <meta property="og:locale" content="zh_CN">
  <meta property="og:site_name" content="暖阳 · Sol-Tepidus">
  <meta property="og:url" content="https://nuanyang-math.github.io/Sol-Tepidus/">
- <meta property="og:title" content="暖阳 · Sol-Tepidus | 游戏与数学交互作品集">
- <meta property="og:description" content="数学背景 × 独立游戏制作者:3 款中大型游戏、9 款在线可玩小游戏、数学可视化网站与设计品味档案。">
+ <meta property="og:title" content="暖阳 · Sol-Tepidus | 游戏数值策划与独立开发作品集">
+ <meta property="og:description" content="计算数学硕士 × 游戏数值与系统策划：10 篇附表格复算的数值拆解、3 款中大型独立原型、9 款在线可玩小游戏与深度游戏经历。">
  <meta property="og:image" content="https://nuanyang-math.github.io/Sol-Tepidus/sigil.webp">
+ <meta property="og:image:width" content="1920">
+ <meta property="og:image:height" content="1080">
+ <meta property="og:image:alt" content="暖阳 · Sol-Tepidus 个人作品集封面《符码 · 沉灯地底》">
  <meta name="twitter:card" content="summary_large_image">
- <meta name="twitter:title" content="暖阳 · Sol-Tepidus | 游戏与数学交互作品集">
- <meta name="twitter:description" content="数学背景 × 独立游戏制作者:3 款中大型游戏、9 款在线可玩小游戏与数学可视化网站。">
+ <meta name="twitter:title" content="暖阳 · Sol-Tepidus | 游戏数值策划与独立开发作品集">
+ <meta name="twitter:description" content="计算数学硕士 × 游戏数值与系统策划：10 篇附表格复算的数值拆解、3 款中大型独立原型与 9 款在线可玩小游戏。">
  <meta name="twitter:image" content="https://nuanyang-math.github.io/Sol-Tepidus/sigil.webp">
  <link rel="icon" href="sun.svg" type="image/svg+xml">
  <link rel="preload" href="brand.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" href="type.woff2?v=studio" as="font" type="font/woff2" crossorigin>
- <link rel="stylesheet" href="style.css?v=controls-1">
- <script defer src="app.js?v=controls-1"></script>
+ <link rel="stylesheet" href="style.css?v=upgrade-1">
+ <script defer src="app.js?v=upgrade-1"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -72,21 +77,28 @@
   <svg class="ico soundOff" aria-hidden="true"><use href="#i-sound-off"/></svg>
  </button>
  </div>
- <div class="quickNav" role="navigation" aria-label="站内快捷导航">
+ <nav class="quickNav" aria-label="站内快捷导航">
   <a href="#top" data-nav="home">首页</a>
   <a href="#analysis" data-nav="analysis">数值拆解</a>
   <a href="#library" data-nav="major">中大型</a>
   <a href="#mini" data-nav="mini">小游戏</a>
-  <a href="#sites" data-nav="sites">网站</a>
+  <a href="#skills" data-nav="skills">能力栈</a>
   <a href="#profile" data-nav="profile">游戏经历</a>
- </div>
+ </nav>
  <nav aria-label="联系与社交">
+  <a class="resumeBtn" id="headerResume" href="resume.pdf" target="_blank" rel="noopener" aria-label="查看 PDF 简历" title="查看 PDF 简历"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span>简历 PDF</span></a>
   <button type="button" class="contactBtn" id="openContact" aria-label="联系与简历" title="联系与简历" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>联系我</span></button>
   <a class="xhs" href="https://www.xiaohongshu.com/user/profile/5d123eb50000000016019fd2" target="_blank" rel="noopener">小红书<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   <a class="tap" href="https://www.taptap.cn/developer/531353" target="_blank" rel="noopener" aria-label="TapTap 开发者主页">TapTap</a>
   <a class="git" href="https://github.com/nuanyang-math" target="_blank" rel="noopener" aria-label="GitHub 主页" title="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg></a>
  </nav>
 </header>
+<nav class="landingRail" id="landingRail" aria-label="首页分屏导航" hidden>
+ <a href="#top" data-section="top" aria-label="首屏概览" title="首屏概览"><span>01</span></a>
+ <a href="#skills" data-section="skills" aria-label="开发与建模栈" title="开发与建模栈"><span>02</span></a>
+ <a href="#profile" data-section="profile" aria-label="游戏经历" title="游戏经历"><span>03</span></a>
+ <a href="#sites" data-section="sites" aria-label="网站项目" title="网站项目"><span>04</span></a>
+</nav>
 <main id="landing" aria-label="Sol-Tepidus 个人主页">
  <div id="top" class="intro">
   <div class="set" aria-hidden="true">
@@ -101,15 +113,22 @@
         <svg class="undersign" viewBox="0 0 510 27" preserveAspectRatio="none" aria-hidden="true">
           <path d="m3 19 458-17-18 15L71 15l12 8Z" fill="#f9e211"/><path d="m472 2-17 15 12 1L484 2zm21 0-17 16h12l19-16z" fill="#fff"/>
         </svg>
-        <div class="roleLine"><span>暖阳</span><i>/</i><b>数学背景 × 独立游戏制作者</b><em>求职方向:数值 · 系统策划</em></div>
+        <div class="roleLine"><span>暖阳</span><i>/</i><b>四川大学计算数学硕士（2027 届）</b><em>求职方向：数值 · 系统策划</em></div>
       </div>
-      <p class="about"><span>四川大学数学专业在读研究生，</span><span>做过三年考研辅导，做过数学科普网站，</span><span>做过小红书小游戏，正在开发中型独立游戏</span></p>
+      <p class="about"><span>10 篇附 Excel / CSV 复算模型的游戏数值与系统拆解，</span><span>3 款独立开发中大型原型（Godot / Unity）与 9 款 H5 小游戏，</span><span>4,200+ 小时深度竞技、刷宝构筑与宏观模拟玩家履历</span></p>
       <div class="gates" aria-label="作品分类">
-        <a class="gate libraryGate" id="enterLibrary" href="#library">
-          <span class="gateIcon"><svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg></span>
-          <b>中大型游戏</b><span class="amount">03 款</span>
-          <span class="goIcon"><svg class="ico" aria-hidden="true"><use href="#i-start"/></svg></span>
-        </a>
+        <div class="primaryGates">
+          <a class="gate libraryGate analysisHeroGate" href="#analysis">
+            <span class="gateIcon"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>
+            <b>数值拆解</b><span class="amount" id="reportTotal">10 篇</span>
+            <span class="goIcon"><svg class="ico" aria-hidden="true"><use href="#i-start"/></svg></span>
+          </a>
+          <a class="gate libraryGate" id="enterLibrary" href="#library">
+            <span class="gateIcon"><svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg></span>
+            <b>中大型游戏</b><span class="amount">03 款</span>
+            <span class="goIcon"><svg class="ico" aria-hidden="true"><use href="#i-start"/></svg></span>
+          </a>
+        </div>
         <div class="siteGates">
           <a class="gate miniGate" href="#mini">
             <span class="gateIcon"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg></span>
@@ -120,10 +139,6 @@
             <b>网站作品</b><small>02 个</small><svg class="ico arrow" aria-hidden="true"><use href="#i-next"/></svg>
           </a>
         </div>
-        <a class="gate analysisGate" href="#analysis">
-          <span class="gateIcon"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>
-          <b>数值与系统拆解</b><small id="reportTotal">10 篇</small><svg class="ico arrow" aria-hidden="true"><use href="#i-next"/></svg>
-        </a>
       </div>
     </div>
     <section class="viewer" aria-label="作品展示">
@@ -150,11 +165,153 @@
   </div>
   <div class="homeFloor">
     <div class="floorLinks">
-      <a class="logJump" href="#sites"><span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></span>我的网站项目 <small>WEBSITES</small></a>
+      <a class="logJump" href="#skills"><span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></span>能力与建模栈 <small>TOOLCHAIN</small></a>
       <button type="button" class="logJump contactJump" id="floorContact"><span><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>联系与简历 <small>CONTACT / CV</small></button>
     </div>
   </div>
  </div>
+<section id="skills" aria-labelledby="skillsTitle" tabindex="-1">
+ <div class="recordPane">
+  <div class="recordHeading">
+   <div>
+    <div class="flag"><b>能力与工作流</b><i>CAPABILITIES &amp; TOOLCHAIN</i><em></em></div>
+    <h2 id="skillsTitle">开发与建模栈<span>.</span></h2>
+   </div>
+   <p>本人主导规则架构、数值结构、公式推导与参数校验；<br>AI 用于加速引擎工程落地与大样本测试脚本，再回到实机检验手感。</p>
+  </div>
+  <div class="skillGrid" aria-label="核心能力矩阵">
+   <article class="tasteCard skillCard">
+    <div class="tasteMeta"><b>01 · 数值建模与平衡验证</b><span>NUMERICAL MODELING</span></div>
+    <h3>Excel · MATLAB · Python</h3>
+    <p>使用 Excel 参数配表与公式审计、MATLAB 与 Python 搭建伤害、消耗及通关期望模型，并编写自定义 Skill 跑自动化仿真，用分位数结果反推平衡参数。</p>
+    <div class="skillTags"><span>Excel 配表审计</span><span>MATLAB</span><span>Python</span><span>自动化仿真</span></div>
+   </article>
+   <article class="tasteCard skillCard">
+    <div class="tasteMeta"><b>02 · 系统拆解与文档沉淀</b><span>DOCUMENTATION</span></div>
+    <h3>Markdown · 可复算模型</h3>
+    <p>用 Markdown 记录规则边界、公式推导与受控实验，每篇均附可复算的 Excel / CSV 表格，支持直接替换输入重算并核对结论。</p>
+    <div class="skillTags"><span>Markdown</span><span>公式推导</span><span>受控实验</span><span>系统设计</span></div>
+   </article>
+   <article class="tasteCard skillCard">
+    <div class="tasteMeta"><b>03 · AI 协同独立原型开发</b><span>ENGINE &amp; PROTOTYPING</span></div>
+    <h3>Unity · Godot · H5</h3>
+    <p>本人负责核心系统与数值架构，借助 Codex / Gemini 加速工程实现：用 Godot 做《符码》，用 Unity 搭起《塔罗》牌桌和《ROOT://WORLD》经济模拟，并交付 9 款 H5 小游戏。</p>
+    <div class="skillTags"><span>Unity</span><span>Godot</span><span>H5</span><span>Codex / Gemini</span></div>
+   </article>
+  </div>
+ </div>
+</section>
+<section id="profile" aria-labelledby="profileTitle" tabindex="-1">
+ <div class="recordPane">
+  <div class="recordHeading">
+   <div>
+    <div class="flag"><b>玩家档案</b><i>PLAYER LOG</i><em></em></div>
+    <h2 id="profileTitle">游戏经历<span>.</span></h2>
+   </div>
+   <p>在 Steam 上，我把一半多的游戏时间都给了《Apex 英雄》。<br>高强度竞技之外，我也热衷拆解长线数值构筑与宏观模拟系统。</p>
+  </div>
+  <div class="tasteGrid" aria-label="影响我设计观的代表作">
+   <article class="tasteCard">
+    <div class="tasteMeta"><b>01 · 竞技节奏与信息博弈</b><span>2,311.1 h · 全成就</span></div>
+    <h3>Apex 英雄</h3>
+    <p>重点观察高机动对抗下的 TTK 反馈曲线、身位与信息差博弈，以及技能与枪械在团队配队中的风险收益平衡。</p>
+    <div class="cardLinks"><a href="#analysis/apex-ttk">枪械 TTK 拆解 →</a><a href="#analysis/apex-map">地图暴露与英雄 →</a></div>
+   </article>
+   <article class="tasteCard">
+    <div class="tasteMeta"><b>02 · 长线构筑与数值乘区</b><span>644.3 h · 164/193 成就</span></div>
+    <h3>星际战甲</h3>
+    <p>拆解 MOD 词条叠加、乘区膨胀控制与刷宝循环，直接启发了我在《符码》《塔罗》中对构筑联动与数值反馈的设计。</p>
+    <div class="cardLinks"><a href="#library/sigil">《符码》档案 →</a><a href="#library/tarot">《塔罗》档案 →</a></div>
+   </article>
+   <article class="tasteCard">
+    <div class="tasteMeta"><b>03 · 宏观涌现与资源流转</b><span>207.2 h · 系统模拟</span></div>
+    <h3>城市：天际线 II</h3>
+    <p>关注交通、财政与供需网络的连锁反馈，这类「改一处参数牵动全局」的涌现体验也是《ROOT://WORLD》的核心方向。</p>
+    <div class="cardLinks"><a href="#analysis/cities-growth">百万人口模型 →</a><a href="#analysis/cities-economy">经济现金流 →</a><a href="#library/economy">ROOT://WORLD →</a></div>
+   </article>
+  </div>
+  <div class="recordLayout">
+   <section class="pcLog" aria-label="Steam 游玩记录">
+    <div class="pcTop">
+     <h3><svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg>Steam</h3>
+     <span><b>91</b> 款游戏</span><span><b>4,264</b> 小时</span>
+    </div>
+    <table class="historyTable" aria-label="我的 Steam 游戏选录，按总时长排列">
+     <thead><tr><th scope="col">游戏</th><th scope="col">总时长</th><th scope="col">成就</th></tr></thead>
+     <tbody>
+      <tr><th scope="row"><span>01</span>Apex 英雄</th><td>2,311.1 <small>h</small></td><td>12/12<i aria-hidden="true" style="--part:100.00%"></i></td></tr>
+      <tr><th scope="row"><span>02</span>星际战甲</th><td>644.3 <small>h</small></td><td>164/193<i aria-hidden="true" style="--part:84.97%"></i></td></tr>
+      <tr><th scope="row"><span>03</span>城市：天际线 II</th><td>207.2 <small>h</small></td><td>15/44<i aria-hidden="true" style="--part:34.09%"></i></td></tr>
+      <tr><th scope="row"><span>04</span>战地风云 2042</th><td>100.9 <small>h</small></td><td>19/34<i aria-hidden="true" style="--part:55.88%"></i></td></tr>
+      <tr><th scope="row"><span>05</span>幻兽帕鲁</th><td>58.1 <small>h</small></td><td>8/10<i aria-hidden="true" style="--part:80.00%"></i></td></tr>
+      <tr><th scope="row"><span>06</span>怪物猎人：世界</th><td>51.3 <small>h</small></td><td>30/100<i aria-hidden="true" style="--part:30.00%"></i></td></tr>
+     </tbody>
+     <tbody hidden>
+      <tr><th scope="row"><span>07</span>僵尸世界大战：劫后余生</th><td>47.6 <small>h</small></td><td>16/35<i aria-hidden="true" style="--part:45.71%"></i></td></tr>
+      <tr><th scope="row"><span>08</span>影之刃零</th><td>36.8 <small>h</small></td><td>53/66<i aria-hidden="true" style="--part:80.30%"></i></td></tr>
+      <tr><th scope="row"><span>09</span>双人成行</th><td>35.7 <small>h</small></td><td>11/20<i aria-hidden="true" style="--part:55.00%"></i></td></tr>
+      <tr><th scope="row"><span>10</span>暖雪</th><td>34.8 <small>h</small></td><td>105/158<i aria-hidden="true" style="--part:66.46%"></i></td></tr>
+      <tr><th scope="row"><span>11</span>极限竞速：地平线 6</th><td>32.9 <small>h</small></td><td>36/57<i aria-hidden="true" style="--part:63.16%"></i></td></tr>
+      <tr><th scope="row"><span>12</span>城市：天际线</th><td>31.7 <small>h</small></td><td>2/124<i aria-hidden="true" style="--part:1.61%"></i></td></tr>
+     </tbody>
+     <tbody hidden>
+      <tr><th scope="row"><span>13</span>极限竞速：地平线 5</th><td>29.4 <small>h</small></td><td>49/137<i aria-hidden="true" style="--part:35.77%"></i></td></tr>
+      <tr><th scope="row"><span>14</span>战地风云 1</th><td>26.8 <small>h</small></td><td>9/50<i aria-hidden="true" style="--part:18.00%"></i></td></tr>
+      <tr><th scope="row"><span>15</span>双点博物馆</th><td>26.2 <small>h</small></td><td>20/44<i aria-hidden="true" style="--part:45.45%"></i></td></tr>
+      <tr><th scope="row"><span>16</span>木筏</th><td>25.9 <small>h</small></td><td>34/104<i aria-hidden="true" style="--part:32.69%"></i></td></tr>
+      <tr><th scope="row"><span>17</span>死亡细胞</th><td>25.4 <small>h</small></td><td>74/121<i aria-hidden="true" style="--part:61.16%"></i></td></tr>
+      <tr><th scope="row"><span>18</span>海狸浮生记</th><td>23.7 <small>h</small></td><td>—</td></tr>
+     </tbody>
+     <tbody hidden>
+      <tr><th scope="row"><span>19</span>黑神话：悟空</th><td>23.6 <small>h</small></td><td>70/81<i aria-hidden="true" style="--part:86.42%"></i></td></tr>
+      <tr><th scope="row"><span>20</span>霍格沃茨之遗</th><td>22.7 <small>h</small></td><td>21/45<i aria-hidden="true" style="--part:46.67%"></i></td></tr>
+      <tr><th scope="row"><span>21</span>赛博朋克 2077</th><td>20.4 <small>h</small></td><td>11/44<i aria-hidden="true" style="--part:25.00%"></i></td></tr>
+      <tr><th scope="row"><span>22</span>双影奇境</th><td>20.4 <small>h</small></td><td>6/20<i aria-hidden="true" style="--part:30.00%"></i></td></tr>
+      <tr><th scope="row"><span>23</span>森林</th><td>20.1 <small>h</small></td><td>13/45<i aria-hidden="true" style="--part:28.89%"></i></td></tr>
+      <tr><th scope="row"><span>24</span>土豆兄弟</th><td>20.1 <small>h</small></td><td>40/83<i aria-hidden="true" style="--part:48.19%"></i></td></tr>
+     </tbody>
+     <tbody hidden>
+      <tr><th scope="row"><span>25</span>鲁特里一家死了</th><td>20.0 <small>h</small></td><td>11/22<i aria-hidden="true" style="--part:50.00%"></i></td></tr>
+      <tr><th scope="row"><span>26</span>戴森球计划</th><td>20.0 <small>h</small></td><td>—</td></tr>
+      <tr><th scope="row"><span>27</span>哈迪斯 2</th><td>19.4 <small>h</small></td><td>13/50<i aria-hidden="true" style="--part:26.00%"></i></td></tr>
+      <tr><th scope="row"><span>28</span>致命公司</th><td>19.3 <small>h</small></td><td>—</td></tr>
+      <tr><th scope="row"><span>29</span>通神榜</th><td>19.2 <small>h</small></td><td>108/124<i aria-hidden="true" style="--part:87.10%"></i></td></tr>
+      <tr><th scope="row"><span>30</span>怪物猎人：崛起</th><td>14.7 <small>h</small></td><td>4/100<i aria-hidden="true" style="--part:4.00%"></i></td></tr>
+     </tbody>
+    </table>
+    <div class="rankControls">
+     <span>常玩选录 <b>30</b> 款</span>
+     <div class="switches">
+      <button type="button" id="priorPage" aria-label="上一页游玩记录"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <span id="recordPage" aria-live="polite">1 / 5</span>
+      <button type="button" id="nextPage" aria-label="下一页游玩记录"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+     </div>
+    </div>
+   </section>
+   <div class="passCase">
+    <section class="pass sky" aria-label="原神游玩记录">
+     <svg class="emblem" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="74" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M100 0 123 77 200 100 123 123 100 200 77 123 0 100 77 77zm0 55L84 100l16 45 16-45Z" fill="currentColor" fill-rule="evenodd"/>
+      <path d="M25 25 75 53 53 75ZM175 175l-50-28 22-22ZM25 175l28-50 22 22Zm150-150-28 50-22-22Z" fill="currentColor"/>
+     </svg>
+     <div class="passTop"><h3>原神</h3><span>Lv. 60</span><b>GENSHIN IMPACT</b></div>
+     <div class="days"><span>活跃</span><strong>2,263</strong> 天</div>
+     <dl><div><dt>成就</dt><dd>1,743</dd></div><div><dt>角色</dt><dd>101</dd></div><div><dt>深境螺旋</dt><dd>12-3</dd></div></dl>
+     <div class="passLinks"><a href="#analysis/genshin">查看深渊与养成拆解 →</a></div>
+    </section>
+    <section class="pass city" aria-label="绝区零游玩记录">
+     <svg class="emblem" viewBox="0 0 200 200" aria-hidden="true"><path d="M118 0h53l-60 78h73L44 200l39-90H21Z" fill="currentColor"/><path d="M25 58h26m-40 16h27m117 55h37m-54 16h33" fill="none" stroke="currentColor" stroke-width="8"/></svg>
+     <div class="passTop"><h3>绝区零</h3><span>Lv. 60</span><b>ZENLESS ZONE ZERO</b></div>
+     <div class="days"><span>活跃</span><strong>901</strong> 天</div>
+     <dl><div><dt>危局强袭战 <i>HARD</i></dt><dd>65,000</dd></div><div><dt>式舆防卫战</dt><dd>135,397</dd></div></dl>
+     <div class="passLinks"><a href="#analysis/zzz-rotation">五蓄一大排轴 →</a><a href="#analysis/zzz-damage">完整伤害公式 →</a></div>
+    </section>
+   </div>
+  </div>
+  <div class="snapshotNote">游玩记录整理于 2026 年 12 月，手动更新。</div>
+ </div>
+</section>
 <section id="sites" aria-labelledby="sitesTitle" tabindex="-1">
  <div class="recordPane">
   <div class="recordHeading">
@@ -188,143 +345,6 @@
     </div>
    </article>
   </div>
- </div>
-</section>
-<section id="profile" aria-labelledby="profileTitle" tabindex="-1">
- <div class="recordPane">
-  <div class="recordHeading">
-   <div>
-    <div class="flag"><b>玩家档案</b><i>PLAYER LOG</i><em></em></div>
-    <h2 id="profileTitle">游戏经历<span>.</span></h2>
-   </div>
-   <p>在 Steam 上，我把一半多的游戏时间都给了《Apex 英雄》。<br>高强度竞技之外，我也热衷拆解长线数值构筑与宏观模拟系统。</p>
-  </div>
-  <div class="tasteGrid" aria-label="影响我设计观的代表作">
-   <article class="tasteCard">
-    <div class="tasteMeta"><b>01 · 竞技节奏与信息博弈</b><span>2,311.1 h · 全成就</span></div>
-    <h3>Apex 英雄</h3>
-    <p>重点观察高机动对抗下的 TTK 反馈曲线、身位与信息差博弈，以及技能与枪械在团队配队中的风险收益平衡。</p>
-   </article>
-   <article class="tasteCard">
-    <div class="tasteMeta"><b>02 · 长线构筑与数值乘区</b><span>644.3 h · 164/193 成就</span></div>
-    <h3>星际战甲</h3>
-    <p>拆解 MOD 词条叠加、乘区膨胀控制与刷宝循环，直接启发了我在《符码》《塔罗》中对构筑联动与数值反馈的设计。</p>
-   </article>
-   <article class="tasteCard">
-    <div class="tasteMeta"><b>03 · 宏观涌现与资源流转</b><span>207.2 h · 系统模拟</span></div>
-    <h3>城市:天际线 2</h3>
-    <p>关注交通、财政与供需网络的连锁反馈，这类「改一处参数牵动全局」的涌现体验也是《ROOT://WORLD》的核心方向。</p>
-   </article>
-  </div>
-  <div class="recordLayout">
-   <section class="pcLog" aria-label="Steam 游玩记录">
-    <div class="pcTop">
-     <h3><svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg>Steam</h3>
-     <span><b>91</b> 款游戏</span><span><b>4,264</b> 小时</span>
-    </div>
-    <table class="historyTable" aria-label="我的 Steam 游戏选录，按总时长排列">
-     <thead><tr><th scope="col">游戏</th><th scope="col">总时长</th><th scope="col">成就</th></tr></thead>
-     <tbody>
-      <tr><th scope="row"><span>01</span>Apex 英雄</th><td>2,311.1 <small>h</small></td><td>12/12<i aria-hidden="true" style="--part:100.00%"></i></td></tr>
-      <tr><th scope="row"><span>02</span>星际战甲</th><td>644.3 <small>h</small></td><td>164/193<i aria-hidden="true" style="--part:84.97%"></i></td></tr>
-      <tr><th scope="row"><span>03</span>城市:天际线 2</th><td>207.2 <small>h</small></td><td>15/44<i aria-hidden="true" style="--part:34.09%"></i></td></tr>
-      <tr><th scope="row"><span>04</span>战地风云 2042</th><td>100.9 <small>h</small></td><td>19/34<i aria-hidden="true" style="--part:55.88%"></i></td></tr>
-      <tr><th scope="row"><span>05</span>幻兽帕鲁</th><td>58.1 <small>h</small></td><td>8/10<i aria-hidden="true" style="--part:80.00%"></i></td></tr>
-      <tr><th scope="row"><span>06</span>怪物猎人:世界</th><td>51.3 <small>h</small></td><td>30/100<i aria-hidden="true" style="--part:30.00%"></i></td></tr>
-     </tbody>
-     <tbody hidden>
-      <tr><th scope="row"><span>07</span>僵尸世界大战:劫后余生</th><td>47.6 <small>h</small></td><td>16/35<i aria-hidden="true" style="--part:45.71%"></i></td></tr>
-      <tr><th scope="row"><span>08</span>影之刃零</th><td>36.8 <small>h</small></td><td>53/66<i aria-hidden="true" style="--part:80.30%"></i></td></tr>
-      <tr><th scope="row"><span>09</span>双人成行</th><td>35.7 <small>h</small></td><td>11/20<i aria-hidden="true" style="--part:55.00%"></i></td></tr>
-      <tr><th scope="row"><span>10</span>暖雪</th><td>34.8 <small>h</small></td><td>105/158<i aria-hidden="true" style="--part:66.46%"></i></td></tr>
-      <tr><th scope="row"><span>11</span>极限竞速:地平线 6</th><td>32.9 <small>h</small></td><td>36/57<i aria-hidden="true" style="--part:63.16%"></i></td></tr>
-      <tr><th scope="row"><span>12</span>城市:天际线</th><td>31.7 <small>h</small></td><td>2/124<i aria-hidden="true" style="--part:1.61%"></i></td></tr>
-     </tbody>
-     <tbody hidden>
-      <tr><th scope="row"><span>13</span>极限竞速:地平线 5</th><td>29.4 <small>h</small></td><td>49/137<i aria-hidden="true" style="--part:35.77%"></i></td></tr>
-      <tr><th scope="row"><span>14</span>战地风云 1</th><td>26.8 <small>h</small></td><td>9/50<i aria-hidden="true" style="--part:18.00%"></i></td></tr>
-      <tr><th scope="row"><span>15</span>双点博物馆</th><td>26.2 <small>h</small></td><td>20/44<i aria-hidden="true" style="--part:45.45%"></i></td></tr>
-      <tr><th scope="row"><span>16</span>木筏</th><td>25.9 <small>h</small></td><td>34/104<i aria-hidden="true" style="--part:32.69%"></i></td></tr>
-      <tr><th scope="row"><span>17</span>死亡细胞</th><td>25.4 <small>h</small></td><td>74/121<i aria-hidden="true" style="--part:61.16%"></i></td></tr>
-      <tr><th scope="row"><span>18</span>海狸浮生记</th><td>23.7 <small>h</small></td><td>—</td></tr>
-     </tbody>
-     <tbody hidden>
-      <tr><th scope="row"><span>19</span>黑神话:悟空</th><td>23.6 <small>h</small></td><td>70/81<i aria-hidden="true" style="--part:86.42%"></i></td></tr>
-      <tr><th scope="row"><span>20</span>霍格沃茨之遗</th><td>22.7 <small>h</small></td><td>21/45<i aria-hidden="true" style="--part:46.67%"></i></td></tr>
-      <tr><th scope="row"><span>21</span>赛博朋克 2077</th><td>20.4 <small>h</small></td><td>11/44<i aria-hidden="true" style="--part:25.00%"></i></td></tr>
-      <tr><th scope="row"><span>22</span>双影奇境</th><td>20.4 <small>h</small></td><td>6/20<i aria-hidden="true" style="--part:30.00%"></i></td></tr>
-      <tr><th scope="row"><span>23</span>森林</th><td>20.1 <small>h</small></td><td>13/45<i aria-hidden="true" style="--part:28.89%"></i></td></tr>
-      <tr><th scope="row"><span>24</span>土豆兄弟</th><td>20.1 <small>h</small></td><td>40/83<i aria-hidden="true" style="--part:48.19%"></i></td></tr>
-     </tbody>
-     <tbody hidden>
-      <tr><th scope="row"><span>25</span>鲁特里一家死了</th><td>20 <small>h</small></td><td>11/22<i aria-hidden="true" style="--part:50.00%"></i></td></tr>
-      <tr><th scope="row"><span>26</span>戴森球计划</th><td>20 <small>h</small></td><td>—</td></tr>
-      <tr><th scope="row"><span>27</span>哈迪斯 2</th><td>19.4 <small>h</small></td><td>13/50<i aria-hidden="true" style="--part:26.00%"></i></td></tr>
-      <tr><th scope="row"><span>28</span>致命公司</th><td>19.3 <small>h</small></td><td>—</td></tr>
-      <tr><th scope="row"><span>29</span>通神榜</th><td>19.2 <small>h</small></td><td>108/124<i aria-hidden="true" style="--part:87.10%"></i></td></tr>
-      <tr><th scope="row"><span>30</span>怪物猎人:崛起</th><td>14.7 <small>h</small></td><td>4/100<i aria-hidden="true" style="--part:4.00%"></i></td></tr>
-     </tbody>
-    </table>
-    <div class="rankControls">
-     <span>常玩选录 <b>30</b> 款</span>
-     <div class="switches">
-      <button type="button" id="priorPage" aria-label="上一页游玩记录"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
-      <span id="recordPage" aria-live="polite">1 / 5</span>
-      <button type="button" id="nextPage" aria-label="下一页游玩记录"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
-     </div>
-    </div>
-   </section>
-   <div class="passCase">
-    <section class="pass sky" aria-label="原神游玩记录">
-     <svg class="emblem" viewBox="0 0 200 200" aria-hidden="true">
-      <circle cx="100" cy="100" r="74" fill="none" stroke="currentColor" stroke-width="3"/>
-      <path d="M100 0 123 77 200 100 123 123 100 200 77 123 0 100 77 77zm0 55L84 100l16 45 16-45Z" fill="currentColor" fill-rule="evenodd"/>
-      <path d="M25 25 75 53 53 75ZM175 175l-50-28 22-22ZM25 175l28-50 22 22Zm150-150-28 50-22-22Z" fill="currentColor"/>
-     </svg>
-     <div class="passTop"><h3>原神</h3><span>Lv. 60</span><b>GENSHIN IMPACT</b></div>
-     <div class="days"><span>活跃</span><strong>2,263</strong> 天</div>
-     <dl><div><dt>成就</dt><dd>1,743</dd></div><div><dt>角色</dt><dd>101</dd></div><div><dt>深境螺旋</dt><dd>12-3</dd></div></dl>
-    </section>
-    <section class="pass city" aria-label="绝区零游玩记录">
-     <svg class="emblem" viewBox="0 0 200 200" aria-hidden="true"><path d="M118 0h53l-60 78h73L44 200l39-90H21Z" fill="currentColor"/><path d="M25 58h26m-40 16h27m117 55h37m-54 16h33" fill="none" stroke="currentColor" stroke-width="8"/></svg>
-     <div class="passTop"><h3>绝区零</h3><span>Lv. 60</span><b>ZENLESS ZONE ZERO</b></div>
-     <div class="days"><span>活跃</span><strong>901</strong> 天</div>
-     <dl><div><dt>危局强袭战 <i>HARD</i></dt><dd>65,000</dd></div><div><dt>式舆防卫战</dt><dd>135,397</dd></div></dl>
-    </section>
-   </div>
-  </div>
-  <div class="snapshotNote">游玩记录整理于 2026 年 12 月，手动更新。</div>
- </div>
-</section>
-<section id="skills" aria-labelledby="skillsTitle" tabindex="-1">
- <div class="recordPane">
-  <div class="recordHeading">
-   <div>
-    <div class="flag"><b>能力与工作流</b><i>CAPABILITIES &amp; TOOLCHAIN</i><em></em></div>
-    <h2 id="skillsTitle">开发与建模栈<span>.</span></h2>
-   </div>
-   <p>我写游戏规则、定参数，也做可操作的原型。<br>用脚本跑过几轮后，再回到游戏里检验手感。</p>
-  </div>
-  <div class="skillGrid" aria-label="核心能力矩阵">
-   <article class="tasteCard skillCard">
-    <div class="tasteMeta"><b>01 · AI 协同独立开发</b><span>ENGINE &amp; PROTOTYPING</span></div>
-    <h3>Unity · Godot · H5</h3>
-    <p>我用 Godot 做《符码》，用 Unity 搭起《塔罗》的牌桌和《ROOT://WORLD》的模拟系统。小游戏用 H5 开发，工程实现有 AI 辅助。</p>
-    <div class="skillTags"><span>Unity</span><span>Godot</span><span>H5</span><span>Codex / Gemini</span></div>
-   </article>
-   <article class="tasteCard skillCard">
-    <div class="tasteMeta"><b>02 · 数值建模与验证</b><span>NUMERICAL MODELING</span></div>
-    <h3>Python · Excel · Skill</h3>
-    <p>使用 Python 与 Excel 搭建伤害、消耗及通关期望模型，并编写自定义 Skill 进行自动化测试，用模拟结果反推平衡参数。</p>
-    <div class="skillTags"><span>Python</span><span>Excel</span><span>自动化测试</span><span>自定义 Skill</span></div>
-   </article>
-   <article class="tasteCard skillCard">
-    <div class="tasteMeta"><b>03 · 系统拆解与文档</b><span>DOCUMENTATION</span></div>
-    <h3>Markdown · 数学表达</h3>
-    <p>我用 Markdown 记录规则和推导，把参数、适用条件与测试结果放在一起。读者可以拿着配套表格复算，或替换一组输入再比较。</p>
-    <div class="skillTags"><span>Markdown</span><span>系统设计</span><span>数值体系</span><span>独立交付</span></div>
-   </article>
-  </div>
   <div class="endLinks"><a href="#top" class="jump"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg>返回顶部</a>
    <button type="button" class="jump contactJumpEnd" id="endContact"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>联系与简历</button>
    <a target="_blank" rel="noopener" href="credits.txt">作品与素材署名<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -334,10 +354,11 @@
 </section>
 </main>
 <main id="focus" aria-label="游戏库与作品档案" hidden>
+ <div id="dossierStatus" class="sr-only" role="status" aria-live="polite"></div>
  <div class="roster">
-  <button id="previous" aria-label="上一件作品"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+  <button type="button" id="previous" aria-label="上一件作品"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
   <div class="rail" id="rail" aria-label="选择作品"></div>
-  <button id="next" aria-label="下一件作品"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+  <button type="button" id="next" aria-label="下一件作品"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
  </div>
  <div class="display">
   <div class="reel" aria-hidden="true"><div class="tape"><div class="lane filmPrint"><div class="repeat"><b>◉</b><i>ST</i><strong class="filmCode">SIGIL</strong><b>▰ ◉</b><em></em></div><div class="repeat"><b>◉</b><i>ST</i><strong class="filmCode">SIGIL</strong><b>▰ ◉</b><em></em></div><div class="repeat"><b>◉</b><i>ST</i><strong class="filmCode">SIGIL</strong><b>▰ ◉</b><em></em></div></div></div></div>
@@ -346,7 +367,7 @@
   </div>
   <div class="counter" aria-hidden="true"><span>NO.</span><b id="number">01</b><i></i><em id="total">03</em></div>
  </div>
- <section class="dossier" aria-live="polite" aria-label="当前作品">
+ <section class="dossier" aria-label="当前作品">
   <div class="panel">
    <div class="cap"><b>PROJECT INFO</b><i></i><em id="word"></em></div>
    <div class="identity">
@@ -354,18 +375,23 @@
     <h2 id="title"></h2><p id="phrase"></p>
     <button type="button" class="crest" id="crest" title="放大作品封面" aria-label="放大作品封面"></button>
    </div>
-   <button class="hub" title="复制作品链接" aria-label="复制作品链接" id="share"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></button>
+   <button type="button" class="hub" title="复制作品链接" aria-label="复制作品链接" id="share"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></button>
    <div class="information">
     <div class="dossierTabs" role="tablist" aria-label="作品档案分页">
-     <button type="button" role="tab" id="tabBtnVideo" data-dtab="video" aria-selected="true" aria-controls="dtab-video"><span>01</span>实机预览</button>
-     <button type="button" role="tab" id="tabBtnFeatures" data-dtab="features" aria-selected="false" aria-controls="dtab-features"><span>02</span>玩法特点</button>
-     <button type="button" role="tab" id="tabBtnReviews" data-dtab="reviews" aria-selected="false" aria-controls="dtab-reviews"><span>03</span>试玩提示</button>
+     <button type="button" role="tab" id="tabBtnVideo" data-dtab="video" aria-selected="true" aria-controls="dtab-video" tabindex="0"><span>01</span>实机预览</button>
+     <button type="button" role="tab" id="tabBtnFeatures" data-dtab="features" aria-selected="false" aria-controls="dtab-features" tabindex="-1"><span>02</span>玩法特点</button>
+     <button type="button" role="tab" id="tabBtnReviews" data-dtab="reviews" aria-selected="false" aria-controls="dtab-reviews" tabindex="-1"><span>03</span>试玩提示</button>
     </div>
     <div class="dossierViewport">
      <div class="dossierPane" id="dtab-video" role="tabpanel" aria-labelledby="tabBtnVideo">
       <div class="videoSlot" id="videoSlot"></div>
+      <div class="videoChapters" id="videoChapters" hidden aria-label="实机视频章节跳转"></div>
       <a id="videoSource" target="_blank" rel="noopener noreferrer" hidden><span id="videoCaption"></span><b>05:00 · B 站观看 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></b></a>
       <div class="stats"><div class="stat"><span>类型</span><b id="genre"></b></div><div class="stat"><span id="accessLabel">操作</span><b id="control"></b></div></div>
+      <div class="videoHighlight" id="videoHighlight" hidden>
+       <p id="videoHighlightText"></p>
+       <button type="button" id="jumpFeaturesBtn">5 项机制拆解 →</button>
+      </div>
      </div>
      <div class="dossierPane" id="dtab-features" role="tabpanel" aria-labelledby="tabBtnFeatures" hidden>
       <div class="coreLoopBox" aria-label="核心玩法循环">
@@ -373,13 +399,14 @@
        <div id="coreLoop" class="coreLoopTrack"></div>
       </div>
       <div id="skillNodes" class="skillNodes" role="tablist" aria-label="选择玩法机制节点"></div>
-      <article id="skillDetail" class="skillDetailCard">
+      <article id="skillDetail" class="skillDetailCard" role="tabpanel" aria-labelledby="skillTitle">
        <div class="skillDetailTop"><span class="skillDetailNum"></span><span class="skillDetailTag"></span></div>
        <h3 id="skillTitle"></h3>
        <p id="skillDescription" tabindex="0" aria-labelledby="skillTitle" aria-live="polite"></p>
-       <div class="skillPager"><span>点击上方节点切换机制拆解</span><div class="skillPagerBtns"><button type="button" data-step="-1">上一项</button><button type="button" data-step="1">下一项</button></div></div>
+       <div class="skillPager"><span id="skillScrollHint">点击上方节点切换机制拆解</span><div class="skillPagerBtns"><button type="button" data-step="-1">上一项</button><button type="button" data-step="1">下一项</button></div></div>
       </article>
       <ul id="designNotes" class="designNotes" aria-label="独立开发职责"></ul>
+      <div id="relatedReports" class="relatedStrip" hidden aria-label="关联数值拆解"></div>
      </div>
      <div class="dossierPane" id="dtab-reviews" role="tabpanel" aria-labelledby="tabBtnReviews" hidden>
       <div class="reviewHeader"><span>PLAY NOTES</span><b id="reviewCount">03 条提示</b></div>
@@ -390,175 +417,176 @@
    </div>
   </div>
  </section>
- <button id="openShelf" aria-controls="shelf"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>游戏一览 <svg class="ico" aria-hidden="true"><use href="#i-start"/></svg></button>
+ <button type="button" id="openShelf" aria-controls="shelf"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>游戏一览 <svg class="ico" aria-hidden="true"><use href="#i-start"/></svg></button>
  <div class="tabs" role="group" aria-label="切换游戏分类">
-   <button data-scope="major" aria-pressed="true"><span><svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg>中大型游戏</span></button>
-   <button data-scope="mini" aria-pressed="false"><span><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>小游戏</span></button>
+   <button type="button" data-scope="major" aria-pressed="true"><span><svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg>中大型游戏</span></button>
+   <button type="button" data-scope="mini" aria-pressed="false"><span><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>小游戏</span></button>
  </div>
  <a class="attribution" target="_blank" rel="noopener" href="credits.txt">作品与素材署名</a>
 </main>
 <section id="shelf" hidden aria-label="游戏一览与链接">
- <div class="shelfTop"><button id="back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg> 返回档案</button><h2>游戏一览</h2></div>
+ <div class="shelfTop"><button type="button" id="back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg> 返回档案</button><h2>游戏一览</h2></div>
  <div class="toolbar">
   <div class="filters" role="group" aria-label="按游戏类型筛选">
-    <button data-filter="major" aria-pressed="true">中大型游戏<sup>3</sup></button>
-    <button data-filter="mini" aria-pressed="false">小游戏<sup>9</sup></button>
+    <button type="button" data-filter="major" aria-pressed="true">中大型游戏<sup>3</sup></button>
+    <button type="button" data-filter="mini" aria-pressed="false">小游戏<sup>9</sup></button>
   </div>
   <div class="tools">
-   <label class="search"><svg class="ico"><use href="#i-search"/></svg><input type="search" id="q" placeholder="搜索游戏" autocomplete="off" aria-label="搜索游戏"></label>
+   <span class="shelfCount" id="shelfCount" aria-live="polite"></span>
+   <label class="search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="q" placeholder="搜索游戏" autocomplete="off" aria-label="搜索游戏"></label>
    <div class="mode" role="group" aria-label="浏览方式">
-    <button data-view="grid" title="封面视图" aria-label="封面视图" aria-pressed="true"><svg class="ico"><use href="#i-grid"/></svg></button>
-    <button data-view="list" title="链接列表" aria-label="链接列表" aria-pressed="false"><svg class="ico"><use href="#i-list"/></svg></button>
+    <button type="button" data-view="grid" title="封面视图" aria-label="封面视图" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg></button>
+    <button type="button" data-view="list" title="链接列表" aria-label="链接列表" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg></button>
    </div>
   </div>
  </div>
  <div id="items" class="grid">
 <article class="entry major sigil" data-kind="major" data-id="sigil">
- <a class="poster" href="#library/sigil"  aria-label="符码 · 沉灯地底，查看档案">
+ <a class="poster" href="#library/sigil" aria-label="符码 · 沉灯地底，查看档案">
    <img src="sigil.webp?v=studio" alt="" loading="lazy" decoding="async">
    <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
  </a>
  <div class="caption">
-  <div class="item-line"><h2><a href="#library/sigil" >符码 · 沉灯地底</a></h2><a class="go" href="?play=sigil"  aria-label="符码 · 沉灯地底，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <div class="item-line"><h2><a href="#library/sigil">符码 · 沉灯地底</a></h2><a class="go" href="?play=sigil" aria-label="符码 · 沉灯地底，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
   <p class="description">连接法术节点，探索六片地下区域。</p>
-  <a class="url" href="#library/sigil">https://nuanyang-math.github.io/Sol-Tepidus/#library/sigil</a>
+  <a class="url" href="#library/sigil">#library/sigil</a>
   <div class="extra"><span>键鼠 · 149 MB</span><a class="more" href="https://www.taptap.cn/app/1235483" target="_blank" rel="noopener">TapTap 预约<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
  </div>
 </article>
 <article class="entry major tarot" data-kind="major" data-id="tarot">
- <a class="poster" href="#library/tarot"  aria-label="塔罗 · 黄金黎明，查看档案">
+ <a class="poster" href="#library/tarot" aria-label="塔罗 · 黄金黎明，查看档案">
    <img src="tarot.webp?v=studio" alt="" loading="lazy" decoding="async"><img class="dawnMark" src="dawn-logo.webp" alt="" loading="lazy">
    <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
  </a>
  <div class="caption">
-  <div class="item-line"><h2><a href="#library/tarot" >塔罗 · 黄金黎明</a></h2><a class="go" href="?play=tarot"  aria-label="塔罗 · 黄金黎明，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <div class="item-line"><h2><a href="#library/tarot">塔罗 · 黄金黎明</a></h2><a class="go" href="?play=tarot" aria-label="塔罗 · 黄金黎明，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
   <p class="description">翻转塔罗牌，组合牌阵，在烛火熄灭前得分。</p>
-  <a class="url" href="#library/tarot">https://nuanyang-math.github.io/Sol-Tepidus/#library/tarot</a>
+  <a class="url" href="#library/tarot">#library/tarot</a>
   <div class="extra"><span>键鼠 · 103 MB</span></div>
  </div>
 </article>
 <article class="entry major economy" data-kind="major" data-id="economy" data-status="development">
- <a class="poster" href="#library/economy" aria-label="ROOT://WORLD，查看开发画面">
+ <a class="poster" href="#library/economy" aria-label="ROOT://WORLD，查看档案">
    <img src="economy.webp?v=studio" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-wide"/></svg>查看开发画面</span>
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
  </a>
  <div class="caption">
   <div class="item-line"><h2><a href="#library/economy">ROOT://WORLD</a></h2><a class="go" href="#library/economy" aria-label="查看 ROOT://WORLD 的开发画面"><svg class="ico" aria-hidden="true"><use href="#i-wide"/></svg><span>查看画面</span></a></div>
   <p class="description">改变一国的政策，观察全球贸易的连锁反应。</p>
-  <a class="url" href="#library/economy">https://nuanyang-math.github.io/Sol-Tepidus/#library/economy</a>
+  <a class="url" href="#library/economy">#library/economy</a>
   <div class="extra"><span>暂定名 · 开发中</span></div>
  </div>
 </article>
-<article class="entry  club" data-kind="mini" data-id="club">
- <a class="poster" href="#mini/club"  aria-label="课间推理社，查看档案">
-   <img src="club-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
- </a>
- <div class="caption">
-  <div class="item-line"><h2><a href="#mini/club" >课间推理社</a></h2><a class="go" href="?play=club"  aria-label="课间推理社，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
-  <p class="description">从同学的证词里找出说谎的人。</p>
-  <a class="url" href="#mini/club">https://nuanyang-math.github.io/Sol-Tepidus/#mini/club</a>
-  <div class="extra"><span>逻辑推理</span><a class="more" href="https://www.taptap.cn/app/1130039" target="_blank" rel="noopener">TapTap 测试<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
- </div>
-</article>
-<article class="entry  night" data-kind="mini" data-id="night">
- <a class="poster" href="#mini/night"  aria-label="暮灯便利店，查看档案">
-   <img src="night-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
- </a>
- <div class="caption">
-  <div class="item-line"><h2><a href="#mini/night" >暮灯便利店</a></h2><a class="go" href="?play=night"  aria-label="暮灯便利店，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
-  <p class="description">白天备餐卖货，夜里用收入守住店门。</p>
-  <a class="url" href="#mini/night">https://nuanyang-math.github.io/Sol-Tepidus/#mini/night</a>
-  <div class="extra"><span>模拟经营</span></div>
- </div>
-</article>
-<article class="entry  popcorn" data-kind="mini" data-id="popcorn">
- <a class="poster" href="#mini/popcorn"  aria-label="寰宇爆米花，查看档案">
-   <img src="popcorn-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
- </a>
- <div class="caption">
-  <div class="item-line"><h2><a href="#mini/popcorn" >寰宇爆米花</a></h2><a class="go" href="?play=popcorn"  aria-label="寰宇爆米花，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
-  <p class="description">滑动热锅，把玉米爆成一片星海。</p>
-  <a class="url" href="#mini/popcorn">https://nuanyang-math.github.io/Sol-Tepidus/#mini/popcorn</a>
-  <div class="extra"><span>增量休闲</span></div>
- </div>
-</article>
-<article class="entry  tide" data-kind="mini" data-id="tide">
- <a class="poster" href="#mini/tide"  aria-label="星潮天平，查看档案">
-   <img src="tide-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
- </a>
- <div class="caption">
-  <div class="item-line"><h2><a href="#mini/tide" >星潮天平</a></h2><a class="go" href="?play=tide"  aria-label="星潮天平，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
-  <p class="description">摆下方块消行，别让天平翻倒。</p>
-  <a class="url" href="#mini/tide">https://nuanyang-math.github.io/Sol-Tepidus/#mini/tide</a>
-  <div class="extra"><span>物理解谜</span></div>
- </div>
-</article>
-<article class="entry  store" data-kind="mini" data-id="store">
- <a class="poster" href="#mini/store"  aria-label="开店有方，查看档案">
-   <img src="store-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
- </a>
- <div class="caption">
-  <div class="item-line"><h2><a href="#mini/store" >开店有方</a></h2><a class="go" href="?play=store"  aria-label="开店有方，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
-  <p class="description">划分区域，给顾客留出一条好逛的路。</p>
-  <a class="url" href="#mini/store">https://nuanyang-math.github.io/Sol-Tepidus/#mini/store</a>
-  <div class="extra"><span>空间规划</span></div>
- </div>
-</article>
-<article class="entry  forge" data-kind="mini" data-id="forge">
- <a class="poster" href="#mini/forge"  aria-label="天工铸剑，查看档案">
-   <img src="forge-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
- </a>
- <div class="caption">
-  <div class="item-line"><h2><a href="#mini/forge" >天工铸剑</a></h2><a class="go" href="?play=forge"  aria-label="天工铸剑，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
-  <p class="description">掌握落锤时机，打造自己的神兵。</p>
-  <a class="url" href="#mini/forge">https://nuanyang-math.github.io/Sol-Tepidus/#mini/forge</a>
-  <div class="extra"><span>武器锻造</span></div>
- </div>
-</article>
-<article class="entry  inn" data-kind="mini" data-id="inn">
- <a class="poster" href="#mini/inn"  aria-label="山岚汤宿，查看档案">
-   <img src="inn-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
- </a>
- <div class="caption">
-  <div class="item-line"><h2><a href="#mini/inn" >山岚汤宿</a></h2><a class="go" href="?play=inn"  aria-label="山岚汤宿，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
-  <p class="description">在雪山脚下建一间温泉旅馆。</p>
-  <a class="url" href="#mini/inn">https://nuanyang-math.github.io/Sol-Tepidus/#mini/inn</a>
-  <div class="extra"><span>模拟经营</span></div>
- </div>
-</article>
-<article class="entry  problab" data-kind="mini" data-id="problab">
- <a class="poster" href="#mini/problab"  aria-label="概率怪奇研究所，查看档案">
+<article class="entry problab" data-kind="mini" data-id="problab">
+ <a class="poster" href="#mini/problab" aria-label="概率怪奇研究所，查看档案">
    <img src="problab-banner.svg" alt="" loading="lazy" decoding="async">
    <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
  </a>
  <div class="caption">
-  <div class="item-line"><h2><a href="#mini/problab" >概率怪奇研究所</a></h2><a class="go" href="?play=problab"  aria-label="概率怪奇研究所，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <div class="item-line"><h2><a href="#mini/problab">概率怪奇研究所</a></h2><a class="go" href="?play=problab" aria-label="概率怪奇研究所，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
   <p class="description">用 160 道实验题挑战概率直觉。</p>
-  <a class="url" href="#mini/problab">https://nuanyang-math.github.io/Sol-Tepidus/#mini/problab</a>
-  <div class="extra"><span>互动数学</span></div>
+  <a class="url" href="#mini/problab">#mini/problab</a>
+  <div class="extra"><span>160 题概率模拟</span></div>
  </div>
 </article>
-<article class="entry  erase" data-kind="mini" data-id="erase">
- <a class="poster" href="#mini/erase"  aria-label="删除整个世界，查看档案">
+<article class="entry club" data-kind="mini" data-id="club">
+ <a class="poster" href="#mini/club" aria-label="课间推理社，查看档案">
+   <img src="club-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="#mini/club">课间推理社</a></h2><a class="go" href="?play=club" aria-label="课间推理社，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <p class="description">从同学的证词里找出说谎的人。</p>
+  <a class="url" href="#mini/club">#mini/club</a>
+  <div class="extra"><span>逻辑推理</span><a class="more" href="https://www.taptap.cn/app/1130039" target="_blank" rel="noopener">TapTap 测试<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+ </div>
+</article>
+<article class="entry night" data-kind="mini" data-id="night">
+ <a class="poster" href="#mini/night" aria-label="暮灯便利店，查看档案">
+   <img src="night-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="#mini/night">暮灯便利店</a></h2><a class="go" href="?play=night" aria-label="暮灯便利店，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <p class="description">白天备餐卖货，夜里用收入守住店门。</p>
+  <a class="url" href="#mini/night">#mini/night</a>
+  <div class="extra"><span>昼夜经济循环</span></div>
+ </div>
+</article>
+<article class="entry store" data-kind="mini" data-id="store">
+ <a class="poster" href="#mini/store" aria-label="开店有方，查看档案">
+   <img src="store-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="#mini/store">开店有方</a></h2><a class="go" href="?play=store" aria-label="开店有方，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <p class="description">划分区域，给顾客留出一条好逛的路。</p>
+  <a class="url" href="#mini/store">#mini/store</a>
+  <div class="extra"><span>动线拓扑规划</span></div>
+ </div>
+</article>
+<article class="entry tide" data-kind="mini" data-id="tide">
+ <a class="poster" href="#mini/tide" aria-label="星潮天平，查看档案">
+   <img src="tide-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="#mini/tide">星潮天平</a></h2><a class="go" href="?play=tide" aria-label="星潮天平，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <p class="description">摆下方块消行，别让天平翻倒。</p>
+  <a class="url" href="#mini/tide">#mini/tide</a>
+  <div class="extra"><span>杠杆物理解谜</span></div>
+ </div>
+</article>
+<article class="entry forge" data-kind="mini" data-id="forge">
+ <a class="poster" href="#mini/forge" aria-label="天工铸剑，查看档案">
+   <img src="forge-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="#mini/forge">天工铸剑</a></h2><a class="go" href="?play=forge" aria-label="天工铸剑，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <p class="description">掌握落锤时机，打造自己的神兵。</p>
+  <a class="url" href="#mini/forge">#mini/forge</a>
+  <div class="extra"><span>时机锻造数值</span></div>
+ </div>
+</article>
+<article class="entry inn" data-kind="mini" data-id="inn">
+ <a class="poster" href="#mini/inn" aria-label="山岚汤宿，查看档案">
+   <img src="inn-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="#mini/inn">山岚汤宿</a></h2><a class="go" href="?play=inn" aria-label="山岚汤宿，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <p class="description">在雪山脚下建一间温泉旅馆。</p>
+  <a class="url" href="#mini/inn">#mini/inn</a>
+  <div class="extra"><span>温泉设施经营</span></div>
+ </div>
+</article>
+<article class="entry popcorn" data-kind="mini" data-id="popcorn">
+ <a class="poster" href="#mini/popcorn" aria-label="寰宇爆米花，查看档案">
+   <img src="popcorn-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
+ </a>
+ <div class="caption">
+  <div class="item-line"><h2><a href="#mini/popcorn">寰宇爆米花</a></h2><a class="go" href="?play=popcorn" aria-label="寰宇爆米花，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <p class="description">滑动热锅，把玉米爆成一片星海。</p>
+  <a class="url" href="#mini/popcorn">#mini/popcorn</a>
+  <div class="extra"><span>增量休闲</span></div>
+ </div>
+</article>
+<article class="entry erase" data-kind="mini" data-id="erase">
+ <a class="poster" href="#mini/erase" aria-label="删除整个世界，查看档案">
    <img src="erase-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
    <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
  </a>
  <div class="caption">
-  <div class="item-line"><h2><a href="#mini/erase" >删除整个世界</a></h2><a class="go" href="?play=erase"  aria-label="删除整个世界，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <div class="item-line"><h2><a href="#mini/erase">删除整个世界</a></h2><a class="go" href="?play=erase" aria-label="删除整个世界，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
   <p class="description">从一张试卷开始，擦掉整个世界。</p>
-  <a class="url" href="#mini/erase">https://nuanyang-math.github.io/Sol-Tepidus/#mini/erase</a>
-  <div class="extra"><span>增量休闲</span></div>
+  <a class="url" href="#mini/erase">#mini/erase</a>
+  <div class="extra"><span>尺度增量休闲</span></div>
  </div>
 </article>
 </div>
- <div role="status" id="empty" hidden>没有匹配的游戏。<button>重置筛选</button></div>
+ <div role="status" id="empty" hidden>没有匹配的游戏。<button type="button">重置筛选</button></div>
 </section>
 <section id="analysis" hidden aria-labelledby="analysisTitle" tabindex="-1">
  <div class="analysisShell">
@@ -570,18 +598,18 @@
    </div>
   </div>
   <div class="analysisIntro">
-   <p>星见雅打出<strong>五蓄一大</strong>，落霜够用吗？卡池结束前，能攒够多少抽？这里收录了我对战斗、养成和系统设计的拆解，每篇附有正文和配套表格。</p>
+   <p>收录 <strong>8 篇商业头部游戏数值/系统拆解</strong>与 <strong>2 篇自研项目实战复盘</strong>（《六道镇灵录》与 GameJam 动作卡牌）。点击任意报告可查看核心结论、折叠数据表或站内展开全文，并支持下载完整 Markdown 与配套 Excel / CSV 复算模型。</p>
    <div class="analysisPills" aria-label="方法论标签">
-    <span>Python / Excel 建模</span><span>受控实验</span><span>公式与曲线拆解</span><span>概率模拟</span>
+    <span>Excel 配表审计</span><span>Python / MATLAB 建模</span><span>受控实验</span><span>公式与曲线拆解</span><span>概率模拟</span>
    </div>
   </div>
   <div class="analysisToolbar">
    <div class="filters" id="analysisFilters" role="group" aria-label="按拆解维度筛选">
-    <button type="button" data-af="all" aria-pressed="true">全部拆解</button>
-    <button type="button" data-af="combat" aria-pressed="false">战斗数值</button>
-    <button type="button" data-af="economy" aria-pressed="false">经济与养成</button>
-    <button type="button" data-af="system" aria-pressed="false">系统与循环</button>
-    <button type="button" data-af="own" aria-pressed="false">自研复盘</button>
+    <button type="button" data-af="all" aria-pressed="true">全部拆解<sup>10</sup></button>
+    <button type="button" data-af="combat" aria-pressed="false">战斗数值<sup>4</sup></button>
+    <button type="button" data-af="economy" aria-pressed="false">经济与养成<sup>3</sup></button>
+    <button type="button" data-af="system" aria-pressed="false">系统与循环<sup>2</sup></button>
+    <button type="button" data-af="own" aria-pressed="false">自研复盘<sup>2</sup></button>
    </div>
    <span class="analysisCount" id="analysisCount"></span>
   </div>
@@ -613,11 +641,11 @@
 </dialog>
 <div id="player" hidden>
  <div class="gamebar">
-  <a href="#library" id="return"><svg class="ico"><use href="#i-back"/></svg>游戏库</a>
+  <a href="#library" id="return"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>游戏库</a>
   <strong id="now"></strong>
   <div>
-   <button id="copy" title="复制游戏链接" aria-label="复制游戏链接"><svg class="ico"><use href="#i-link"/></svg></button>
-   <button id="full" title="全屏" aria-label="全屏"><svg class="ico"><use href="#i-wide"/></svg></button>
+   <button type="button" id="copy" title="复制游戏链接" aria-label="复制游戏链接"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></button>
+   <button type="button" id="full" title="全屏" aria-label="全屏"><svg class="ico" aria-hidden="true"><use href="#i-wide"/></svg></button>
   </div>
  </div>
  <div id="stage"></div>
@@ -630,7 +658,11 @@
    <button type="button" class="dialogClose" id="closeContact" aria-label="关闭联系窗口"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
   <h2 id="contactTitle">暖阳 · Sol-Tepidus</h2>
-  <p class="dialogLead">四川大学数学专业在读研究生 · 寻游戏数值策划 / 系统策划 / 独立游戏相关机会，也欢迎作品交流与合作。</p>
+  <p class="dialogLead">四川大学计算数学硕士（2027 届）· 求职方向为游戏数值策划（战斗数值 / 系统与经济）与系统策划，也欢迎作品交流与合作。</p>
+  <div class="eduSummary" aria-label="学历与竞赛背景">
+   <p><strong>教育背景：</strong>四川大学 硕士 · 计算数学（2024.09–2027.06，专业前 30%）｜天津职业技术师范大学 本科 · 车辆工程（2019.09–2023.06，专业前 30%）</p>
+   <p><strong>竞赛荣誉：</strong>校级数学建模竞赛一等奖 · 天津市大学生数学竞赛二等奖 · 研究生三等奖学金</p>
+  </div>
   <div class="contactRows">
    <div class="contactRow">
     <span class="rowLabel">电子邮箱</span>
@@ -671,11 +703,16 @@
    <button type="button" class="dialogClose" id="closeReport" aria-label="关闭拆解详情"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
   <h2 id="reportModalTitle"></h2>
+  <div id="reportModalMeta" class="reportModalMeta" hidden>
+   <span id="reportModalScope"></span>
+   <button type="button" class="rowAction compactAction" id="copyReportLinkBtn"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>复制本文链接</button>
+  </div>
   <p id="reportModalSummary" class="dialogLead"></p>
+  <div id="reportModalKpis" class="reportKpiGrid" hidden aria-label="核心量化结论"></div>
   <div id="reportModalBody" class="reportModalBody" tabindex="0" aria-label="报告正文"></div>
   <div id="reportModalLinks" class="contactSocials"></div>
  </div>
 </dialog>
-<div id="globalToast" role="status" aria-live="polite" hidden></div>
+<div id="globalToast" role="status" aria-live="polite" popover="manual" hidden></div>
 </body>
 </html>
