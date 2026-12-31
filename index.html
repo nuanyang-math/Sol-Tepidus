@@ -6,7 +6,7 @@
  <meta name="theme-color" content="#0c0c0d">
  <title>暖阳 · Sol-Tepidus | 游戏数值策划与独立开发作品集</title>
  <link rel="canonical" href="https://nuanyang-math.github.io/Sol-Tepidus/">
- <meta name="description" content="暖阳（Sol-Tepidus）的个人求职作品集：四川大学计算数学在读硕士（2027 届），求职方向为游戏数值策划与系统策划。收录 10 篇附 Excel / CSV 复算模型的数值与系统拆解、《符码》《塔罗》《ROOT://WORLD》及 9 款在线可玩小游戏。">
+ <meta name="description" content="暖阳（Sol-Tepidus）的个人求职作品集：四川大学计算数学在读硕士（2027 届），求职方向为游戏数值策划与系统策划。收录 10 篇附 Excel / CSV 复算模型的数值与系统拆解、《符码》《黄金黎明》《世界根权限》及 9 款在线可玩小游戏。">
  <meta property="og:type" content="website">
  <meta property="og:locale" content="zh_CN">
  <meta property="og:site_name" content="暖阳 · Sol-Tepidus">
@@ -16,7 +16,7 @@
  <meta property="og:image" content="https://nuanyang-math.github.io/Sol-Tepidus/sigil.webp">
  <meta property="og:image:width" content="1920">
  <meta property="og:image:height" content="1080">
- <meta property="og:image:alt" content="暖阳 · Sol-Tepidus 个人作品集封面《符码 · 沉灯地底》">
+ <meta property="og:image:alt" content="暖阳 · Sol-Tepidus 个人作品集封面《符码》">
  <meta name="twitter:card" content="summary_large_image">
  <meta name="twitter:title" content="暖阳 · Sol-Tepidus | 游戏数值策划与独立开发作品集">
  <meta name="twitter:description" content="计算数学硕士 × 游戏数值与系统策划：10 篇附表格复算的数值拆解、3 款中大型独立原型与 9 款在线可玩小游戏。">
@@ -24,8 +24,8 @@
  <link rel="icon" href="sun.svg" type="image/svg+xml">
  <link rel="preload" href="brand.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" href="type.woff2?v=studio" as="font" type="font/woff2" crossorigin>
- <link rel="stylesheet" href="style.css?v=upgrade-1">
- <script defer src="app.js?v=upgrade-1"></script>
+ <link rel="stylesheet" href="style.css?v=upgrade-2">
+ <script defer src="app.js?v=upgrade-2"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -77,14 +77,14 @@
   <svg class="ico soundOff" aria-hidden="true"><use href="#i-sound-off"/></svg>
  </button>
  </div>
- <nav class="quickNav" aria-label="站内快捷导航">
+ <div class="quickNav" role="navigation" aria-label="站内快捷导航">
   <a href="#top" data-nav="home">首页</a>
   <a href="#analysis" data-nav="analysis">数值拆解</a>
   <a href="#library" data-nav="major">中大型</a>
   <a href="#mini" data-nav="mini">小游戏</a>
   <a href="#skills" data-nav="skills">能力栈</a>
   <a href="#profile" data-nav="profile">游戏经历</a>
- </nav>
+ </div>
  <nav aria-label="联系与社交">
   <a class="resumeBtn" id="headerResume" href="resume.pdf" target="_blank" rel="noopener" aria-label="查看 PDF 简历" title="查看 PDF 简历"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span>简历 PDF</span></a>
   <button type="button" class="contactBtn" id="openContact" aria-label="联系与简历" title="联系与简历" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>联系我</span></button>
@@ -144,8 +144,8 @@
     <section class="viewer" aria-label="作品展示">
       <div class="settop"><span class="bulb"></span><strong id="previewKind">中大型游戏</strong><i></i><span class="vents"></span><b>ST</b></div>
       <div class="bezel">
-        <a id="displayLink" class="tv" href="#library/sigil" aria-label="查看《符码 · 沉灯地底》的游戏档案">
-          <img width="1920" height="1080" id="keyArt" fetchpriority="high" src="sigil.webp?v=studio" alt="符码 · 沉灯地底">
+        <a id="displayLink" class="tv" href="#library/sigil" aria-label="查看《符码》的游戏档案">
+          <img width="1920" height="1080" id="keyArt" fetchpriority="high" src="sigil.webp?v=studio" alt="符码">
           <img id="coverLogo" loading="lazy" src="dawn-logo.webp" alt="" hidden>
         </a>
         <span id="inProgress" hidden>暂定名 · 开发中</span>
@@ -154,7 +154,7 @@
       <div class="console">
         <div class="nowShowing">
           <span class="tally"><strong id="currentCount">01</strong><b>/</b><i id="gameCount">03</i></span>
-          <a id="showName" aria-live="polite" href="#library/sigil">符码 · 沉灯地底</a>
+          <a id="showName" aria-live="polite" href="#library/sigil">符码</a>
         </div>
         <div class="switches">
           <button id="turnLeft" type="button" aria-label="上一张展示图"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
@@ -195,7 +195,7 @@
    <article class="tasteCard skillCard">
     <div class="tasteMeta"><b>03 · AI 协同独立原型开发</b><span>ENGINE &amp; PROTOTYPING</span></div>
     <h3>Unity · Godot · H5</h3>
-    <p>本人负责核心系统与数值架构，借助 Codex / Gemini 加速工程实现：用 Godot 做《符码》，用 Unity 搭起《塔罗》牌桌和《ROOT://WORLD》经济模拟，并交付 9 款 H5 小游戏。</p>
+    <p>本人负责核心系统与数值架构，借助 Codex / Gemini 加速工程实现：用 Godot 做《符码》，用 Unity 搭起《黄金黎明》牌桌和《世界根权限》经济模拟，并交付 9 款 H5 小游戏。</p>
     <div class="skillTags"><span>Unity</span><span>Godot</span><span>H5</span><span>Codex / Gemini</span></div>
    </article>
   </div>
@@ -220,14 +220,14 @@
    <article class="tasteCard">
     <div class="tasteMeta"><b>02 · 长线构筑与数值乘区</b><span>644.3 h · 164/193 成就</span></div>
     <h3>星际战甲</h3>
-    <p>拆解 MOD 词条叠加、乘区膨胀控制与刷宝循环，直接启发了我在《符码》《塔罗》中对构筑联动与数值反馈的设计。</p>
-    <div class="cardLinks"><a href="#library/sigil">《符码》档案 →</a><a href="#library/tarot">《塔罗》档案 →</a></div>
+    <p>拆解 MOD 词条叠加、乘区膨胀控制与刷宝循环，直接启发了我在《符码》《黄金黎明》中对构筑联动与数值反馈的设计。</p>
+    <div class="cardLinks"><a href="#library/sigil">《符码》档案 →</a><a href="#library/tarot">《黄金黎明》档案 →</a></div>
    </article>
    <article class="tasteCard">
     <div class="tasteMeta"><b>03 · 宏观涌现与资源流转</b><span>207.2 h · 系统模拟</span></div>
     <h3>城市：天际线 II</h3>
-    <p>关注交通、财政与供需网络的连锁反馈，这类「改一处参数牵动全局」的涌现体验也是《ROOT://WORLD》的核心方向。</p>
-    <div class="cardLinks"><a href="#analysis/cities-growth">百万人口模型 →</a><a href="#analysis/cities-economy">经济现金流 →</a><a href="#library/economy">ROOT://WORLD →</a></div>
+    <p>关注交通、财政与供需网络的连锁反馈，这类「改一处参数牵动全局」的涌现体验也是《世界根权限》的核心方向。</p>
+    <div class="cardLinks"><a href="#analysis/cities-growth">百万人口模型 →</a><a href="#analysis/cities-economy">经济现金流 →</a><a href="#library/economy">世界根权限 →</a></div>
    </article>
   </div>
   <div class="recordLayout">
@@ -442,36 +442,36 @@
  </div>
  <div id="items" class="grid">
 <article class="entry major sigil" data-kind="major" data-id="sigil">
- <a class="poster" href="#library/sigil" aria-label="符码 · 沉灯地底，查看档案">
+ <a class="poster" href="#library/sigil" aria-label="符码，查看档案">
    <img src="sigil.webp?v=studio" alt="" loading="lazy" decoding="async">
    <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
  </a>
  <div class="caption">
-  <div class="item-line"><h2><a href="#library/sigil">符码 · 沉灯地底</a></h2><a class="go" href="?play=sigil" aria-label="符码 · 沉灯地底，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <div class="item-line"><h2><a href="#library/sigil">符码</a></h2><a class="go" href="?play=sigil" aria-label="符码，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
   <p class="description">连接法术节点，探索六片地下区域。</p>
   <a class="url" href="#library/sigil">#library/sigil</a>
   <div class="extra"><span>键鼠 · 149 MB</span><a class="more" href="https://www.taptap.cn/app/1235483" target="_blank" rel="noopener">TapTap 预约<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
  </div>
 </article>
 <article class="entry major tarot" data-kind="major" data-id="tarot">
- <a class="poster" href="#library/tarot" aria-label="塔罗 · 黄金黎明，查看档案">
+ <a class="poster" href="#library/tarot" aria-label="黄金黎明，查看档案">
    <img src="tarot.webp?v=studio" alt="" loading="lazy" decoding="async"><img class="dawnMark" src="dawn-logo.webp" alt="" loading="lazy">
    <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
  </a>
  <div class="caption">
-  <div class="item-line"><h2><a href="#library/tarot">塔罗 · 黄金黎明</a></h2><a class="go" href="?play=tarot" aria-label="塔罗 · 黄金黎明，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <div class="item-line"><h2><a href="#library/tarot">黄金黎明</a></h2><a class="go" href="?play=tarot" aria-label="黄金黎明，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
   <p class="description">翻转塔罗牌，组合牌阵，在烛火熄灭前得分。</p>
   <a class="url" href="#library/tarot">#library/tarot</a>
   <div class="extra"><span>键鼠 · 103 MB</span></div>
  </div>
 </article>
 <article class="entry major economy" data-kind="major" data-id="economy" data-status="development">
- <a class="poster" href="#library/economy" aria-label="ROOT://WORLD，查看档案">
+ <a class="poster" href="#library/economy" aria-label="世界根权限，查看档案">
    <img src="economy.webp?v=studio" alt="" loading="lazy" decoding="async">
    <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
  </a>
  <div class="caption">
-  <div class="item-line"><h2><a href="#library/economy">ROOT://WORLD</a></h2><a class="go" href="#library/economy" aria-label="查看 ROOT://WORLD 的开发画面"><svg class="ico" aria-hidden="true"><use href="#i-wide"/></svg><span>查看画面</span></a></div>
+  <div class="item-line"><h2><a href="#library/economy">世界根权限</a></h2><a class="go" href="#library/economy" aria-label="查看世界根权限的开发画面"><svg class="ico" aria-hidden="true"><use href="#i-wide"/></svg><span>查看画面</span></a></div>
   <p class="description">改变一国的政策，观察全球贸易的连锁反应。</p>
   <a class="url" href="#library/economy">#library/economy</a>
   <div class="extra"><span>暂定名 · 开发中</span></div>
@@ -615,7 +615,7 @@
   </div>
   <div id="analysisGrid" class="analysisGrid" aria-live="polite"></div>
   <div class="analysisFooterBar">
-   <span>游戏库里可以试玩《符码》《塔罗》和九款小游戏。</span>
+   <span>游戏库里可以试玩《符码》《黄金黎明》和九款小游戏。</span>
    <div class="analysisFooterBtns">
     <a href="#library" class="rowAction primary">进入游戏库试玩 <svg class="ico" aria-hidden="true"><use href="#i-start"/></svg></a>
     <a href="#skills" class="rowAction">查看开发与建模工具</a>

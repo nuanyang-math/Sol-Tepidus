@@ -251,7 +251,7 @@ const NUMERICAL_REPORTS = [
         ]
       }
     ],
-    relatedWorks: [{ id: 'economy', label: '对比自研：ROOT://WORLD 宏观传导' }],
+    relatedWorks: [{ id: 'economy', label: '对比自研：世界根权限 宏观传导' }],
     docUrl: 'docs/cities-growth.md',
     sheetUrl: 'docs/cities-growth.xlsx'
   },
@@ -323,7 +323,7 @@ const NUMERICAL_REPORTS = [
         ]
       }
     ],
-    relatedWorks: [{ id: 'economy', label: '对比自研：ROOT://WORLD 经济模型' }],
+    relatedWorks: [{ id: 'economy', label: '对比自研：世界根权限 经济模型' }],
     docUrl: 'docs/cities-economy.md',
     sheetUrl: 'docs/cities-economy.xlsx'
   },
@@ -361,7 +361,7 @@ const NUMERICAL_REPORTS = [
         ]
       }
     ],
-    relatedWorks: [{ id: 'sigil', label: '同引擎自研：符码 · 沉灯地底' }],
+    relatedWorks: [{ id: 'sigil', label: '同引擎自研：符码' }],
     docUrl: 'docs/six-paths.md',
     sheetUrl: 'docs/six-paths.xlsx'
   },
@@ -395,7 +395,7 @@ const NUMERICAL_REPORTS = [
         ]
       }
     ],
-    relatedWorks: [{ id: 'tarot', label: '对比自研：塔罗牌阵构筑' }],
+    relatedWorks: [{ id: 'tarot', label: '对比自研：黄金黎明牌阵构筑' }],
     docUrl: 'docs/gamejam.md',
     sheetUrl: 'docs/gamejam.xlsx'
   }
@@ -472,7 +472,7 @@ const filmArt = {
 const details = {
   sigil:   ['SIGIL', '#19dacf', '法术构筑', '键盘 / 鼠标', 81],
   tarot:   ['GOLDEN DAWN', '#f2c376', '塔罗构筑', '键盘 / 鼠标', 77],
-  economy: ['ROOT://WORLD', '#3ce6cf', '经济策略', '开发中', 49],
+  economy: ['WORLD ROOT', '#3ce6cf', '经济策略', '开发中', 49],
   club:    ['RECESS CLUB', '#ffae63', '逻辑推理', '触屏 / 鼠标', 73],
   night:   ['NIGHT SHIFT', '#f9ab46', '模拟经营', '触屏 / 鼠标', 86],
   popcorn: ['POPCORN', '#ffca38', '增量休闲', '触屏 / 鼠标', 80],
@@ -796,7 +796,7 @@ function strip() {
     if (!hasIcon(key) && key !== 'sigil') pic.style.objectPosition = details[key][4] + '% 50%';
     if (card.dataset.kind === 'major') {
       const label = document.createElement('span');
-      label.textContent = key === 'economy' ? 'ROOT://WORLD' : title.split(' · ')[0];
+      label.textContent = title;
       b.append(label);
     }
     b.append(pic);
@@ -1584,7 +1584,7 @@ document.addEventListener('click', event => {
   if (!link || !isPlainClick(event) || event.defaultPrevented) return;
   if (link.closest('#player')) return;
   event.preventDefault();
-  // ROOT://WORLD 仅拦截动作按钮弹开发画面，封面与标题正常进 #library/economy 档案页
+  // 世界根权限（economy）仅拦截动作按钮弹开发画面，封面与标题正常进 #library/economy 档案页
   if (link.hash === '#library/economy' && view !== 'home' && link.matches('#actions .launch, .entry .go')) {
     showPicture(getByKey('economy'), 0, link);
     return;

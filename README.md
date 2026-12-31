@@ -27,13 +27,13 @@
 
 ## [中大型游戏（03 款）](https://nuanyang-math.github.io/Sol-Tepidus/#library)
 
-《符码》和《塔罗》支持网页试玩与实机画面预览，《ROOT://WORLD》仍在开发中。首次打开《符码》约需下载 149 MB，《塔罗》约需 103 MB，建议使用桌面端键盘与鼠标体验（移动端点击试玩会自动弹出体量提示并引导先看实机画面）。
+《符码》和《黄金黎明》支持网页试玩与实机画面预览，《世界根权限》仍在开发中。首次打开《符码》约需下载 149 MB，《黄金黎明》约需 103 MB，建议使用桌面端键盘与鼠标体验（移动端点击试玩会自动弹出体量提示并引导先看实机画面）。
 
 ### 五分钟游戏实机
 
-- [符码 · 沉灯地底](https://www.bilibili.com/video/BV17Z24z3ECu/) 展示「星潮·万剑归环」的 35 个节点、34 条连线和工坊试射。03:39 起为六场分别录制的首领战选段。
-- [塔罗 · 黄金黎明](https://www.bilibili.com/video/BV1qf24z6EbF/) 前一分钟结合游戏素材制作的宣传镜头与实机结算，随后展示预设牌局、商店和双人对决。
-- [ROOT://WORLD](https://www.bilibili.com/video/BV1Zf24z6EpL/) 以两组同起点模拟对比航道干预，随后展示危机决策、能力树和双边整合。网络与曲线根据游戏数据制作，各剧本分别录制。
+- [符码](https://www.bilibili.com/video/BV17Z24z3ECu/) 展示「星潮·万剑归环」的 35 个节点、34 条连线和工坊试射。03:39 起为六场分别录制的首领战选段。
+- [黄金黎明](https://www.bilibili.com/video/BV1qf24z6EbF/) 前一分钟结合游戏素材制作的宣传镜头与实机结算，随后展示预设牌局、商店和双人对决。
+- [世界根权限](https://www.bilibili.com/video/BV1Zf24z6EpL/) 以两组同起点模拟对比航道干预，随后展示危机决策、能力树和双边整合。网络与曲线根据游戏数据制作，各剧本分别录制。
 
 ### 开发与数值建模工具
 
@@ -43,9 +43,9 @@
 
 | 游戏 | 独立开发职责与核心设计 | 其他入口 |
 |:--|:--|:--|
-| [符码 · 沉灯地底](https://nuanyang-math.github.io/Sol-Tepidus/?play=sigil) | Godot · 搭建完整法术节点构筑与伤害/法力数值体系（代表链路 35 节点、34 连线、172 魔力） | [TapTap 预约](https://www.taptap.cn/app/1235483) |
-| [塔罗 · 黄金黎明](https://nuanyang-math.github.io/Sol-Tepidus/?play=tarot) | Unity · 设计全量卡牌数值与牌阵连锁，并通过自动化分布模拟标定通关分数 | [游戏档案](https://nuanyang-math.github.io/Sol-Tepidus/#library/tarot) |
-| [ROOT://WORLD](https://nuanyang-math.github.io/Sol-Tepidus/#library/economy) | Unity · 176 个国家节点、995 条连接、14 部门 72 项政策，按周滞后传导贸易与能源价格 | 暂定名 · 开发中 |
+| [符码](https://nuanyang-math.github.io/Sol-Tepidus/?play=sigil) | Godot · 搭建完整法术节点构筑与伤害/法力数值体系（代表链路 35 节点、34 连线、172 魔力） | [TapTap 预约](https://www.taptap.cn/app/1235483) |
+| [黄金黎明](https://nuanyang-math.github.io/Sol-Tepidus/?play=tarot) | Unity · 设计全量卡牌数值与牌阵连锁，并通过自动化分布模拟标定通关分数 | [游戏档案](https://nuanyang-math.github.io/Sol-Tepidus/#library/tarot) |
+| [世界根权限](https://nuanyang-math.github.io/Sol-Tepidus/#library/economy) | Unity · 176 个国家节点、995 条连接、14 部门 72 项政策，按周滞后传导贸易与能源价格 | 暂定名 · 开发中 |
 
 ## [小游戏（09 款）](https://nuanyang-math.github.io/Sol-Tepidus/#mini)
 
