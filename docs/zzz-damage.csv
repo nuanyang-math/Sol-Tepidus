@@ -1,0 +1,176 @@
+﻿id,section,latex
+F01,2. 先还原事件链：伤害、异常积蓄、失衡是三条账,"\mathbf{State}_t=(HP_{enemy,t},\mathbf Q_{anomaly,t},Z_{daze,t},\mathbf E_{energy,t},\mathbf N_{resource,t},\mathbf B_{buff,t})."
+F02,2. 先还原事件链：伤害、异常积蓄、失衡是三条账,"\begin{aligned}
+HP_{enemy,t+1}&=\max(0,HP_{enemy,t}-D_{hit,t}),\\
+Q_{anomaly,a,t+1}&=Q_{anomaly,a,t}+\Delta Q_{anomaly,a,t},\\
+Z_{daze,t+1}&=Z_{daze,t}+\Delta Z_{daze,t}.
+\end{aligned}"
+F03,4. 面板：基础、初始与战斗属性,"A_{tk,base}=A_{tk,agent}+A_{tk,core}+A_{tk,engine}."
+F04,4. 面板：基础、初始与战斗属性,"\begin{aligned}
+A_{tk,initial}&=A_{tk,base}(1+\sum_j B_{atk,initial,j})+A_{tk,flat,initial},\\
+A_{tk,combat}&=A_{tk,initial}(1+\sum_j B_{atk,combat,j})+A_{tk,flat,combat}.
+\end{aligned}"
+F05,4. 面板：基础、初始与战斗属性,"\begin{aligned}
+A_{tk,initial}&=1000(1+0.5)+300=1800,\\
+A_{tk,combat}&=1800(1+0.2)+600=2760.
+\end{aligned}"
+F06,5. 普通直接伤害：总公式,"\begin{aligned}
+D_{base}&=M_{skill}\,Stat_{scale}+D_{flat},\\
+D_{direct}&=D_{base}\times M_{dmg}\times M_{crit}\times M_{def}\times M_{res}\\
+&\quad\times M_{stun}\times M_{taken}\times M_{direct}\times M_{range}.
+\end{aligned}"
+F07,5. 普通直接伤害：总公式,"D_{skill}=\sum_{h=1}^{N_{hit}}D_{hit,h}."
+F08,5. 普通直接伤害：总公式,M_{dmg}=1+B_{all}+B_{attribute}+B_{move}+B_{condition}.
+F09,5. 普通直接伤害：总公式,\frac{M_{dmg}+0.20}{M_{dmg}}-1=\frac{0.20}{M_{dmg}}.
+F10,5. 普通直接伤害：总公式,"\begin{aligned}
+M_{crit}&=\begin{cases}1,&\text{未暴击},\\1+D_{crit},&\text{暴击};\end{cases}\\
+R_{crit,eff}&=\min(1,\max(0,R_{crit})),\\
+\mathbb E[M_{crit}]&=1+R_{crit,eff}D_{crit}.
+\end{aligned}"
+F11,5. 普通直接伤害：总公式,"\begin{aligned}
+\operatorname{Var}(D_{hit})&=D_{noncrit}^{\,2}D_{crit}^{\,2}R_{crit}(1-R_{crit}),\\
+SE(\overline D_{hit})&=\frac{D_{noncrit}D_{crit}\sqrt{R_{crit}(1-R_{crit})}}{\sqrt{N_{sample}}}.
+\end{aligned}"
+F12,6. 防御、减防、无视防御与穿透,"\begin{aligned}
+D_{ef,target}&=D_{ef,base}(1+B_{def,up}-R_{def,down}-R_{def,ignore})\\
+&\quad+D_{ef,flat}.
+\end{aligned}"
+F13,6. 防御、减防、无视防御与穿透,"\begin{aligned}
+D_{ef,eff}&=\max\{0,D_{ef,target}(1-R_{pen})-P_{en}\},\\
+M_{def}&=\frac{K_{def}(L_{agent})}{K_{def}(L_{agent})+D_{ef,eff}}.
+\end{aligned}"
+F14,6. 防御、减防、无视防御与穿透,"D_{ef,target}=952.8\times0.8=762.24."
+F15,6. 防御、减防、无视防御与穿透,"\begin{aligned}
+D_{ef,eff}&=762.24\times0.76-100=479.3024,\\
+M_{def}&=0.6235753581.
+\end{aligned}"
+F16,6. 防御、减防、无视防御与穿透,"\begin{aligned}
+\frac{\partial\ln D_{hit}}{\partial R_{pen}}&=\frac{D_{ef,target}}{K_{def}+D_{ef,eff}},\\
+\frac{\partial\ln D_{hit}}{\partial R_{def,down}}&=\frac{D_{ef,base}(1-R_{pen})}{K_{def}+D_{ef,eff}}.
+\end{aligned}"
+F17,7. 抗性与减抗,"\begin{aligned}
+R_{res,eff}&=\max(-1,R_{res,attribute}+R_{res,all}-R_{res,down}-R_{res,ignore}),\\
+M_{res}&=1-R_{res,eff}.
+\end{aligned}"
+F18,8. 失衡、承伤、特殊直接增幅与距离,"M_{stun}=\begin{cases}1,&\text{未失衡},\\
+M_{stun,base}+\sum_j\Delta M_{stun,j},&\text{失衡中且增益条件满足}.
+\end{cases}"
+F19,8. 失衡、承伤、特殊直接增幅与距离,"M_{stun,avg}=1+W_{stun,dmg}(M_{stun}-1)."
+F20,8. 失衡、承伤、特殊直接增幅与距离,"M_{taken}=1+\sum_j B_{taken,j}-\sum_j R_{reduction,j}."
+F21,8. 失衡、承伤、特殊直接增幅与距离,"M_{direct}=1+\sum_j B_{direct,j}."
+F22,8. 失衡、承伤、特殊直接增幅与距离,"\mathbb E[D_{landed}]=\sum_k R_{hit,k}\,\mathbb E[D_{hit,k}]."
+F23,9. 普通直伤完整代入示例,"\begin{aligned}
+\mathbb E[D_{direct}]&=3000\times10\times1.8\times2.28\\
+&\quad\times0.6235753581\times0.9\times1.5\times1.1\\
+&=114010.2782.
+\end{aligned}"
+F24,10. 属性异常：伤害强度与触发速度分开,"\begin{aligned}
+M_{level,anomaly}&=1+\frac{L_{agent}-1}{59},\\
+S_{anomaly}&=A_{tk}\times M_{dmg}\times\frac{\mathrm{AP}}{100}\times M_{level,anomaly}\times M_{refringe}.
+\end{aligned}"
+F25,10. 属性异常：伤害强度与触发速度分开,"\begin{aligned}
+D_{anomaly}&=S_{anomaly}\times K_{anomaly}\times M_{anomaly,bonus}\\
+&\quad\times M_{def}\times M_{res}\times M_{stun}\times M_{taken}\times M_{crit,anomaly}.
+\end{aligned}"
+F26,10. 属性异常：伤害强度与触发速度分开,"\begin{aligned}
+M_{anomaly,bonus}&=1+\sum_j B_{anomaly,eligible,j},\\
+M_{refringe}&=1+B_{refringe}.
+\end{aligned}"
+F27,11. 各属性异常本体：倍率、次数和状态,"\begin{aligned}
+D_{shatter}&=3000\times5\times1.8\times3\times2\times1.3\\
+&\quad\times0.6235753581\times0.9\times1.5\times1.1\\
+&=195017.5811.
+\end{aligned}"
+F28,12. 异常快照、多角色贡献与动态结算,"W_{contribution,j}=\frac{Q_{contribution,j}}{\sum_k Q_{contribution,k}},\qquad\sum_j W_{contribution,j}=1."
+F29,12. 异常快照、多角色贡献与动态结算,"\begin{aligned}
+S_{mix,packet}&=\sum_j W_{contribution,j}\left(A_{tk,j}\frac{\mathrm{AP}_j}{100}M_{dmg,j}\right),\\
+S_{mix,stat}&=\left(\sum_jW_{contribution,j}A_{tk,j}\right)\left(\sum_jW_{contribution,j}\frac{\mathrm{AP}_j}{100}\right)\\
+&\quad\times\left(\sum_jW_{contribution,j}M_{dmg,j}\right).
+\end{aligned}"
+F30,13. 紊乱：结算被覆盖异常的价值,"\begin{aligned}
+D_{disorder}&=S_{anomaly,old}\times K_{disorder}(Attr_{old},t_{remain})\\
+&\quad\times M_{disorder,bonus}\times M_{def}\times M_{res}\times M_{stun}\times M_{taken}.
+\end{aligned}"
+F31,13. 紊乱：结算被覆盖异常的价值,"\begin{aligned}
+K_{burn,elapsed}&=10-t_{remain},\\
+K_{disorder}&=4.5+t_{remain},\\
+K_{burn,total}&=14.5.
+\end{aligned}"
+F32,14. 风异常与乱流Vortex,"\begin{aligned}
+D_{vortex}&=S_{anomaly,ref}\times K_{vortex}(Attr_{ref},t_{remain})\times M_{vortex,bonus}\\
+&\quad\times M_{def}\times M_{res}\times M_{stun}\times M_{taken}\times M_{crit,anomaly}.
+\end{aligned}"
+F33,15. 派生伤害：异放、极性紊乱、Luminize,"\begin{aligned}
+D_{abloom}&=S_{anomaly,ref}\times K_{anomaly,ref}\times K_{abloom}\times M_{abloom,bonus}\\
+&\quad\times M_{def}\times M_{res}\times M_{stun}\times M_{taken}\times M_{crit,anomaly}.
+\end{aligned}"
+F34,15. 派生伤害：异放、极性紊乱、Luminize,"K_{abloom}(N_{vibrato})=K_{abloom,base}(1+0.25N_{vibrato}),\quad0\le N_{vibrato}\le4."
+F35,15. 派生伤害：异放、极性紊乱、Luminize,"D_{polarity}=0.25\times D_{disorder,reference}(t_{remain})."
+F36,15. 派生伤害：异放、极性紊乱、Luminize,"\begin{aligned}
+B_{refringe}&=0.0002\,\mathrm{AP}_{Remielle}+0.10\,I_{3anomaly},\\
+M_{refringe}&=1+B_{refringe}.
+\end{aligned}"
+F37,15. 派生伤害：异放、极性紊乱、Luminize,"M_{luminize}=M_{skill}(1+0.002\,\mathrm{AP}_{Remielle})."
+F38,15. 派生伤害：异放、极性紊乱、Luminize,"\begin{aligned}
+D_{luminize}&=S_{anomaly,stored}\times M_{luminize}\times M_{luminize,bonus}\\
+&\quad\times M_{def}\times M_{res}\times M_{stun}\times M_{taken}\times M_{crit,anomaly}.
+\end{aligned}"
+F39,16. 异常暴击：必须建立角色白名单,"\mathbb E[M_{crit,anomaly}]=1+\min(1,\max(0,R_{crit,anomaly}))D_{crit,anomaly}."
+F40,16. 异常暴击：必须建立角色白名单,"R_{crit,anomaly}=\min\{1,0.30+0.007\max(0,\mathrm{AM}_{initial}-155)\}."
+F41,17. 命破与贯穿伤害,"\begin{aligned}
+D_{base,sheer}&=M_{skill}\,\mathrm{SF}+D_{flat},\\
+D_{sheer}&=D_{base,sheer}\times M_{dmg}\times M_{crit}\times M_{res}\times M_{stun}\\
+&\quad\times M_{taken}\times M_{direct}\times M_{range}\times(1+B_{sheer}).
+\end{aligned}"
+F42,17. 命破与贯穿伤害,"\begin{aligned}
+D_{sheer}&=1200\times10\times1.8\times2.28\times0.9\times1.5\times1.1\times1.2\\
+&=87759.9360.
+\end{aligned}"
+F43,18. 锋御、锐化伤害与锐暴,"\begin{aligned}
+D_{base,sharp}&=M_{skill}\,D_{ef,self}+D_{flat},\\
+D_{sharp}&=D_{base,sharp}\times M_{dmg}\times M_{laceration}\times M_{def}\times M_{res}\\
+&\quad\times M_{stun}\times M_{taken}\times M_{direct}\times M_{range}\times(1+B_{sharp}).
+\end{aligned}"
+F44,18. 锋御、锐化伤害与锐暴,"\begin{aligned}
+\mathbb E[M_{laceration}]&=(1-P_{crit,1})+P_{crit,1}(1+D_{laceration})\\
+&\quad\times\big[(1-P_{crit,2})+P_{crit,2}(1+D_{laceration})\big].
+\end{aligned}"
+F45,18. 锋御、锐化伤害与锐暴,"\Delta R_{crit,initial}=0.35\,D_{crit,initial}."
+F46,19. 积蓄、阈值、失衡与连携,"\begin{aligned}
+\Delta Q_{anomaly}&=Q_{base}\times\frac{\mathrm{AM}}{100}\times M_{buildup}\times M_{buildup,res},\\
+M_{buildup}&=1+\sum_jB_{buildup,j},\\
+M_{buildup,res}&=1-R_{buildup,res}+R_{buildup,resdown}.
+\end{aligned}"
+F47,19. 积蓄、阈值、失衡与连携,"Q_{threshold,n}=Q_{threshold,base}\times1.02^{n-1},\quad n=1,\ldots,10."
+F48,19. 积蓄、阈值、失衡与连携,"\begin{aligned}
+\Delta Z_{daze}&=M_{daze,skill}\times I_{mpact}\times(1-R_{daze,res})\\
+&\quad\times(1+B_{daze})\times(1+B_{daze,taken}).
+\end{aligned}"
+F49,19. 积蓄、阈值、失衡与连携,"\begin{aligned}
+\Delta Z_{daze,disorder}&=2(1+0.0075L_{agent})\times I_{mpact}\times(1-R_{daze,res})\\
+&\quad\times(1+B_{daze})\times(1+B_{daze,taken}).
+\end{aligned}"
+F50,20. 雅南柚：把每类伤害放回正确公式,"D_{ef,eff}=952.8(1-0.2-0.36)\times0.76-100=218.61632."
+F51,20. 雅南柚：把每类伤害放回正确公式,"\begin{aligned}
+M_{def}&=\frac{794}{794+218.61632}=0.7841074495,\\
+M_{res}&=1-(0.2-0.1-0.3)=1.2.
+\end{aligned}"
+F52,20. 雅南柚：把每类伤害放回正确公式,"\begin{aligned}
+\mathbb E[D_{fullcharge}]&=3000\times42.828\times2.4\times(1+0.8\times1.7)\\
+&\quad\times M_{def}\times1.2\times1.8\times1.1\\
+&=1355795.8794.
+\end{aligned}"
+F53,20. 雅南柚：把每类伤害放回正确公式,"\begin{aligned}
+N_{frost,k+1}&=\min(N_{frost,max},N_{frost,k}+G_{frost,k})-C_{frost,k},\\
+N_{frost,k}+G_{frost,k}&\ge C_{frost,k}.
+\end{aligned}"
+F54,20. 雅南柚：把每类伤害放回正确公式,"N_{frost,overflow,k}=\max(0,N_{frost,k}+G_{frost,k}-N_{frost,max})."
+F55,21. 从伤害汇总到DPS、TTK与完整循环,D_{team}=\sum D_{direct}+\sum D_{anomaly}+\sum D_{disorder}+\sum D_{derived}.
+F56,21. 从伤害汇总到DPS、TTK与完整循环,"\mathrm{DPS}_{cycle}=\frac{D_{cycle}}{T_{cycle}},\qquad
+\mathrm{DPS}_{burst}=\frac{D_{burst}}{T_{burst}}."
+F57,21. 从伤害汇总到DPS、TTK与完整循环,"\mathrm{TTK}=\inf\left\{t:\sum_{k:t_{hit,k}\le t}D_{hit,k}\ge HP_{enemy}\right\}."
+F58,22. 敏感性分析：增加一个属性到底值多少,"\begin{aligned}
+\mathrm{Gain}_{crit,rate}&=\frac{\Delta R_{crit}\,D_{crit}}{1+R_{crit}D_{crit}},\\
+\mathrm{Gain}_{crit,dmg}&=\frac{R_{crit}\,\Delta D_{crit}}{1+R_{crit}D_{crit}}.
+\end{aligned}"
+F59,22. 敏感性分析：增加一个属性到底值多少,"D_{horizon}=\sum_{j=1}^{N_{trigger}(T_{horizon},\mathrm{AM},Route)}D_{event,j}."
