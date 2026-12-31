@@ -1412,11 +1412,15 @@ function setActiveLandingNav(sectionId) {
   }
 }
 if ('IntersectionObserver' in window) {
-  const topObs = new IntersectionObserver(entriesObs => {
-    const e = entriesObs[0];
-    if (e) el('top').classList.toggle('offscreen', !e.isIntersecting);
-  }, { threshold: 0.05 });
-  topObs.observe(el('top'));
+  const offscreenObs = new IntersectionObserver(entriesObs => {
+    for (const e of entriesObs) {
+      e.target.classList.toggle('offscreen', !e.isIntersecting);
+    }
+  }, { threshold: 0.02 });
+  landingSectionIds.forEach(sid => {
+    const node = el(sid);
+    if (node) offscreenObs.observe(node);
+  });
 
   const secObs = new IntersectionObserver(entriesObs => {
     if (view !== 'home') return;

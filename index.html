@@ -24,8 +24,8 @@
  <link rel="icon" href="sun.svg" type="image/svg+xml">
  <link rel="preload" href="brand.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" href="type.woff2?v=studio" as="font" type="font/woff2" crossorigin>
- <link rel="stylesheet" href="style.css?v=upgrade-2">
- <script defer src="app.js?v=upgrade-2"></script>
+ <link rel="stylesheet" href="style.css?v=upgrade-3">
+ <script defer src="app.js?v=upgrade-3"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -73,7 +73,7 @@
   <svg class="ico resume" aria-hidden="true"><use href="#i-play"/></svg>
  </button>
  <button type="button" id="soundButton" aria-label="开启 UI 机械音效" title="开启 UI 机械音效" aria-pressed="false">
-  <svg class="ico soundOn" aria-hidden="true"><use href="#i-sound-on"/></svg>
+  <svg class="ico soundOn vuMeter" aria-hidden="true" viewBox="0 0 24 24"><rect class="vu1" x="4" y="6" width="3.8" height="14" rx="1.4" fill="currentColor" stroke="none"/><rect class="vu2" x="10.1" y="3" width="3.8" height="17" rx="1.4" fill="currentColor" stroke="none"/><rect class="vu3" x="16.2" y="8" width="3.8" height="12" rx="1.4" fill="currentColor" stroke="none"/></svg>
   <svg class="ico soundOff" aria-hidden="true"><use href="#i-sound-off"/></svg>
  </button>
  </div>
@@ -202,6 +202,7 @@
  </div>
 </section>
 <section id="profile" aria-labelledby="profileTitle" tabindex="-1">
+ <div class="hazardTape" aria-hidden="true"></div>
  <div class="recordPane">
   <div class="recordHeading">
    <div>
@@ -290,6 +291,7 @@
    </section>
    <div class="passCase">
     <section class="pass sky" aria-label="原神游玩记录">
+     <span class="passSheen" aria-hidden="true"></span>
      <svg class="emblem" viewBox="0 0 200 200" aria-hidden="true">
       <circle cx="100" cy="100" r="74" fill="none" stroke="currentColor" stroke-width="3"/>
       <path d="M100 0 123 77 200 100 123 123 100 200 77 123 0 100 77 77zm0 55L84 100l16 45 16-45Z" fill="currentColor" fill-rule="evenodd"/>
@@ -301,6 +303,7 @@
      <div class="passLinks"><a href="#analysis/genshin">查看深渊与养成拆解 →</a></div>
     </section>
     <section class="pass city" aria-label="绝区零游玩记录">
+     <span class="passSheen" aria-hidden="true"></span>
      <svg class="emblem" viewBox="0 0 200 200" aria-hidden="true"><path d="M118 0h53l-60 78h73L44 200l39-90H21Z" fill="currentColor"/><path d="M25 58h26m-40 16h27m117 55h37m-54 16h33" fill="none" stroke="currentColor" stroke-width="8"/></svg>
      <div class="passTop"><h3>绝区零</h3><span>Lv. 60</span><b>ZENLESS ZONE ZERO</b></div>
      <div class="days"><span>活跃</span><strong>901</strong> 天</div>

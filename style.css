@@ -2522,3 +2522,264 @@ html.motionOff *::after{
 html.motionOff .dossierPane,
 html.motionOff #actions .launch:hover::after,
 html.motionOff .gate:hover::after{animation:none!important}
+
+
+/* ==========================================================================
+   Ambient Living UI System (9 Pure-Compositor 60fps Motifs: Plan A + Plan B)
+   ========================================================================== */
+
+/* A1: Section .flag em barcode laser verification sweep (7.5s, 86% silent) */
+.flag em{position:relative;overflow:hidden;contain:paint}
+.flag em::after{
+  content:"";position:absolute;inset:0 auto 0 0;width:24%;
+  background:linear-gradient(90deg,transparent,rgba(255,230,0,.9),#fff,transparent);
+  transform:translate3d(-120%,0,0);opacity:0;pointer-events:none;
+  animation:barcodeScan 7.5s var(--ease-snap) infinite;
+}
+@keyframes barcodeScan{
+  0%,84%{transform:translate3d(-120%,0,0);opacity:0}
+  87%{opacity:.9}
+  96%{transform:translate3d(460%,0,0);opacity:.85}
+  100%{transform:translate3d(460%,0,0);opacity:0}
+}
+
+/* A2: Active sound toggle micro VU level meter (0 cost when muted) */
+#soundButton .vuMeter rect{transform-box:fill-box;transform-origin:center bottom}
+#soundButton[aria-pressed="true"] .vuMeter .vu1{animation:vuBounce .95s steps(4) infinite}
+#soundButton[aria-pressed="true"] .vuMeter .vu2{animation:vuBounce 1.2s steps(4) -.35s infinite}
+#soundButton[aria-pressed="true"] .vuMeter .vu3{animation:vuBounce 1.45s steps(4) -.7s infinite}
+@keyframes vuBounce{
+  0%,100%{transform:scaleY(.35)}
+  25%{transform:scaleY(.95)}
+  50%{transform:scaleY(.52)}
+  75%{transform:scaleY(1)}
+}
+
+/* B1: CRT status bulb non-uniform heartbeat + ultra-subtle bezel scanline sweep */
+#top .viewer .settop .bulb{position:relative}
+#top .viewer .settop .bulb::after{
+  content:"";position:absolute;inset:-2px;border-radius:50%;
+  border:1.5px solid var(--lamp);pointer-events:none;
+  transform:scale(1);opacity:0;
+  animation:bulbPulse 3.6s ease-out infinite;
+}
+@keyframes bulbPulse{
+  0%,66%{transform:scale(1);opacity:0}
+  70%{transform:scale(1);opacity:.65}
+  96%,100%{transform:scale(2.15);opacity:0}
+}
+#top .viewer .bezel::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:18%;
+  pointer-events:none;z-index:2;
+  background:linear-gradient(180deg,transparent 0%,rgba(255,255,255,.075) 50%,transparent 100%);
+  transform:translate3d(0,-120%,0);opacity:0;
+  animation:crtSweep 9s linear infinite;
+}
+@keyframes crtSweep{
+  0%,82%{transform:translate3d(0,-120%,0);opacity:0}
+  85%{opacity:1}
+  97%{transform:translate3d(0,580%,0);opacity:.85}
+  100%{transform:translate3d(0,580%,0);opacity:0}
+}
+
+/* B2: Single primary CTA periodic sheen (11s) + floor scroll arrow gentle nudge */
+#top .primaryGates .analysisHeroGate::after{
+  animation:ctaPeriodicSheen 11s var(--ease-snap) 2.2s infinite;
+}
+#top .primaryGates .analysisHeroGate:hover::after{
+  animation:zzzSheen 360ms var(--ease-snap) forwards;
+}
+@keyframes ctaPeriodicSheen{
+  0%,91%{transform:translate3d(-160%,0,0) skewX(-18deg);opacity:0}
+  93%{opacity:.95}
+  98%{transform:translate3d(380%,0,0) skewX(-18deg);opacity:.85}
+  100%{transform:translate3d(380%,0,0) skewX(-18deg);opacity:0}
+}
+#top .homeFloor .logJump:first-child span .ico{
+  animation:floorNudge 4.2s ease-in-out infinite;
+}
+@keyframes floorNudge{
+  0%,78%,100%{transform:rotate(90deg) translate3d(0,0,0)}
+  86%{transform:rotate(90deg) translate3d(3px,0,0)}
+  93%{transform:rotate(90deg) translate3d(0,0,0)}
+}
+
+/* C1: Industrial black-yellow hazard stripe slow conveyor (exact 20/sin(55deg) = 24.4155px period) */
+#profile:before{display:none}
+#profile .hazardTape{
+  position:absolute;top:-.32em;left:0;right:0;height:.68em;
+  overflow:hidden;border-block:2px solid #000;pointer-events:none;contain:strict;
+}
+#profile .hazardTape::before{
+  content:"";position:absolute;inset:0 -48.831px 0 0;
+  background:repeating-linear-gradient(-55deg,#0b0b0b 0 10px,var(--electric) 10px 20px);
+  animation:hazardScroll 22s linear infinite;
+}
+@keyframes hazardScroll{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-24.4155px,0,0)}
+}
+
+/* C2: Pass emblem slow spin (60s) + staggered holographic sheen + landingRail active pulse */
+#profile .pass.sky .emblem{
+  animation:emblemSpin 60s linear infinite;
+}
+@keyframes emblemSpin{
+  from{transform:rotate(16deg)}
+  to{transform:rotate(376deg)}
+}
+#profile .pass .passSheen{
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;border-radius:inherit;
+}
+#profile .pass .passSheen::before{
+  content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:36%;
+  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.18) 50%,transparent 100%);
+  transform:translate3d(-170%,0,0) skewX(-20deg);opacity:0;
+  animation:passGlint 10.5s var(--ease-snap) infinite;
+}
+#profile .pass.city .passSheen::before{animation-delay:-5.25s}
+@keyframes passGlint{
+  0%,87%{transform:translate3d(-170%,0,0) skewX(-20deg);opacity:0}
+  90%{opacity:1}
+  98%{transform:translate3d(380%,0,0) skewX(-20deg);opacity:.9}
+  100%{transform:translate3d(380%,0,0) skewX(-20deg);opacity:0}
+}
+.landingRail a{position:relative}
+.landingRail a[aria-current="true"]::after{
+  content:"";position:absolute;inset:-3px;border-radius:50%;
+  border:1.5px solid var(--accent);pointer-events:none;
+  animation:railPulse 3.8s ease-out infinite;
+}
+@keyframes railPulse{
+  0%,65%{transform:scale(1);opacity:0}
+  70%{transform:scale(1);opacity:.6}
+  98%,100%{transform:scale(1.55);opacity:0}
+}
+
+/* D1: Focus drive-disc concentric grooves slow rotation (38s) + cap telemetry sweep (strictly inside right .dossier) */
+#focus .identity:before{
+  background:
+    conic-gradient(from 0deg,transparent 0deg 65deg,rgba(255,255,255,.14) 80deg 95deg,transparent 112deg 245deg,rgba(255,255,255,.09) 262deg 275deg,transparent 292deg 360deg),
+    repeating-radial-gradient(circle,#fff1 0 3em,#fff0 3em 14em,#fff1 14em 15em,transparent 15em 36em);
+  animation:driveDiscSpin 38s linear infinite;
+}
+@keyframes driveDiscSpin{
+  from{transform:translateY(-50%) rotate(0deg)}
+  to{transform:translateY(-50%) rotate(360deg)}
+}
+#focus .panel .cap i{position:relative;overflow:hidden;contain:paint}
+#focus .panel .cap i::after{
+  content:"";position:absolute;inset:0 auto 0 0;width:28%;
+  background:linear-gradient(90deg,transparent,var(--tone),transparent);
+  opacity:0;transform:translate3d(-120%,0,0);
+  animation:capSignal 6.5s var(--ease-snap) infinite;
+}
+@keyframes capSignal{
+  0%,80%{transform:translate3d(-120%,0,0);opacity:0}
+  84%{opacity:.65}
+  96%{transform:translate3d(420%,0,0);opacity:.5}
+  100%{transform:translate3d(420%,0,0);opacity:0}
+}
+
+/* D2: Core Loop staggered arrow signal flow (zero height impact on #skillDetail) */
+#focus #dtab-features .coreLoopTrack .loopArrow{
+  display:inline-block;
+  animation:loopFlow 3.6s ease-in-out infinite;
+}
+#focus #dtab-features .coreLoopTrack .loopArrow:nth-child(2){animation-delay:0s}
+#focus #dtab-features .coreLoopTrack .loopArrow:nth-child(4){animation-delay:.25s}
+#focus #dtab-features .coreLoopTrack .loopArrow:nth-child(6){animation-delay:.5s}
+#focus #dtab-features .coreLoopTrack .loopArrow:nth-child(8){animation-delay:.75s}
+@keyframes loopFlow{
+  0%,55%,100%{opacity:.45;transform:translate3d(0,0,0)}
+  20%{opacity:1;transform:translate3d(2.5px,0,0)}
+}
+
+/* E1: Numerical analysis terminal SYNC status pulse + blinking cursor (cards stay 100% static) */
+#analysis .analysisCount{
+  display:inline-flex;align-items:center;gap:7px;
+}
+#analysis .analysisCount::before{
+  content:"";width:7px;height:7px;border-radius:50%;flex:none;
+  background:var(--accent);
+  animation:syncLed 3.2s ease-in-out infinite;
+}
+#analysis .analysisCount::after{
+  content:"";width:5px;height:12px;flex:none;
+  background:var(--accent);opacity:.85;
+  animation:termCursor 1.2s steps(1) infinite;
+}
+@keyframes syncLed{
+  0%,100%{opacity:.42;transform:scale(.9)}
+  50%{opacity:1;transform:scale(1.12)}
+}
+@keyframes termCursor{
+  0%,49%{opacity:.88}
+  50%,100%{opacity:0}
+}
+
+/* Unified Performance & Accessibility Pause Gate for All 9 Ambient Animations */
+html:has(dialog[open]) .flag em::after,
+html:has(dialog[open]) #soundButton .vuMeter rect,
+html:has(dialog[open]) #top .viewer .settop .bulb::after,
+html:has(dialog[open]) #top .viewer .bezel::after,
+html:has(dialog[open]) #top .primaryGates .analysisHeroGate::after,
+html:has(dialog[open]) #top .homeFloor .logJump span .ico,
+html:has(dialog[open]) #profile .hazardTape::before,
+html:has(dialog[open]) #profile .pass.sky .emblem,
+html:has(dialog[open]) #profile .pass .passSheen::before,
+html:has(dialog[open]) .landingRail a::after,
+html:has(dialog[open]) #focus .identity:before,
+html:has(dialog[open]) #focus .panel .cap i::after,
+html:has(dialog[open]) #focus #dtab-features .coreLoopTrack .loopArrow,
+html:has(dialog[open]) #analysis .analysisCount::before,
+html:has(dialog[open]) #analysis .analysisCount::after,
+html.tabHidden .flag em::after,
+html.tabHidden #soundButton .vuMeter rect,
+html.tabHidden #top .viewer .settop .bulb::after,
+html.tabHidden #top .viewer .bezel::after,
+html.tabHidden #top .primaryGates .analysisHeroGate::after,
+html.tabHidden #top .homeFloor .logJump span .ico,
+html.tabHidden #profile .hazardTape::before,
+html.tabHidden #profile .pass.sky .emblem,
+html.tabHidden #profile .pass .passSheen::before,
+html.tabHidden .landingRail a::after,
+html.tabHidden #focus .identity:before,
+html.tabHidden #focus .panel .cap i::after,
+html.tabHidden #focus #dtab-features .coreLoopTrack .loopArrow,
+html.tabHidden #analysis .analysisCount::before,
+html.tabHidden #analysis .analysisCount::after,
+.offscreen .flag em::after,
+#top.offscreen .viewer .settop .bulb::after,
+#top.offscreen .viewer .bezel::after,
+#top.offscreen .primaryGates .analysisHeroGate::after,
+#top.offscreen .homeFloor .logJump span .ico,
+#profile.offscreen .hazardTape::before,
+#profile.offscreen .pass.sky .emblem,
+#profile.offscreen .pass .passSheen::before{
+  animation-play-state:paused!important;
+}
+
+/* Complete motionOff suppression (no stray beams/glints when user pauses motion) */
+html.motionOff .flag em::after,
+html.motionOff #top .viewer .settop .bulb::after,
+html.motionOff #top .viewer .bezel::after,
+html.motionOff #top .primaryGates .analysisHeroGate::after,
+html.motionOff #profile .pass .passSheen::before,
+html.motionOff .landingRail a::after,
+html.motionOff #focus .panel .cap i::after{
+  display:none!important;
+}
+html.motionOff #soundButton .vuMeter rect,
+html.motionOff #top .homeFloor .logJump span .ico,
+html.motionOff #profile .hazardTape::before,
+html.motionOff #profile .pass.sky .emblem,
+html.motionOff #focus .identity:before,
+html.motionOff #focus #dtab-features .coreLoopTrack .loopArrow,
+html.motionOff #analysis .analysisCount::before,
+html.motionOff #analysis .analysisCount::after{
+  animation:none!important;
+}
+html.motionOff #soundButton .vuMeter .vu1{transform:scaleY(.55)}
+html.motionOff #soundButton .vuMeter .vu2{transform:scaleY(.9)}
+html.motionOff #soundButton .vuMeter .vu3{transform:scaleY(.7)}
