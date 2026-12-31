@@ -19,8 +19,8 @@
  <link rel="icon" href="sun.svg" type="image/svg+xml">
  <link rel="preload" href="brand.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" href="type.woff2?v=studio" as="font" type="font/woff2" crossorigin>
- <link rel="stylesheet" href="style.css?v=sections-1">
- <script defer src="app.js?v=sections-1"></script>
+ <link rel="stylesheet" href="style.css?v=library-2">
+ <script defer src="app.js?v=library-2"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -122,7 +122,7 @@
         </div>
         <a class="gate analysisGate" href="#analysis">
           <span class="gateIcon"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>
-          <b>数值与系统拆解</b><small>04 篇</small><svg class="ico arrow" aria-hidden="true"><use href="#i-next"/></svg>
+          <b>数值与系统拆解</b><small id="reportTotal">10 篇</small><svg class="ico arrow" aria-hidden="true"><use href="#i-next"/></svg>
         </a>
       </div>
     </div>
@@ -153,8 +153,6 @@
       <a class="logJump" href="#sites"><span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></span>我的网站项目 <small>WEBSITES</small></a>
       <button type="button" class="logJump contactJump" id="floorContact"><span><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>联系与简历 <small>CONTACT / CV</small></button>
     </div>
-    <span class="hint"><kbd>←</kbd><kbd>→</kbd> 切换展示图</span>
-    <span class="hintSwipe">左右滑动切换展示图</span>
   </div>
  </div>
 <section id="sites" aria-labelledby="sitesTitle" tabindex="-1">
@@ -343,7 +341,7 @@
  </div>
  <div class="display">
   <div class="reel" aria-hidden="true"><div class="tape"><div class="lane filmPrint"><div class="repeat"><b>◉</b><i>ST</i><strong class="filmCode">SIGIL</strong><b>▰ ◉</b><em></em></div><div class="repeat"><b>◉</b><i>ST</i><strong class="filmCode">SIGIL</strong><b>▰ ◉</b><em></em></div><div class="repeat"><b>◉</b><i>ST</i><strong class="filmCode">SIGIL</strong><b>▰ ◉</b><em></em></div></div></div></div>
-  <a id="art"><div class="still" id="still"></div>
+  <a id="art"><div class="still" id="still"><img id="filmArt" alt="" draggable="false"></div>
    <span class="signature"><span id="filmword"></span><small id="filmname"></small></span>
   </a>
   <div class="counter" aria-hidden="true"><span>NO.</span><b id="number">01</b><i></i><em id="total">03</em></div>
@@ -568,7 +566,7 @@
    </div>
   </div>
   <div class="analysisIntro">
-   <p>多一发子弹能挽回多少次交火？多绕一段路，能不能少造一座塔？我把这些问题写成了<strong>四篇拆解</strong>。每篇都附上完整推导和配套表格，方便复算。</p>
+   <p>星见雅打出<strong>五蓄一大</strong>，落霜够用吗？卡池结束前，能攒够多少抽？这里收录了我对战斗、养成和系统设计的拆解，每篇附有正文和配套表格。</p>
    <div class="analysisPills" aria-label="方法论标签">
     <span>Python / Excel 建模</span><span>受控实验</span><span>公式与曲线拆解</span><span>概率模拟</span>
    </div>

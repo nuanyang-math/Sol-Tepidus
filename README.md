@@ -10,6 +10,12 @@
 
 | 项目 | 研究问题 | 配套资料 |
 |:--|:--|:--|
+| 《绝区零》 · 星见雅 / 南宫羽 / 浮波柚叶 | 五蓄一大，落霜够用吗？ | [全文](docs/zzz-rotation.md) · [Excel](docs/zzz-rotation.xlsx) |
+| 《绝区零》 · 伤害公式推导 | 一刀伤害，经过了哪些乘区？ | [全文](docs/zzz-damage.md) · [CSV](docs/zzz-damage.csv) |
+| 《原神》 · 深境螺旋与玛薇卡 | 深渊血量翻了三倍，输出也要翻三倍吗？ | [全文](docs/genshin.md) · [Excel](docs/genshin.xlsx) |
+| 《异环》 · 国服 1.0–1.4 | 卡池结束前，能攒够多少抽？ | [全文](docs/nte.md) · [Excel](docs/nte.xlsx) |
+| 《Apex 英雄》 · 地图与英雄 | 同一段转点，掩体能替你挡多少伤害？ | [全文](docs/apex-map.md) · [CSV](docs/apex-map.csv) |
+| 《城市:天际线 II》 · 动态模型 | 一座百万人口的城市，怎样维持平衡？ | [全文](docs/cities-growth.md) · [Excel](docs/cities-growth.xlsx) |
 | Apex 英雄 | 扩容一发子弹，击倒时间和换弹机会怎样变化？ | [全文](docs/apex-ttk.md) · [Excel](docs/apex-ttk.xlsx) |
 | 城市:天际线 II | 税率和租金分别怎样影响家庭结余？ | [全文](docs/cities-economy.md) · [Excel](docs/cities-economy.xlsx) |
 | 六道镇灵录 | 固定预算后，短路和密 S 哪条守得更久？ | [全文](docs/six-paths.md) · [Excel](docs/six-paths.xlsx) |

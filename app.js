@@ -9,7 +9,123 @@ const PORTFOLIO_CONFIG = {
 // 站内文章与 docs/ 下的完整报告、配套表格一一对应。
 const NUMERICAL_REPORTS = [
   {
-    id: 'report-01', slotCode: '01', category: 'combat', categoryLabel: '战斗数值',
+    id: 'zzz-rotation', slotCode: '01', category: 'combat', categoryLabel: '战斗数值',
+    game: '《绝区零》 · 星见雅 / 南宫羽 / 浮波柚叶', status: 'published',
+    title: "五蓄一大，落霜够用吗？",
+    summary: "把雅南柚的首轮拆成 21 个事件。五次满蓄共花 30 点落霜，途中拿到 27 点，为什么还能溢出 3 点？",
+    tags: ["五蓄一大", "事件轴", "停表"],
+    outline: ["先把每次满蓄放回时间轴", "四段回填，哪三点没用上？", "录像时间和关卡计时为什么不同？"],
+    sections: [
+      {"heading": "先把每次满蓄放回时间轴", "body": "从星见雅已经攒好 6 点落霜的第一蓄开始记账。一影开场的 3 点包含在准备阶段。每次三段满蓄消耗 6 点，能否打出第五蓄，要看每次出手前能否付清。这条轴里雅用了三次强化 E 和一次终结技，第 17 步的终结技属于柚叶。"},
+      {"heading": "四段回填，哪三点没用上？", "body": "第一段，南宫羽免费 E 后触发紊乱，再爆以太条接两次紊乱，2 + 4 正好回满。第二段，柚叶补物理积蓄，雅强化 E、霜灼、紊乱共回 5 点，再开大回 3 点，只能留下 1 点。第三段回 2 + 2 + 3，溢出 1 点。末段按原轴只记 2 + 2 + 2，不额外补记霜灼。\n总账为 6 + 27 − 30 − 3 = 0。逐步检查也通过，每次满蓄前都有 6 点。"},
+      {"heading": "录像时间和关卡计时为什么不同？", "body": "参考录像从约 30.0 秒到 61.4 秒，前台经过约 31.4 秒。另取一段读倒计时，录像从 32.17 秒走到 70.24 秒，关卡从 2:34 走到 2:06，只扣了 28 秒。重叠的停表区间只扣一次，后台斩击与换人并行也不能重复扣时。"},
+      {"heading": "还要验证第五蓄的最后一击", "body": "录像在约 48.2–49.2 秒有雅的连携，修订轴未单列这个动作。两者不能直接配对计算实测 DPS。落霜支付已经闭合，仍需逐帧确认能量、冷却、异常积蓄以及最后一击是否赶在失衡结束前命中。"}
+    ],
+    events: [
+      ["星见雅", "三段满蓄1", 6, 6, 0, 0, 0],
+      ["南宫羽", "免费E", 0, 0, 0, 0, 0],
+      ["全队", "紊乱", 0, 0, 2, 0, 2],
+      ["南宫羽", "爆以太条", 2, 0, 0, 0, 2],
+      ["全队", "两个紊乱", 2, 0, 4, 0, 6],
+      ["星见雅", "三段满蓄2", 6, 6, 0, 0, 0],
+      ["浮波柚叶", "E", 0, 0, 0, 0, 0],
+      ["浮波柚叶", "A补物理积蓄", 0, 0, 0, 0, 0],
+      ["星见雅", "强化E＋霜灼＋紊乱", 0, 0, 5, 0, 5],
+      ["星见雅", "终结技", 5, 0, 3, 2, 6],
+      ["星见雅", "三段满蓄3", 6, 6, 0, 0, 0],
+      ["南宫羽", "E", 0, 0, 0, 0, 0],
+      ["全队", "紊乱", 0, 0, 2, 0, 2],
+      ["星见雅", "强化E", 2, 0, 2, 0, 4],
+      ["星见雅", "霜灼紊乱", 4, 0, 3, 1, 6],
+      ["星见雅", "三段满蓄4", 6, 6, 0, 0, 0],
+      ["浮波柚叶", "终结技", 0, 0, 0, 0, 0],
+      ["全队", "紊乱", 0, 0, 2, 0, 2],
+      ["星见雅", "强化E", 2, 0, 2, 0, 4],
+      ["星见雅", "霜灼紊乱", 4, 0, 2, 0, 6],
+      ["星见雅", "三段满蓄5", 6, 6, 0, 0, 0]
+    ],
+    docUrl: "docs/zzz-rotation.md",
+    sheetUrl: "docs/zzz-rotation.xlsx"
+  },
+  {
+    id: 'zzz-damage', slotCode: '02', category: 'combat', categoryLabel: '战斗数值',
+    game: '《绝区零》 · 伤害公式推导', status: 'published',
+    title: "一刀伤害，经过了哪些乘区？",
+    summary: "从星见雅的一次满蓄出发，拆开技能倍率、双暴、防御和失衡，再看异常与紊乱为什么要另算。附 59 条公式索引。",
+    tags: ["乘区推导", "穿透", "异常紊乱"],
+    outline: ["先从一次命中推到期望直伤", "减防、穿透和固定穿透的顺序", "把失衡窗口落实到每次命中"],
+    sections: [
+      {"heading": "先从一次命中推到期望直伤", "body": "令 B = 攻击力 × 技能倍率 + 额外基础伤害，c 为有效暴击率，d 为暴击伤害。非暴击和暴击两种结果加权，得到 B × [(1 − c) + c × (1 + d)] = B × (1 + cd)。例如 4282.8% 倍率要代入 42.828，必暴且暴伤 160% 时，暴击期望系数为 2.6。"},
+      {"heading": "减防、穿透和固定穿透的顺序", "body": "样例中基础防御为 952.8，减防 20%，再施加 24% 穿透率，最后减去 100 点固定穿透。有效防御 = max(0, 952.8 × 0.8 × 0.76 − 100) = 479.3024。攻击方等级系数取 794，防御乘区为 794 ÷ (794 + 479.3024) ≈ 0.6236。"},
+      {"heading": "把失衡窗口落实到每次命中", "body": "期望直伤 = B × 增伤乘区 × (1 + cd) × 防御乘区 × (1 − 有效抗性) × 失衡倍率 × 承伤系数 × 特殊修正 × 距离修正。150% 失衡倍率再加 30 个百分点得到 1.8。多段攻击跨过失衡终点时，要分段取值后再相加。"},
+      {"heading": "异常与紊乱另建事件", "body": "同一击可能同时扣血、增加异常积蓄和积累失衡值。积蓄触发异常时，追溯各角色的积蓄贡献与对应属性。后续紊乱还要读取前一异常的类型和剩余状态。没有明确特例时，不能把直伤的暴击期望系数直接乘给异常伤害。完整推导和特殊伤害分支见正文。"}
+    ],
+    docUrl: "docs/zzz-damage.md",
+    sheetUrl: "docs/zzz-damage.csv"
+  },
+  {
+    id: 'genshin', slotCode: '03', category: 'combat', categoryLabel: '战斗数值',
+    game: '《原神》 · 深境螺旋与玛薇卡', status: 'published',
+    title: "深渊血量翻了三倍，输出也要翻三倍吗？",
+    summary: "从 50 种归档布局、300 个半间出发，对照养成日历和玛希茜班的 20 秒循环，区分通关压力和队伍输出。",
+    tags: ["深渊", "HP", "养成模拟"],
+    outline: ["先找最紧的一间", "一万条养成路径有多分散？", "玛希茜班的循环分母"],
+    sections: [
+      {"heading": "先找最紧的一间", "body": "初期布局六个半间合计 8,717,726 HP，6.1 布局为 26,201,018 HP，约为初期的 3.005 倍。分波、转场、免疫和群攻会改变可用时间。同一间的上下半共享 180 秒，平均各分 90 秒只是比较起点。"},
+      {"heading": "一万条养成路径有多分散？", "body": "按原表的资源预算和固定培养条件，基础培养耗时均值约 66.64 天，中位数 64 天，90% 分位数 92 天。玩家到达相同目标的时间差很大，调整掉落或毕业门槛后需要重跑模拟。"},
+      {"heading": "玛希茜班的循环分母", "body": "高投资样例按 200 战意、爆发首斩、8 次重击和终结重击计算。首斩按融化，重击按 50% 覆盖率取期望。若融化倍率为 M，则重击反应系数为 1 + 0.5 × (M − 1)。全队循环用 20 秒作分母，不能把角色站场时间当作全队循环。"}
+    ],
+    docUrl: "docs/genshin.md",
+    sheetUrl: "docs/genshin.xlsx"
+  },
+  {
+    id: 'nte', slotCode: '04', category: 'economy', categoryLabel: '经济与养成',
+    game: '《异环》 · 国服 1.0–1.4', status: 'published',
+    title: "卡池结束前，能攒够多少抽？",
+    summary: "把环石和不同用途的券分开记账。按 1.4 社区预算，版本总量折合 108.8125 抽，能在上半卡池用掉多少？",
+    tags: ["资源投放", "领取时间", "版本预算"],
+    outline: ["先分清能用在哪个池", "把日常与一次性奖励拆开", "总量不变，提前发放会怎样？"],
+    sections: [
+      {"heading": "先分清能用在哪个池", "body": "按 1.4 的社区预估，12,610 环石加 30 张限定券，若全部领齐且不挪作他用，可抽 108 次，余 130 环石。常驻券和武器券不能填补限定角色池的缺口。"},
+      {"heading": "把日常与一次性奖励拆开", "body": "42 天日常共 2,520 环石，连续领月卡另增 3,780 环石。其余免费环石中包括 2,280 枚长期噗卡奖励。活动日期和领取进度没有确认前，不把版本总额平摊到每天。"},
+      {"heading": "总量不变，提前发放会怎样？", "body": "假设把 680 环石与 4 张限定券从截止后移到截止前，上半预算便增加 8.25 等价抽。还要看后半参与率和跨版本结余，才能判断提前发放的代价。原表含预估值，不能视为官方实发。"}
+    ],
+    docUrl: "docs/nte.md",
+    sheetUrl: "docs/nte.xlsx"
+  },
+  {
+    id: 'apex-map', slotCode: '05', category: 'system', categoryLabel: '系统与循环',
+    game: '《Apex 英雄》 · 地图与英雄', status: 'published',
+    title: "同一段转点，掩体能替你挡多少伤害？",
+    summary: "把世界尽头的路线拆成路程、暴露时间和撤离机会，再看侦查、补给与架设技能如何改变交火。",
+    tags: ["地图设计", "枪线", "英雄协同"],
+    outline: ["把路程换成暴露时间", "连接变多，谁能先开火？", "把英雄放回交战阶段"],
+    sections: [
+      {"heading": "把路程换成暴露时间", "body": "一段 24 米的路，以每秒 6 米移动需要 4 秒。暴露比例从 40% 降到 20%，敌人能持续开火的时间由 1.6 秒缩到 0.8 秒。假设有效火力为每秒 80 点，潜在承伤由 128 降到 64。这是路线沙盘的假设值。"},
+      {"heading": "连接变多，谁能先开火？", "body": "新增隧道或滑索可能缩短路程，同时把出口暴露给另一队。逐条记录起终点、高差、可用掩体、枪线与能否原路撤离，才能比较两条路线的风险。"},
+      {"heading": "把英雄放回交战阶段", "body": "寻血猎犬的侦查影响接近时机，罗芭改变补给成本，兰伯特能在部分位置临时构筑掩体。测试时固定入口、移动方式和敌方朝向，再对照暴露秒数、撤离成功率和第三方抵达时间。"}
+    ],
+    docUrl: "docs/apex-map.md",
+    sheetUrl: "docs/apex-map.csv"
+  },
+  {
+    id: 'cities-growth', slotCode: '06', category: 'economy', categoryLabel: '经济与养成',
+    game: '《城市:天际线 II》 · 动态模型', status: 'published',
+    title: "一座百万人口的城市，怎样维持平衡？",
+    summary: "让住房、交通、企业和财政在同一张表里逐期更新。目标人口达标后，再检查城市能否承受下一次供需波动。",
+    tags: ["动态模拟", "稳态", "多目标优化"],
+    outline: ["多盖 5% 的房，空置率是多少？", "住房与交通怎样传到下一期？", "同一人口目标下比较多组方案"],
+    sections: [
+      {"heading": "多盖 5% 的房，空置率是多少？", "body": "家庭规模取 1.9 人，100 万人约需 526,316 户住房。留出 5% 缓冲，目标库存约 552,632 套。空置率的分母是全部住房，所以是 0.05 ÷ 1.05 ≈ 4.76%。"},
+      {"heading": "住房与交通怎样传到下一期？", "body": "空置偏低会推高租金，住房负担增加会影响迁入和企业利润。高峰车公里数除以道路容量得到 V/C。拥堵会影响方式选择，企业扩张又改变岗位和税基，下一期能修多少路还要看财政。"},
+      {"heading": "同一人口目标下比较多组方案", "body": "基准模拟末期约 999,979 人，住房负担率约 27.11%，道路 V/C 约 0.65，公交负载约 0.75。按模型目标筛选后，再比较土地、交通和财政的取舍。数据来自自建模型，不能当作游戏存档实测。"},
+      {"heading": "如何复算", "body": "先在表 01 与 03 核对人口、家庭规模和动态参数。表 02 按 x = ln(P/5万) ÷ ln(100万/5万) 和 S = 3x² − 2x³ 插值得到各阶段供给目标。表 04 执行动态更新，表 05 对照稳态阈值。表 06 至 09 给出候选方案和多目标权衡。"}
+    ],
+    docUrl: "docs/cities-growth.md",
+    sheetUrl: "docs/cities-growth.xlsx"
+  },
+  {
+    id: 'report-01', slotCode: '07', category: 'combat', categoryLabel: '战斗数值',
     game: '《Apex 英雄》 · S29–S30', status: 'published',
     title: '多一发子弹，能改变多少次交火？',
     summary: 'R-301 从 31 发扩到 32 发，满命中的击倒时间保持不变。但在 50% 命中率下，一匣击倒的概率从 50% 升到约 57%。',
@@ -25,7 +141,7 @@ const NUMERICAL_REPORTS = [
     docUrl: 'docs/apex-ttk.md', sheetUrl: 'docs/apex-ttk.xlsx'
   },
   {
-    id: 'report-02', slotCode: '02', category: 'economy', categoryLabel: '经济与养成',
+    id: 'report-02', slotCode: '08', category: 'economy', categoryLabel: '经济与养成',
     game: '《城市:天际线 II》 · Economy 2.0', status: 'published',
     title: '工资没变，家庭结余为什么少了近一半？',
     summary: '先把租金从 3,000 调到 4,000，再把税率从 12% 调到 16%。家庭每期结余从 3,100 降至 1,700，两个变化的影响可以分别计算。',
@@ -41,7 +157,7 @@ const NUMERICAL_REPORTS = [
     docUrl: 'docs/cities-economy.md', sheetUrl: 'docs/cities-economy.xlsx'
   },
   {
-    id: 'report-03', slotCode: '03', category: 'own', categoryLabel: '自研复盘',
+    id: 'report-03', slotCode: '09', category: 'own', categoryLabel: '自研复盘',
     game: '《六道镇灵录》 · Godot 0.12.1', status: 'published',
     title: '让玩家自己画路，怎样避免只剩长 S？',
     summary: '同样是 600 金币和 74 石材，第三波短线最快，第四波却只有密 S 守住了。改变防御塔占地，会同时影响摆塔数量和火力覆盖。',
@@ -57,7 +173,7 @@ const NUMERICAL_REPORTS = [
     docUrl: 'docs/six-paths.md', sheetUrl: 'docs/six-paths.xlsx'
   },
   {
-    id: 'report-04', slotCode: '04', category: 'system', categoryLabel: '系统与循环',
+    id: 'report-04', slotCode: '10', category: 'system', categoryLabel: '系统与循环',
     game: 'GameJam 动作卡牌 · 技能表 V0.2', status: 'published',
     title: '99.2% 能看到相关牌，为什么还是凑不齐？',
     summary: '相关牌容易出现，指定的两张核心牌却要分两次买。按固定选牌策略，前三次奖励买齐 S07 与 S08 的概率只有 22.071%。',
@@ -100,6 +216,21 @@ search.oninput=render;
 find('#empty button').onclick=()=>{search.value='';render()};
 // A single catalog drives the archive, gallery and direct game links.
 if(matchMedia('(pointer:coarse)').matches)find('nav .xhs').href='https://xhslink.cn/o/6fejQWcufd5';
+// Source, subject position (%), and image width in reel widths (desktop / compact).
+const filmArt = {
+  sigil:   ['depths.webp', 46, 38, 1.04, .98],
+  tarot:   ['tarot.webp', 75, 32, 2.08, 1.68],
+  economy: ['economy.webp', 51, 43, 1.18, 1.09],
+  club:    ['club.webp', 61, 38, 1.02, .99],
+  night:   ['night.webp', 50, 49, .91, .82],
+  popcorn: ['popcorn.webp', 49, 47, .94, .88],
+  tide:    ['tide.webp', 50, 50, .86, .79],
+  store:   ['store.webp', 50, 49, .86, .78],
+  forge:   ['forge.webp', 50, 47, .9, .79],
+  inn:     ['inn-banner.webp', 76, 55, 1.51, 1.43],
+  problab: ['problab-banner.svg', 74, 52, 1.46, 1.41],
+  erase:   ['erase.webp', 51, 44, .95, .88]
+};
 const details = {
  sigil:['SIGIL','#19dacf','法术构筑','键盘 / 鼠标',81],
  tarot:['GOLDEN DAWN','#f2c376','塔罗构筑','键盘 / 鼠标',77],
@@ -500,9 +631,14 @@ function selectWork(card,animate=false){
   home.style.setProperty('--tone',accent);home.dataset.current=id;
   Array.from(el('rail').children).forEach((b,j)=>b.setAttribute('aria-pressed',ix===j));
   centerRail(ix,animate);
-  const artSource=id==='sigil'?'depths.webp':imageOf(card);
-  home.style.setProperty('--cover','url("'+artSource+'")');
-  home.style.setProperty('--focal',({club:100,forge:99,tide:92,store:96,erase:96,tarot:100,economy:50,problab:100,popcorn:96,inn:95,night:92}[id]||focal)+'%');
+  const [src,x,y,zoom,smallZoom]=filmArt[id];
+  const still=el('still');
+  el('filmArt').src=src;
+  still.style.setProperty('--cover','url("'+src+'")');
+  still.style.setProperty('--x',x+'%');
+  still.style.setProperty('--y',y+'%');
+  still.style.setProperty('--zoom',zoom);
+  still.style.setProperty('--smallZoom',smallZoom);
   linked(el('art'),link);el('art').setAttribute('aria-label',link.getAttribute('aria-label'));
   textOf('number',n2(ix+1));textOf('total',n2(pool.length));
   all('.filmCode').forEach(e=>e.textContent=word);textOf('filmword',word);textOf('filmname',card.dataset.status?'暂定名 · 开发中':title);
@@ -979,8 +1115,6 @@ function renderSkillInspector(dData,idx=0){
 let activeDossierTab='video';
 function switchDossierTab(tabName,withSfx=false){
   activeDossierTab=tabName;
-  const focusNode=el('focus');
-  if(focusNode)focusNode.dataset.dtab=tabName;
   all('.dossierTabs button').forEach(btn=>{
     btn.setAttribute('aria-selected',btn.dataset.dtab===tabName?'true':'false');
   });
@@ -996,7 +1130,6 @@ function switchDossierTab(tabName,withSfx=false){
 all('.dossierTabs button').forEach(btn=>{
   btn.onclick=()=>switchDossierTab(btn.dataset.dtab,true);
 });
-if(el('focus'))el('focus').dataset.dtab=activeDossierTab;
 
 // Keyboard 1/2/3 shortcuts to switch ZZZ dossier tabs in library view
 document.addEventListener('keydown',e=>{
@@ -1008,7 +1141,27 @@ document.addEventListener('keydown',e=>{
 });
 
 // Standalone Numerical & System Teardown Page (#analysis) Renderer & Modal
+textOf('reportTotal',n2(NUMERICAL_REPORTS.filter(item=>item.status==='published').length)+' 篇');
 let analysisFilter='all';
+
+// One resource ledger per rotation. Expand only when the reader needs the individual hits.
+function rotationLedger(events){
+  const details=document.createElement('details');
+  details.className='rotationLedger';
+  const summary=document.createElement('summary');
+  summary.textContent='查看 '+events.length+' 步排轴 · 落霜变化';
+  const table=document.createElement('table');
+  table.innerHTML='<thead><tr><th>步</th><th>角色 / 动作</th><th>落霜</th><th>收支</th><th>溢出</th></tr></thead>';
+  const rows=table.createTBody();
+  events.forEach(([who,action,before,cost,gain,waste,after],i)=>{
+    const tr=rows.insertRow();
+    if(cost)tr.className='charge';
+    const values=[n2(i+1),who+' · '+action,before+' → '+after,cost?'−'+cost:gain?'+'+gain:'—',waste||'—'];
+    values.forEach(value=>tr.insertCell().textContent=value);
+  });
+  details.append(summary,table);
+  return details;
+}
 const reportDialog=el('reportDialog');
 function openReportModal(item){
   if(!reportDialog||!item)return;
@@ -1025,6 +1178,7 @@ function openReportModal(item){
       box.querySelector('p').textContent=sec.body;
       return box;
     }));
+  if(item.events)body.firstElementChild.after(rotationLedger(item.events));
   const links=el('reportModalLinks');
   const linkEls=[];
   if(item.docUrl){
@@ -1037,7 +1191,9 @@ function openReportModal(item){
     const a=document.createElement('a');
     a.href=item.sheetUrl;
     a.download=item.sheetUrl.split('/').pop();
-    a.textContent='下载配套表格 · Excel';linkEls.push(a);
+    a.textContent=item.sheetUrl.endsWith('.csv')?
+      (item.id==='zzz-damage'?'下载公式索引 · CSV':'下载配套表格 · CSV'):'下载配套表格 · Excel';
+    linkEls.push(a);
   }
   links.replaceChildren(...linkEls);
   links.hidden=!linkEls.length;
