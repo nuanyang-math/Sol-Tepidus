@@ -617,7 +617,7 @@ function selectWork(card,animate=false){
   const [word,accent,genre,control,focal]=details[id];
   const title=card.querySelector('h2').textContent;
   const ix=pool.indexOf(card), home=el('home');
-  const link=card.querySelector('.poster');
+  const link=card.querySelector('.go');
   if(animate&&active!==card&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     el('art').animate([{opacity:.35,translate:'-2% 0'},{opacity:1,translate:'0 0'}],{duration:275,easing:'ease-out'});
     find('.dossier').animate([{opacity:.5,translate:'14px 0'},{opacity:1,translate:'0 0'}],{duration:210,easing:'ease-out'});
@@ -641,7 +641,6 @@ function selectWork(card,animate=false){
   still.style.setProperty('--y',y+'%');
   still.style.setProperty('--zoom',zoom);
   still.style.setProperty('--smallZoom',smallZoom);
-  linked(el('art'),link);el('art').setAttribute('aria-label',link.getAttribute('aria-label'));
   textOf('number',n2(ix+1));textOf('total',n2(pool.length));
   all('.filmCode').forEach(e=>e.textContent=word);textOf('filmword',word);textOf('filmname',card.dataset.status?'暂定名 · 开发中':title);
   textOf('word',card.dataset.status?'IN DEVELOPMENT':word);textOf('title',title);el('title').classList.toggle('long',title.length>=7);
@@ -693,7 +692,7 @@ function selectWork(card,animate=false){
   const actions=el('actions');
   const enter=document.createElement('a');
   enter.className='launch';linked(enter,link);
-  enter.innerHTML='<span>'+(card.dataset.status?iconOf('wide')+'查看开发画面':iconOf('play')+(id==='tarot'?'网页试玩':'开始游戏'))+(id==='sigil'?'<small>149 MB</small>':id==='tarot'?'<small>103 MB</small>':'')+'</span>'+iconOf('start');
+  enter.innerHTML='<span>'+(card.dataset.status?iconOf('wide')+'查看开发画面':iconOf('play')+'开始游戏')+(id==='sigil'?'<small>149 MB</small>':id==='tarot'?'<small>103 MB</small>':'')+'</span>'+iconOf('start');
   actions.replaceChildren(enter,...Array.from(card.querySelectorAll('.extra a')).map(a=>a.cloneNode(true)));
   if(artSets[id]&&!card.dataset.status){
     const screen=document.createElement('button');
@@ -732,7 +731,7 @@ async function copyText(str,okMsg){
   }
 }
 async function copyWork(){
-  const url=active.dataset.status?location.href:el('art').href;
+  const url=active.querySelector('.poster').href;
   await copyText(url,'作品链接已复制');
 }
 const games=entries.filter(card=>card.dataset.kind==='major');
@@ -980,10 +979,11 @@ el('home').addEventListener('click',event=>{
   const link=event.target.closest('a[href^="?play="],a[href^="#"]');
   if(!link||!isPlainClick(event)||event.defaultPrevented)return;
   event.preventDefault();
-  if(link.hash==='#library/economy'&&view!=='home'&&link.closest('#art,#actions,.entry')){
+  if(link.hash==='#library/economy'&&view!=='home'&&link.closest('#actions,.entry')){
     showPicture(getByKey('economy'));return;
   }
   if(link.getAttribute('href').startsWith('?play=')){
+    if(!link.matches('#actions .launch, #items .go'))return;
     const playId=new URL(link.href,location.href).searchParams.get('play');
     if(buildSizes[playId]&&matchMedia('(pointer:coarse)').matches){
       openPlayGuard(playId,link);
@@ -1083,19 +1083,19 @@ function renderSkillDetail(dData,idx){
   activeSkillIdx=(idx+total)%total;
   const [ftitle,ftag,fdesc]=dData.features[activeSkillIdx];
   all('#skillNodes .skillNode').forEach((n,i)=>n.setAttribute('aria-selected',i===activeSkillIdx?'true':'false'));
-  // Re-trigger ZZZ wipe animation cleanly
-  card.style.animation='none';
-  void card.offsetWidth;
-  card.style.animation='';
-  card.innerHTML='<div class="skillDetailTop"><span class="skillDetailNum"></span><span class="skillDetailTag"></span></div><h3></h3><p></p><div class="skillPager"><span>点击上方节点切换机制拆解</span><div class="skillPagerBtns"><button type="button" data-step="-1">上一项</button><button type="button" data-step="1">下一项</button></div></div>';
+  textOf('skillTitle',ftitle);
+  textOf('skillDescription',fdesc);
+  el('skillDescription').scrollTop=0;
   card.querySelector('.skillDetailNum').textContent='NODE '+n2(activeSkillIdx+1)+' / '+n2(total);
   card.querySelector('.skillDetailTag').textContent=ftag;
-  card.querySelector('h3').textContent=ftitle;
-  card.querySelector('p').textContent=fdesc;
-  card.querySelectorAll('.skillPagerBtns button').forEach(b=>{
-    b.onclick=()=>{playSfx('switch');renderSkillDetail(dData,activeSkillIdx+Number(b.dataset.step))};
-  });
 }
+// Keep the pager and scroll container mounted when the selected node changes.
+all('#skillDetail .skillPagerBtns button').forEach(b=>{
+  b.onclick=()=>{
+    playSfx('switch');
+    renderSkillDetail(currentDossierData,activeSkillIdx+Number(b.dataset.step));
+  };
+});
 function renderSkillInspector(dData,idx=0){
   currentDossierData=dData;
   const rail=el('skillNodes');
@@ -1113,7 +1113,7 @@ function renderSkillInspector(dData,idx=0){
   renderSkillDetail(dData,idx);
 }
 
-// ZZZ-style 3-Tab Dossier Switching with stage-linked camera choreography
+// Switch only the dossier body.
 let activeDossierTab='video';
 function switchDossierTab(tabName,withSfx=false){
   activeDossierTab=tabName;

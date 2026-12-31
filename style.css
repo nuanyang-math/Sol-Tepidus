@@ -216,7 +216,7 @@ html:not(.browsing),.playing{overflow:hidden}
 .tape i{color:var(--tone);background:#121213;border-radius:10%;padding:.24em 0}
 .tape strong{font-size:min(4.4vw,7vh);letter-spacing:-.06em;line-height:.8;text-transform:uppercase}
 .tape em{height:12vh;background:repeating-linear-gradient(#111 0 3px,transparent 3px 5px,#111 5px 6px,transparent 6px 10px,#111 10px 16px,transparent 16px 18px)}
-#art{position:absolute;inset:0;isolation:isolate;cursor:pointer;touch-action:pan-y;overflow:hidden;mask-image:linear-gradient(90deg,black 0 97%,transparent 100%)}
+#art{position:absolute;inset:0;isolation:isolate;cursor:default;touch-action:pan-y;overflow:hidden;mask-image:linear-gradient(90deg,black 0 97%,transparent 100%)}
 /* The frame tracks the reel's actual height, independently of the dossier. */
 #art{container-type:size}
 .still{
@@ -330,8 +330,7 @@ html:not(.browsing),.playing{overflow:hidden}
 #kindMark{background:transparent;color:var(--tone);width:1.32em}
 #kindMark .ico{width:1.3em;height:1.3em}
 #home .roster .rail{gap:.85%}
-#openShelf:focus-visible,#back:focus-visible,#art:focus-visible{outline:3px solid #fff;outline-offset:4px}
-#art:focus-visible .signature{filter:drop-shadow(0 0 12px var(--accent))}
+#openShelf:focus-visible,#back:focus-visible{outline:3px solid #fff;outline-offset:4px}
 #home .git:hover .ico{color:black}
 #home .brand:hover span{background:var(--accent)}
 #home .dossier .hub{z-index:2}
@@ -1122,7 +1121,7 @@ html:not(.motionOn) .lane,.browsing .lane,.motionOff .lane{animation-play-state:
   scrollbar-width:thin;scrollbar-color:#4b4b52 transparent;
 }
 .dossierPane{display:flex;flex-direction:column;gap:calc(9 * var(--unit));animation:zzzWipeIn .24s cubic-bezier(.22,1.32,.36,1)}
-html.motionOff .dossierPane,html.motionOff .skillDetailCard{animation:none}
+html.motionOff .dossierPane{animation:none}
 
 /* Game clips and full-resolution cover previews */
 .videoSlot{
@@ -1161,6 +1160,7 @@ html.motionOff .dossierPane,html.motionOff .skillDetailCard{animation:none}
   border-radius:50%;background:var(--tone);
 }
 .coreLoopBox{
+  container-type:inline-size;
   background:#121215;border:calc(1.5 * var(--unit)) solid #2f2f36;border-radius:calc(10 * var(--unit));
   padding:calc(8 * var(--unit)) calc(10 * var(--unit));display:flex;flex-direction:column;gap:calc(6 * var(--unit));
 }
@@ -1168,15 +1168,20 @@ html.motionOff .dossierPane,html.motionOff .skillDetailCard{animation:none}
   font:900 10.5em/1 var(--num);color:var(--tone);letter-spacing:.06em;
 }
 .coreLoopTrack{
-  display:flex;flex-wrap:wrap;align-items:center;gap:calc(4.5 * var(--unit));
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr) auto) minmax(0,1fr);align-items:center;gap:calc(3 * var(--unit));
   font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;
 }
 .loopStep{
   font-size:11.5em;font-weight:750;color:#f0f0f5;
   background:#222227;border:calc(1 * var(--unit)) solid #3e3e46;border-radius:calc(6 * var(--unit));
-  padding:calc(3 * var(--unit)) calc(7.5 * var(--unit));
+  height:calc(2.5em + 8px);padding:2px 3px;display:grid;place-items:center;
+  text-align:center;text-wrap:balance;line-height:1.2;overflow-wrap:anywhere;
 }
 .loopArrow{font-size:11em;font-weight:900;color:var(--tone)}
+@container (max-width:400px){
+  .coreLoopTrack{grid-template-columns:repeat(2,minmax(0,1fr) auto) minmax(0,1fr)}
+  .coreLoopTrack .loopArrow:nth-child(6){display:none}
+}
 /* ZZZ 5-Node Interactive Skill Rail & Single Focused Readout */
 .skillNodes{
   display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(5.5 * var(--unit));
@@ -1196,10 +1201,9 @@ html.motionOff .dossierPane,html.motionOff .skillDetailCard{animation:none}
   font-size:9.8em;font-weight:800;line-height:1.1;white-space:nowrap;
   max-width:100%;overflow:hidden;text-overflow:ellipsis;
 }
-.skillNode:hover{background:#25252c;color:#fff;border-color:var(--tone);transform:translateY(-2em)}
+.skillNode:hover{background:#25252c;color:#fff;border-color:var(--tone)}
 .skillNode[aria-selected="true"]{
   background:var(--tone);color:#09090a;border-color:#09090a;
-  transform:translateY(-2em) scale(1.03);
 }
 .skillDetailCard{
   position:relative;
@@ -1207,7 +1211,6 @@ html.motionOff .dossierPane,html.motionOff .skillDetailCard{animation:none}
   border:calc(1.5 * var(--unit)) solid #3d3d46;border-left:calc(4 * var(--unit)) solid var(--tone);
   clip-path:polygon(0 0,calc(100% - calc(14 * var(--unit))) 0,100% calc(14 * var(--unit)),100% 100%,calc(10 * var(--unit)) 100%,0 calc(100% - calc(10 * var(--unit))));
   padding:calc(12 * var(--unit)) calc(14 * var(--unit));display:flex;flex-direction:column;gap:calc(7 * var(--unit));
-  animation:zzzWipeIn .2s cubic-bezier(.22,1.35,.36,1);
 }
 .skillDetailTop{display:flex;align-items:center;justify-content:space-between;gap:calc(8 * var(--unit))}
 .skillDetailNum{
@@ -1257,17 +1260,6 @@ html.motionOff .dossierPane,html.motionOff .skillDetailCard{animation:none}
 }
 #actions .launch:hover::after,.gate:hover::after{left:125%}
 #actions .launch:hover{background:#fff!important;color:#09090a!important}
-
-.dossierHint{
-  display:flex;align-items:center;justify-content:space-between;gap:calc(8 * var(--unit));
-  font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;
-  font-size:10.5em;font-weight:700;color:#8c8c98;padding:0 calc(4 * var(--unit));
-}
-.dossierHint kbd{
-  display:inline-block;padding:calc(1 * var(--unit)) calc(4.5 * var(--unit));margin-right:calc(2 * var(--unit));
-  background:#151518;border:calc(1 * var(--unit)) solid #3d3d45;border-radius:calc(3 * var(--unit));
-  font-family:var(--num);color:#dcdce4;font-size:.95em;
-}
 
 /* Tab 3: Play notes */
 .reviewHeader{
@@ -1603,7 +1595,6 @@ html.motionOff .dossierPane,html.motionOff .skillDetailCard{animation:none}
    Mobile & Narrow Viewport Responsive Polish
    ========================================================================== */
 @media(pointer:coarse){
-  .dossierHint{display:none}
 }
 @media(max-aspect-ratio:11/10),(max-width:760px){
   .dossierTabs{gap:4px;padding:3px}
@@ -1628,7 +1619,7 @@ html.motionOff .dossierPane,html.motionOff .skillDetailCard{animation:none}
   .skillPager{font-size:11px}
   .coreLoopBox{padding:8px 10px}
   .coreLoopLabel{font-size:10px}
-  .loopStep{font-size:11px;padding:2px 6px}
+  .loopStep{font-size:11px}
   .loopArrow{font-size:10px}
   .designNotes{padding:8px 10px}
   .designNotes li{font-size:12px}
@@ -1720,8 +1711,8 @@ html.motionOff .dossierPane,html.motionOff .skillDetailCard{animation:none}
 #videoSource b .ico{width:1em;height:1em}
 #videoSource b{white-space:nowrap}
 #focus .dossier .information{min-height:0}
-#focus .dossier .dossierViewport{min-height:0;max-height:none;scrollbar-gutter:auto}
-#focus .dossier .dossierTabs,#focus #actions,#focus .dossierHint,#focus .identity,#focus .cap{flex:none}
+#focus .dossier .dossierViewport{min-height:0;max-height:none;scrollbar-gutter:stable}
+#focus .dossier .dossierTabs,#focus #actions,#focus .identity,#focus .cap{flex:none}
 #focus .panel{display:flex;flex-direction:column}
 #focus .identity{height:112em;gap:5em}
 #focus #title{font-size:36em}
@@ -1735,7 +1726,7 @@ html.motionOff .dossierPane,html.motionOff .skillDetailCard{animation:none}
 #focus .dossierTabs button{font-size:clamp(12px,15em,19px)}
 #focus .dossierPane{gap:calc(8 * var(--unit))}
 #focus #phrase{min-height:0;margin:0;font-size:max(12px,15em);line-height:1.4;color:#ccd0d4;letter-spacing:-.025em}
-#focus .identity{padding-right:151em;height:auto;min-height:112em;padding-block:10em}
+#focus .identity{padding-right:151em;height:max(124em,calc(85em + 36px));min-height:112em;padding-block:7em}
 #focus .cap #word{margin:0;font:900 10em/1 var(--num);letter-spacing:.12em}
 #home.browsing #analysis{scroll-margin-top:calc(80px + var(--ph))}
 #home.browsing #analysis .analysisTop{align-items:flex-end}
@@ -1764,15 +1755,11 @@ html.motionOff .dossierPane,html.motionOff .skillDetailCard{animation:none}
   #home .intro{padding-top:calc(var(--ph) + 60px);padding-bottom:86px}
   #home.onLanding .about{font-size:clamp(12px,1.4vw,16px)}
 }
-@media (min-width:761px) and (aspect-ratio > 11/10) and (max-height:690px){
-  #home #focus .dossierHint{display:none}
-}
 @media (min-width:761px) and (aspect-ratio > 11/10) and (min-aspect-ratio:19/10){
   #home.onLanding .quickNav{display:none}
   html.lobbyMode #home{--gap:min(max(4vw,calc((100vw - 174vh)/2)),max(4vw,calc((100vw - 1110px)/2)))}
   #home .intro{padding-top:calc(var(--ph) + 68px);padding-bottom:92px}
 }
-#focus .dossierHint{font-size:clamp(10px,11em,15px)}
 #focus #actions{flex-wrap:nowrap}
 #focus #actions .more{padding-inline:.5em}
 #focus #actions .launch{min-width:0}
@@ -1841,8 +1828,7 @@ html.motionOff .dossierPane,html.motionOff .skillDetailCard{animation:none}
   #home #focus #art .signature{left:max(6vw,calc(50% - 290px));bottom:12%}
   #home #focus .counter{inset:15px max(5vw,calc(50% - 295px)) auto auto;font-size:clamp(16px,4.5vw,27px)}
   #home:not(.onLanding) #focus #openShelf{top:var(--head);bottom:auto;left:calc((100% - var(--pw))/2);height:max(34px,var(--ph));font-size:clamp(12px,3.34vw,16px)}
-  #home #focus .dossierViewport{overflow:visible;padding:0}
-  #home #focus .dossierHint{display:none}
+  #home #focus .dossierViewport{height:clamp(362px,85vw,510px);overflow-y:auto;padding:0}
   #home #focus .dossier .information{gap:10px;padding-top:9px}
   #home #focus .dossierTabs button{padding:9px 3px;font-size:clamp(12px,3.16vw,16px)}
   #home #focus #phrase{font-size:clamp(12px,3vw,17px);line-height:1.4}
@@ -2084,4 +2070,34 @@ html.lobbyMode{scroll-snap-type:y mandatory}
   #home #focus #art #filmword{font-size:min(6.6vw,43px)}
   #home #focus #art #filmname{font-size:min(3.6vw,22px)}
   #home[data-current=sigil] #focus #art #filmword{font-size:min(10vw,60px)}
+}
+
+/* Same reading area for all five nodes. Keep the pager below the scrollable copy. */
+#skillDetail{flex:none;min-width:0}
+#skillTitle{font-size:clamp(15px,17.5em,26px);line-height:1.45;min-height:1.45em}
+#skillDescription{
+  flex:none;height:4.86em;line-height:1.62;overflow-y:auto;overflow-wrap:anywhere;
+  scrollbar-width:thin;scrollbar-color:var(--tone) #29292e;scrollbar-gutter:stable;
+  padding-right:.4em
+}
+@supports selector(::-webkit-scrollbar){
+  #skillDescription{scrollbar-width:auto;scrollbar-color:auto}
+  #skillDescription::-webkit-scrollbar{width:5px}
+  #skillDescription::-webkit-scrollbar-track{background:#303034}
+  #skillDescription::-webkit-scrollbar-thumb{background:var(--tone);border-radius:5px}
+}
+#skillDescription:focus-visible{outline:1px solid var(--tone);outline-offset:2px}
+#skillDetail .skillPagerBtns button{min-height:26px;white-space:nowrap}
+@media (max-width:480px){
+  #skillDescription{height:6.48em}
+  #skillDetail .skillPager>span{display:none}
+  #skillDetail .skillPagerBtns{width:100%;justify-content:space-between}
+  #skillDetail .skillPagerBtns button{min-height:31px;padding-inline:13px}
+}
+
+/* Keep a labelled start action even in the narrow two-column overview. */
+@media(max-width:760px){
+  #shelf .grid .entry:not(.major) .item-line{flex-direction:column;align-items:stretch;gap:8px}
+  #shelf .grid .entry:not(.major) .go{display:flex;justify-content:center;width:auto;height:32px;padding:0 4px;font-size:12px}
+  #shelf .grid .entry:not(.major) .go span{display:inline}
 }

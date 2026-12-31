@@ -19,8 +19,8 @@
  <link rel="icon" href="sun.svg" type="image/svg+xml">
  <link rel="preload" href="brand.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" href="type.woff2?v=studio" as="font" type="font/woff2" crossorigin>
- <link rel="stylesheet" href="style.css?v=library-2">
- <script defer src="app.js?v=library-3"></script>
+ <link rel="stylesheet" href="style.css?v=controls-1">
+ <script defer src="app.js?v=controls-1"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -341,9 +341,9 @@
  </div>
  <div class="display">
   <div class="reel" aria-hidden="true"><div class="tape"><div class="lane filmPrint"><div class="repeat"><b>◉</b><i>ST</i><strong class="filmCode">SIGIL</strong><b>▰ ◉</b><em></em></div><div class="repeat"><b>◉</b><i>ST</i><strong class="filmCode">SIGIL</strong><b>▰ ◉</b><em></em></div><div class="repeat"><b>◉</b><i>ST</i><strong class="filmCode">SIGIL</strong><b>▰ ◉</b><em></em></div></div></div></div>
-  <a id="art"><div class="still" id="still"><img id="filmArt" fetchpriority="high" alt="" draggable="false"></div>
+  <div id="art" aria-hidden="true"><div class="still" id="still"><img id="filmArt" fetchpriority="high" alt="" draggable="false"></div>
    <span class="signature"><span id="filmword"></span><small id="filmname"></small></span>
-  </a>
+  </div>
   <div class="counter" aria-hidden="true"><span>NO.</span><b id="number">01</b><i></i><em id="total">03</em></div>
  </div>
  <section class="dossier" aria-live="polite" aria-label="当前作品">
@@ -373,7 +373,12 @@
        <div id="coreLoop" class="coreLoopTrack"></div>
       </div>
       <div id="skillNodes" class="skillNodes" role="tablist" aria-label="选择玩法机制节点"></div>
-      <article id="skillDetail" class="skillDetailCard" aria-live="polite"></article>
+      <article id="skillDetail" class="skillDetailCard">
+       <div class="skillDetailTop"><span class="skillDetailNum"></span><span class="skillDetailTag"></span></div>
+       <h3 id="skillTitle"></h3>
+       <p id="skillDescription" tabindex="0" aria-labelledby="skillTitle" aria-live="polite"></p>
+       <div class="skillPager"><span>点击上方节点切换机制拆解</span><div class="skillPagerBtns"><button type="button" data-step="-1">上一项</button><button type="button" data-step="1">下一项</button></div></div>
+      </article>
       <ul id="designNotes" class="designNotes" aria-label="独立开发职责"></ul>
      </div>
      <div class="dossierPane" id="dtab-reviews" role="tabpanel" aria-labelledby="tabBtnReviews" hidden>
@@ -382,7 +387,6 @@
      </div>
     </div>
     <div id="actions"></div>
-    <div class="dossierHint"><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 切换档案页</span><span><kbd>←</kbd><kbd>→</kbd> 切换作品</span></div>
    </div>
   </div>
  </section>
@@ -410,26 +414,26 @@
  </div>
  <div id="items" class="grid">
 <article class="entry major sigil" data-kind="major" data-id="sigil">
- <a class="poster" href="?play=sigil"  aria-label="符码 · 沉灯地底，开始游戏">
+ <a class="poster" href="#library/sigil"  aria-label="符码 · 沉灯地底，查看档案">
    <img src="sigil.webp?v=studio" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
  </a>
  <div class="caption">
-  <div class="item-line"><h2><a href="?play=sigil" >符码 · 沉灯地底</a></h2><a class="go" href="?play=sigil"  aria-label="符码 · 沉灯地底，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <div class="item-line"><h2><a href="#library/sigil" >符码 · 沉灯地底</a></h2><a class="go" href="?play=sigil"  aria-label="符码 · 沉灯地底，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
   <p class="description">连接法术节点，探索六片地下区域。</p>
-  <a class="url" href="?play=sigil">https://nuanyang-math.github.io/Sol-Tepidus/?play=sigil</a>
+  <a class="url" href="#library/sigil">https://nuanyang-math.github.io/Sol-Tepidus/#library/sigil</a>
   <div class="extra"><span>键鼠 · 149 MB</span><a class="more" href="https://www.taptap.cn/app/1235483" target="_blank" rel="noopener">TapTap 预约<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
  </div>
 </article>
 <article class="entry major tarot" data-kind="major" data-id="tarot">
- <a class="poster" href="?play=tarot"  aria-label="塔罗 · 黄金黎明，网页试玩">
+ <a class="poster" href="#library/tarot"  aria-label="塔罗 · 黄金黎明，查看档案">
    <img src="tarot.webp?v=studio" alt="" loading="lazy" decoding="async"><img class="dawnMark" src="dawn-logo.webp" alt="" loading="lazy">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>网页试玩</span>
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
  </a>
  <div class="caption">
-  <div class="item-line"><h2><a href="?play=tarot" >塔罗 · 黄金黎明</a></h2><a class="go" href="?play=tarot"  aria-label="塔罗 · 黄金黎明，网页试玩"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>网页试玩</span></a></div>
+  <div class="item-line"><h2><a href="#library/tarot" >塔罗 · 黄金黎明</a></h2><a class="go" href="?play=tarot"  aria-label="塔罗 · 黄金黎明，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
   <p class="description">翻转塔罗牌，组合牌阵，在烛火熄灭前得分。</p>
-  <a class="url" href="?play=tarot">https://nuanyang-math.github.io/Sol-Tepidus/?play=tarot</a>
+  <a class="url" href="#library/tarot">https://nuanyang-math.github.io/Sol-Tepidus/#library/tarot</a>
   <div class="extra"><span>键鼠 · 103 MB</span></div>
  </div>
 </article>
@@ -446,110 +450,110 @@
  </div>
 </article>
 <article class="entry  club" data-kind="mini" data-id="club">
- <a class="poster" href="?play=club"  aria-label="课间推理社，开始游戏">
+ <a class="poster" href="#mini/club"  aria-label="课间推理社，查看档案">
    <img src="club-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
  </a>
  <div class="caption">
-  <div class="item-line"><h2><a href="?play=club" >课间推理社</a></h2><a class="go" href="?play=club"  aria-label="课间推理社，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <div class="item-line"><h2><a href="#mini/club" >课间推理社</a></h2><a class="go" href="?play=club"  aria-label="课间推理社，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
   <p class="description">从同学的证词里找出说谎的人。</p>
-  <a class="url" href="?play=club">https://nuanyang-math.github.io/Sol-Tepidus/?play=club</a>
+  <a class="url" href="#mini/club">https://nuanyang-math.github.io/Sol-Tepidus/#mini/club</a>
   <div class="extra"><span>逻辑推理</span><a class="more" href="https://www.taptap.cn/app/1130039" target="_blank" rel="noopener">TapTap 测试<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
  </div>
 </article>
 <article class="entry  night" data-kind="mini" data-id="night">
- <a class="poster" href="?play=night"  aria-label="暮灯便利店，开始游戏">
+ <a class="poster" href="#mini/night"  aria-label="暮灯便利店，查看档案">
    <img src="night-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
  </a>
  <div class="caption">
-  <div class="item-line"><h2><a href="?play=night" >暮灯便利店</a></h2><a class="go" href="?play=night"  aria-label="暮灯便利店，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <div class="item-line"><h2><a href="#mini/night" >暮灯便利店</a></h2><a class="go" href="?play=night"  aria-label="暮灯便利店，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
   <p class="description">白天备餐卖货，夜里用收入守住店门。</p>
-  <a class="url" href="?play=night">https://nuanyang-math.github.io/Sol-Tepidus/?play=night</a>
+  <a class="url" href="#mini/night">https://nuanyang-math.github.io/Sol-Tepidus/#mini/night</a>
   <div class="extra"><span>模拟经营</span></div>
  </div>
 </article>
 <article class="entry  popcorn" data-kind="mini" data-id="popcorn">
- <a class="poster" href="?play=popcorn"  aria-label="寰宇爆米花，开始游戏">
+ <a class="poster" href="#mini/popcorn"  aria-label="寰宇爆米花，查看档案">
    <img src="popcorn-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
  </a>
  <div class="caption">
-  <div class="item-line"><h2><a href="?play=popcorn" >寰宇爆米花</a></h2><a class="go" href="?play=popcorn"  aria-label="寰宇爆米花，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <div class="item-line"><h2><a href="#mini/popcorn" >寰宇爆米花</a></h2><a class="go" href="?play=popcorn"  aria-label="寰宇爆米花，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
   <p class="description">滑动热锅，把玉米爆成一片星海。</p>
-  <a class="url" href="?play=popcorn">https://nuanyang-math.github.io/Sol-Tepidus/?play=popcorn</a>
+  <a class="url" href="#mini/popcorn">https://nuanyang-math.github.io/Sol-Tepidus/#mini/popcorn</a>
   <div class="extra"><span>增量休闲</span></div>
  </div>
 </article>
 <article class="entry  tide" data-kind="mini" data-id="tide">
- <a class="poster" href="?play=tide"  aria-label="星潮天平，开始游戏">
+ <a class="poster" href="#mini/tide"  aria-label="星潮天平，查看档案">
    <img src="tide-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
  </a>
  <div class="caption">
-  <div class="item-line"><h2><a href="?play=tide" >星潮天平</a></h2><a class="go" href="?play=tide"  aria-label="星潮天平，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <div class="item-line"><h2><a href="#mini/tide" >星潮天平</a></h2><a class="go" href="?play=tide"  aria-label="星潮天平，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
   <p class="description">摆下方块消行，别让天平翻倒。</p>
-  <a class="url" href="?play=tide">https://nuanyang-math.github.io/Sol-Tepidus/?play=tide</a>
+  <a class="url" href="#mini/tide">https://nuanyang-math.github.io/Sol-Tepidus/#mini/tide</a>
   <div class="extra"><span>物理解谜</span></div>
  </div>
 </article>
 <article class="entry  store" data-kind="mini" data-id="store">
- <a class="poster" href="?play=store"  aria-label="开店有方，开始游戏">
+ <a class="poster" href="#mini/store"  aria-label="开店有方，查看档案">
    <img src="store-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
  </a>
  <div class="caption">
-  <div class="item-line"><h2><a href="?play=store" >开店有方</a></h2><a class="go" href="?play=store"  aria-label="开店有方，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <div class="item-line"><h2><a href="#mini/store" >开店有方</a></h2><a class="go" href="?play=store"  aria-label="开店有方，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
   <p class="description">划分区域，给顾客留出一条好逛的路。</p>
-  <a class="url" href="?play=store">https://nuanyang-math.github.io/Sol-Tepidus/?play=store</a>
+  <a class="url" href="#mini/store">https://nuanyang-math.github.io/Sol-Tepidus/#mini/store</a>
   <div class="extra"><span>空间规划</span></div>
  </div>
 </article>
 <article class="entry  forge" data-kind="mini" data-id="forge">
- <a class="poster" href="?play=forge"  aria-label="天工铸剑，开始游戏">
+ <a class="poster" href="#mini/forge"  aria-label="天工铸剑，查看档案">
    <img src="forge-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
  </a>
  <div class="caption">
-  <div class="item-line"><h2><a href="?play=forge" >天工铸剑</a></h2><a class="go" href="?play=forge"  aria-label="天工铸剑，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <div class="item-line"><h2><a href="#mini/forge" >天工铸剑</a></h2><a class="go" href="?play=forge"  aria-label="天工铸剑，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
   <p class="description">掌握落锤时机，打造自己的神兵。</p>
-  <a class="url" href="?play=forge">https://nuanyang-math.github.io/Sol-Tepidus/?play=forge</a>
+  <a class="url" href="#mini/forge">https://nuanyang-math.github.io/Sol-Tepidus/#mini/forge</a>
   <div class="extra"><span>武器锻造</span></div>
  </div>
 </article>
 <article class="entry  inn" data-kind="mini" data-id="inn">
- <a class="poster" href="?play=inn"  aria-label="山岚汤宿，开始游戏">
+ <a class="poster" href="#mini/inn"  aria-label="山岚汤宿，查看档案">
    <img src="inn-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
  </a>
  <div class="caption">
-  <div class="item-line"><h2><a href="?play=inn" >山岚汤宿</a></h2><a class="go" href="?play=inn"  aria-label="山岚汤宿，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <div class="item-line"><h2><a href="#mini/inn" >山岚汤宿</a></h2><a class="go" href="?play=inn"  aria-label="山岚汤宿，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
   <p class="description">在雪山脚下建一间温泉旅馆。</p>
-  <a class="url" href="?play=inn">https://nuanyang-math.github.io/Sol-Tepidus/?play=inn</a>
+  <a class="url" href="#mini/inn">https://nuanyang-math.github.io/Sol-Tepidus/#mini/inn</a>
   <div class="extra"><span>模拟经营</span></div>
  </div>
 </article>
 <article class="entry  problab" data-kind="mini" data-id="problab">
- <a class="poster" href="?play=problab"  aria-label="概率怪奇研究所，开始游戏">
+ <a class="poster" href="#mini/problab"  aria-label="概率怪奇研究所，查看档案">
    <img src="problab-banner.svg" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
  </a>
  <div class="caption">
-  <div class="item-line"><h2><a href="?play=problab" >概率怪奇研究所</a></h2><a class="go" href="?play=problab"  aria-label="概率怪奇研究所，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <div class="item-line"><h2><a href="#mini/problab" >概率怪奇研究所</a></h2><a class="go" href="?play=problab"  aria-label="概率怪奇研究所，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
   <p class="description">用 160 道实验题挑战概率直觉。</p>
-  <a class="url" href="?play=problab">https://nuanyang-math.github.io/Sol-Tepidus/?play=problab</a>
+  <a class="url" href="#mini/problab">https://nuanyang-math.github.io/Sol-Tepidus/#mini/problab</a>
   <div class="extra"><span>互动数学</span></div>
  </div>
 </article>
 <article class="entry  erase" data-kind="mini" data-id="erase">
- <a class="poster" href="?play=erase"  aria-label="删除整个世界，开始游戏">
+ <a class="poster" href="#mini/erase"  aria-label="删除整个世界，查看档案">
    <img src="erase-banner.webp?v=studio" alt="" loading="lazy" decoding="async">
-   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</span>
+   <span class="hover"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>查看档案</span>
  </a>
  <div class="caption">
-  <div class="item-line"><h2><a href="?play=erase" >删除整个世界</a></h2><a class="go" href="?play=erase"  aria-label="删除整个世界，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
+  <div class="item-line"><h2><a href="#mini/erase" >删除整个世界</a></h2><a class="go" href="?play=erase"  aria-label="删除整个世界，开始游戏"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>开始游戏</span></a></div>
   <p class="description">从一张试卷开始，擦掉整个世界。</p>
-  <a class="url" href="?play=erase">https://nuanyang-math.github.io/Sol-Tepidus/?play=erase</a>
+  <a class="url" href="#mini/erase">https://nuanyang-math.github.io/Sol-Tepidus/#mini/erase</a>
   <div class="extra"><span>增量休闲</span></div>
  </div>
 </article>
