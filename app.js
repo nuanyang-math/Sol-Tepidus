@@ -216,20 +216,20 @@ search.oninput=render;
 find('#empty button').onclick=()=>{search.value='';render()};
 // A single catalog drives the archive, gallery and direct game links.
 if(matchMedia('(pointer:coarse)').matches)find('nav .xhs').href='https://xhslink.cn/o/6fejQWcufd5';
-// Source, subject position (%), and image width in reel widths (desktop / compact).
+// Subject position (%), and image width in reel widths (desktop / compact).
 const filmArt = {
-  sigil:   ['depths.webp', 46, 38, 1.04, .98],
-  tarot:   ['tarot.webp', 75, 32, 2.08, 1.68],
-  economy: ['economy.webp', 51, 43, 1.18, 1.09],
-  club:    ['club.webp', 61, 38, 1.02, .99],
-  night:   ['night.webp', 50, 49, .91, .82],
-  popcorn: ['popcorn.webp', 49, 47, .94, .88],
-  tide:    ['tide.webp', 50, 50, .86, .79],
-  store:   ['store.webp', 50, 49, .86, .78],
-  forge:   ['forge.webp', 50, 47, .9, .79],
-  inn:     ['inn-banner.webp', 76, 55, 1.51, 1.43],
-  problab: ['problab-banner.svg', 74, 52, 1.46, 1.41],
-  erase:   ['erase.webp', 51, 44, .95, .88]
+  sigil:   [46, 38, 1.04, .98],
+  tarot:   [75, 32, 2.08, 1.68],
+  economy: [51, 43, 1.18, 1.09],
+  club:    [61, 38, 1.02, .99],
+  night:   [50, 49, .91, .82],
+  popcorn: [49, 47, .94, .88],
+  tide:    [50, 50, .86, .79],
+  store:   [50, 49, .86, .78],
+  forge:   [50, 47, .9, .79],
+  inn:     [76, 55, 1.51, 1.43],
+  problab: [74, 52, 1.46, 1.41],
+  erase:   [51, 44, .95, .88]
 };
 const details = {
  sigil:['SIGIL','#19dacf','法术构筑','键盘 / 鼠标',81],
@@ -631,7 +631,9 @@ function selectWork(card,animate=false){
   home.style.setProperty('--tone',accent);home.dataset.current=id;
   Array.from(el('rail').children).forEach((b,j)=>b.setAttribute('aria-pressed',ix===j));
   centerRail(ix,animate);
-  const [src,x,y,zoom,smallZoom]=filmArt[id];
+  const [x,y,zoom,smallZoom]=filmArt[id];
+  // Reuse the exact thumbnail/poster URL, including its cache key.
+  const src=id==='sigil'?'depths.webp':id==='inn'?imageOf(card):badgeOf(card);
   const still=el('still');
   el('filmArt').src=src;
   still.style.setProperty('--cover','url("'+src+'")');
