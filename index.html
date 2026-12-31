@@ -19,8 +19,8 @@
  <link rel="icon" href="sun.svg" type="image/svg+xml">
  <link rel="preload" href="brand.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" href="type.woff2?v=studio" as="font" type="font/woff2" crossorigin>
- <link rel="stylesheet" href="style.css?v=portfolio-20261231-3">
- <script defer src="app.js?v=portfolio-20261231-3"></script>
+ <link rel="stylesheet" href="style.css?v=sections-1">
+ <script defer src="app.js?v=sections-1"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -78,7 +78,7 @@
   <a href="#library" data-nav="major">中大型</a>
   <a href="#mini" data-nav="mini">小游戏</a>
   <a href="#sites" data-nav="sites">网站</a>
-  <a href="#profile" data-nav="profile">玩家档案</a>
+  <a href="#profile" data-nav="profile">游戏经历</a>
  </div>
  <nav aria-label="联系与社交">
   <button type="button" class="contactBtn" id="openContact" aria-label="联系与简历" title="联系与简历" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>联系我</span></button>
@@ -150,44 +150,13 @@
   </div>
   <div class="homeFloor">
     <div class="floorLinks">
-      <a class="logJump" href="#profile"><span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></span>设计品味与玩家档案 <small>PLAYER LOG</small></a>
+      <a class="logJump" href="#sites"><span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></span>我的网站项目 <small>WEBSITES</small></a>
       <button type="button" class="logJump contactJump" id="floorContact"><span><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>联系与简历 <small>CONTACT / CV</small></button>
     </div>
     <span class="hint"><kbd>←</kbd><kbd>→</kbd> 切换展示图</span>
     <span class="hintSwipe">左右滑动切换展示图</span>
   </div>
  </div>
-<section id="skills" aria-labelledby="skillsTitle" tabindex="-1">
- <div class="recordPane">
-  <div class="recordHeading">
-   <div>
-    <div class="flag"><b>能力与工作流</b><i>CAPABILITIES &amp; TOOLCHAIN</i><em></em></div>
-    <h2 id="skillsTitle">开发与建模栈<span>.</span></h2>
-   </div>
-   <p>我写游戏规则、定参数，也做可操作的原型。<br>用脚本跑过几轮后，再回到游戏里检验手感。</p>
-  </div>
-  <div class="skillGrid" aria-label="核心能力矩阵">
-   <article class="tasteCard skillCard">
-    <div class="tasteMeta"><b>01 · AI 协同独立开发</b><span>ENGINE &amp; PROTOTYPING</span></div>
-    <h3>Unity · Godot · H5</h3>
-    <p>我用 Godot 做《符码》，用 Unity 搭起《塔罗》的牌桌和《ROOT://WORLD》的模拟系统。小游戏用 H5 开发，工程实现有 AI 辅助。</p>
-    <div class="skillTags"><span>Unity</span><span>Godot</span><span>H5</span><span>Codex / Gemini</span></div>
-   </article>
-   <article class="tasteCard skillCard">
-    <div class="tasteMeta"><b>02 · 数值建模与验证</b><span>NUMERICAL MODELING</span></div>
-    <h3>Python · Excel · Skill</h3>
-    <p>使用 Python 与 Excel 搭建伤害、消耗及通关期望模型，并编写自定义 Skill 进行自动化测试，用模拟结果反推平衡参数。</p>
-    <div class="skillTags"><span>Python</span><span>Excel</span><span>自动化测试</span><span>自定义 Skill</span></div>
-   </article>
-   <article class="tasteCard skillCard">
-    <div class="tasteMeta"><b>03 · 系统拆解与文档</b><span>DOCUMENTATION</span></div>
-    <h3>Markdown · 数学表达</h3>
-    <p>我用 Markdown 记录规则和推导，把参数、适用条件与测试结果放在一起。读者可以拿着配套表格复算，或替换一组输入再比较。</p>
-    <div class="skillTags"><span>Markdown</span><span>系统设计</span><span>数值体系</span><span>独立交付</span></div>
-   </article>
-  </div>
- </div>
-</section>
 <section id="sites" aria-labelledby="sitesTitle" tabindex="-1">
  <div class="recordPane">
   <div class="recordHeading">
@@ -227,8 +196,8 @@
  <div class="recordPane">
   <div class="recordHeading">
    <div>
-    <div class="flag"><b>设计品味与玩家档案</b><i>DESIGN LENS &amp; PLAYER LOG</i><em></em></div>
-    <h2 id="profileTitle">我在玩什么<span>?</span></h2>
+    <div class="flag"><b>玩家档案</b><i>PLAYER LOG</i><em></em></div>
+    <h2 id="profileTitle">游戏经历<span>.</span></h2>
    </div>
    <p>在 Steam 上，我把一半多的游戏时间都给了《Apex 英雄》。<br>高强度竞技之外，我也热衷拆解长线数值构筑与宏观模拟系统。</p>
   </div>
@@ -327,6 +296,37 @@
    </div>
   </div>
   <div class="snapshotNote">游玩记录整理于 2026 年 12 月，手动更新。</div>
+ </div>
+</section>
+<section id="skills" aria-labelledby="skillsTitle" tabindex="-1">
+ <div class="recordPane">
+  <div class="recordHeading">
+   <div>
+    <div class="flag"><b>能力与工作流</b><i>CAPABILITIES &amp; TOOLCHAIN</i><em></em></div>
+    <h2 id="skillsTitle">开发与建模栈<span>.</span></h2>
+   </div>
+   <p>我写游戏规则、定参数，也做可操作的原型。<br>用脚本跑过几轮后，再回到游戏里检验手感。</p>
+  </div>
+  <div class="skillGrid" aria-label="核心能力矩阵">
+   <article class="tasteCard skillCard">
+    <div class="tasteMeta"><b>01 · AI 协同独立开发</b><span>ENGINE &amp; PROTOTYPING</span></div>
+    <h3>Unity · Godot · H5</h3>
+    <p>我用 Godot 做《符码》，用 Unity 搭起《塔罗》的牌桌和《ROOT://WORLD》的模拟系统。小游戏用 H5 开发，工程实现有 AI 辅助。</p>
+    <div class="skillTags"><span>Unity</span><span>Godot</span><span>H5</span><span>Codex / Gemini</span></div>
+   </article>
+   <article class="tasteCard skillCard">
+    <div class="tasteMeta"><b>02 · 数值建模与验证</b><span>NUMERICAL MODELING</span></div>
+    <h3>Python · Excel · Skill</h3>
+    <p>使用 Python 与 Excel 搭建伤害、消耗及通关期望模型，并编写自定义 Skill 进行自动化测试，用模拟结果反推平衡参数。</p>
+    <div class="skillTags"><span>Python</span><span>Excel</span><span>自动化测试</span><span>自定义 Skill</span></div>
+   </article>
+   <article class="tasteCard skillCard">
+    <div class="tasteMeta"><b>03 · 系统拆解与文档</b><span>DOCUMENTATION</span></div>
+    <h3>Markdown · 数学表达</h3>
+    <p>我用 Markdown 记录规则和推导，把参数、适用条件与测试结果放在一起。读者可以拿着配套表格复算，或替换一组输入再比较。</p>
+    <div class="skillTags"><span>Markdown</span><span>系统设计</span><span>数值体系</span><span>独立交付</span></div>
+   </article>
+  </div>
   <div class="endLinks"><a href="#top" class="jump"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg>返回顶部</a>
    <button type="button" class="jump contactJumpEnd" id="endContact"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>联系与简历</button>
    <a target="_blank" rel="noopener" href="credits.txt">作品与素材署名<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>

@@ -1,6 +1,6 @@
 # 暖阳 · Sol-Tepidus | 个人求职作品集
 
-[在线作品集](https://nuanyang-math.github.io/Sol-Tepidus/) · [游戏库](https://nuanyang-math.github.io/Sol-Tepidus/#library) · [设计品味与玩家档案](https://nuanyang-math.github.io/Sol-Tepidus/#profile) · [数学图志](https://nuanyang-math.github.io/math-atlas/) · [TapTap 开发者](https://www.taptap.cn/developer/531353) · [小红书](https://www.xiaohongshu.com/user/profile/5d123eb50000000016019fd2)
+[在线作品集](https://nuanyang-math.github.io/Sol-Tepidus/) · [游戏库](https://nuanyang-math.github.io/Sol-Tepidus/#library) · [游戏经历](https://nuanyang-math.github.io/Sol-Tepidus/#profile) · [数学图志](https://nuanyang-math.github.io/math-atlas/) · [TapTap 开发者](https://www.taptap.cn/developer/531353) · [小红书](https://www.xiaohongshu.com/user/profile/5d123eb50000000016019fd2)
 
 > 四川大学数学专业在读研究生，聚焦数学建模驱动的游戏数值与系统设计，独立开发多款可玩中大型与休闲游戏原型及数学可视化网站。
 
@@ -62,7 +62,7 @@
 
 - 联系信息与公开简历由 app.js 的 PORTFOLIO_CONFIG 指定。
 - NUMERICAL_REPORTS 管理文章及 docs 下的 Markdown、Excel 链接。仅 published 条目会出现在页面上。
-- designHighlights 与 gameDossiers 管理各项目说明。五分钟实机通过 bilibiliBvid 接入，播放器仅在打开对应预览页时加载。
+- designHighlights 与 gameDossiers 管理各项目说明。五分钟实机优先使用 videoSrc 指向的 720p 网页版，bilibiliBvid 保留 B 站原片入口。仅在实机预览页加载播放器。PORTFOLIO_CONFIG.previewVolume 控制初始音量，默认为 10%，可手动调节。只支持硬件调音的设备默认静音。
 - 图片、字体、游戏数据包和 [素材署名](credits.txt) 与前端代码分开维护。更新前端不需要重新上传游戏包。
 
 发布前运行 `node --check app.js`、`git diff --check` 和 `git diff --stat`，确认变更范围后从功能分支发起 PR。

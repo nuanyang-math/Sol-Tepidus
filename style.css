@@ -1947,3 +1947,130 @@ html.motionOff .dossierPane,html.motionOff .skillDetailCard{animation:none}
   #focus .identity{min-height:114em;padding-block:6em}
   #home #focus .dossier .information{gap:7em}
 }
+
+
+/* 首页按屏停靠。长于视口的内容仍可在本节内自然滚动。 */
+html.lobbyMode{scroll-snap-type:y mandatory}
+#landing > :is(.intro,section){
+  min-height:100vh;
+  min-height:100dvh;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+}
+#landing > section{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding-block:clamp(22px,4dvh,72px);
+}
+#skills .endLinks{margin-top:clamp(32px,7dvh,100px)}
+#profile .snapshotNote{margin:1em 0 0}
+#sites .webShot{max-height:34dvh}
+#sites .webShot img{object-fit:contain}
+@media(min-width:961px){
+  #profile{--t-size:clamp(36px,min(4.5vw,6.5dvh),78px)}
+  #profile .recordHeading,#profile .tasteGrid{margin-bottom:clamp(14px,2.35dvh,36px)}
+  #profile .tasteCard{padding:clamp(12px,1.7dvh,22px);gap:clamp(5px,.8dvh,10px)}
+  #profile .historyTable tbody tr{height:clamp(30px,5dvh,62px)}
+  #profile .pass{font-size:clamp(13px,min(1.15vw,1.88dvh),21px);padding:.96em 1.1em}
+  #profile .days{padding:.55em 0 .65em}
+  #profile .pass dl{padding:.68em .35em}
+  #profile .pcTop{padding-bottom:.8em}
+  #profile .rankControls{padding-top:.7em}
+}
+@media(min-width:961px) and (max-height:800px){
+  #landing > #profile{padding-block:16px}
+  #profile .recordHeading .flag{margin-bottom:.56em}
+  #profile .recordHeading p{font-size:14px;line-height:1.55}
+  #profile .tasteCard p{font-size:13px;line-height:1.5}
+  #profile .historyTable{font-size:14px}
+  #profile .passCase{gap:13px}
+  #profile .pcLog{padding:11px}
+  #profile .snapshotNote{margin-top:10px}
+  #profile .passTop h3{font-size:23px}
+  #profile .days strong{font-size:2.8em}
+  #profile .pass dd{font-size:1.42em}
+  #sites .recordHeading{margin-bottom:3dvh}
+  #sites .webShot{max-height:30dvh}
+  #sites .webProject p{margin:.55em 0 1em}
+}
+@media(max-width:720px){
+  #landing > #sites{padding-block:clamp(16px,3dvh,40px)}
+  #sites .recordHeading{margin-bottom:2.2dvh}
+  #sites .recordHeading .flag{margin-bottom:.6em}
+  #sites .webPair{gap:clamp(16px,3dvh,34px)}
+  #sites .webShot{max-height:clamp(86px,17dvh,180px)}
+  #sites .roleTag{margin:1em 0 .4em;font-size:13px}
+  #sites .webProject p{font-size:14px;line-height:1.5;margin:.45em 0 .7em}
+  #sites .webLinks{font-size:13px}
+  #sites .webLinks a{min-height:36px}
+}
+@media(min-width:761px) and (aspect-ratio > 11/10) and (min-height:601px){
+  #home.onLanding .intro{padding-block:calc(var(--ph) + 5.4dvh) max(76px,10dvh)}
+  html.lobbyMode #home{--gap:max(5vw,calc((100vw - 163dvh)/2),calc((100vw - 1690px)/2))}
+  #landing{--lm:min(1vw,1.74dvh,18.8px)}
+}
+@media(max-aspect-ratio:11/10),(max-width:700px) and (max-aspect-ratio:13/10){
+  #home .intro{padding-block:calc(max(16px,env(safe-area-inset-top)) + var(--ph) + 3dvh) max(12px,env(safe-area-inset-bottom))}
+  #landing{--lm:min(2.2vw,1.05dvh,14px)}
+  #top .lobby{gap:2dvh;max-width:min(100%,49dvh,625px)}
+  #top .about{font-size:clamp(12px,min(3.44vw,1.65dvh),21px);line-height:1.48;margin-bottom:1.65dvh}
+  #top .gates{gap:1.15dvh}
+  #top .gate{font-size:clamp(13px,min(3.77vw,1.85dvh),22px);height:2.88em}
+  #top .libraryGate{font-size:clamp(16px,min(4.9vw,2.4dvh),29px);height:2.67em}
+  #top .logotype{margin-bottom:1.6dvh}
+  #top .viewer{width:min(100%,42dvh);align-self:center}
+  #top .homeFloor{padding-top:2dvh}
+  #top .hintSwipe{display:none}
+  #top .floorLinks{justify-content:space-between;width:100%;flex-wrap:nowrap}
+  #top .logJump{font-size:clamp(12px,3.45vw,18px)}
+  #top .console{font-size:clamp(14px,min(4vw,1.9dvh),23px)}
+  #top .console button,#top .inspect{width:clamp(32px,4.4dvh,48px)}
+  #top .roleLine{font-size:clamp(11px,min(3.2vw,1.6dvh),18px);row-gap:5px}
+}
+@media(max-aspect-ratio:11/10) and (max-height:815px){
+  #top .homeFloor{display:none}
+  #top .roleLine em{display:none}
+  #top .lobby{max-width:min(100%,53dvh)}
+  #top .viewer{width:min(100%,43dvh)}
+}
+@media(max-width:720px) and (max-height:720px){
+  #landing > #sites{padding-block:12px}
+  #sites .webShot{max-height:14dvh}
+  #sites .webProject p{font-size:13px;margin:.3em 0 .5em}
+  #sites .webPair{gap:14px}
+  #sites .roleTag{margin:.7em 0 .27em}
+}
+@media(max-width:720px) and (max-height:610px){
+  #sites .webShot{max-height:11dvh}
+  #sites .recordHeading .flag{display:none}
+  #sites .webLinks{font-size:12px;gap:.75em}
+  #sites .webProject h3{font-size:20px}
+  #sites .webProject p{line-height:1.35}
+  #top .logotype .flag,#top .roleLine{display:none}
+  #top .viewer{width:min(100%,48dvh)}
+}
+
+@media(min-width:600px) and (max-aspect-ratio:11/10) and (max-height:1140px){
+  #top .homeFloor{display:none}
+  #top .viewer{width:min(100%,39dvh)}
+}
+@media(min-width:961px) and (max-height:955px){
+  #landing > #profile{padding-block:clamp(12px,2dvh,20px)}
+  #profile .historyTable{font-size:min(1.85dvh + 1px,16px)}
+}
+@media(aspect-ratio > 11/10) and (max-height:600px){
+  #home.onLanding #top{padding-block:calc(var(--ph) + 7dvh) 3dvh}
+  #top .homeFloor{display:none}
+  #landing{--lm:min(1vw,1.7dvh)}
+  #top .about{font-size:clamp(12px,2.4dvh,15px);margin-bottom:2dvh;line-height:1.5}
+  #top .gates{gap:1.6dvh}
+  #top .gate{font-size:clamp(12px,2.5dvh,15px);height:2.85em}
+  #top .libraryGate{font-size:clamp(16px,3.5dvh,22px)}
+  #top .lobby{max-width:175dvh}
+  #top .logotype .flag{font-size:clamp(10px,2.2dvh,13px)}
+  #sites .webShot{max-height:28dvh}
+  #sites .recordHeading{margin-bottom:2.5dvh}
+  #sites .webProject p{font-size:14px;margin:.5em 0 .8em;line-height:1.45}
+  #sites .roleTag{margin:1em 0 .5em}
+}

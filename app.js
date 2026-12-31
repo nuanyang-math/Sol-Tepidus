@@ -2,7 +2,8 @@
 // 公开联系信息与简历
 const PORTFOLIO_CONFIG = {
   email: '3440820590@qq.com',
-  resumeUrl: 'resume.pdf'
+  resumeUrl: 'resume.pdf',
+  previewVolume: 0.1
 };
 
 // 站内文章与 docs/ 下的完整报告、配套表格一一对应。
@@ -160,7 +161,7 @@ const buildSizes = { sigil: '149 MB', tarot: '103 MB' };
 // 游戏档案。B 站视频只保留公开 BV 号，详情里的操作提示由站点提供。
 const gameDossiers = {
  sigil:{
-  videoSrc:'',
+  videoSrc:'sigil-preview.mp4',
   bilibiliBvid:'BV17Z24z3ECu',
   videoNote:'35 节点构筑与实战',
   coreLoop:['探索六片地底区域','收集法术节点','串联构筑链路','权衡法力释放','击败 Boss 解锁上限'],
@@ -178,7 +179,7 @@ const gameDossiers = {
   ]
  },
  tarot:{
-  videoSrc:'',
+  videoSrc:'tarot-preview.mp4',
   bilibiliBvid:'BV1qf24z6EbF',
   videoNote:'五张牌的连锁结算',
   coreLoop:['翻开未知塔罗','识别牌面作用','组建联动牌阵','权衡烛火余量','冲刺目标通关分'],
@@ -196,7 +197,7 @@ const gameDossiers = {
   ]
  },
  economy:{
-  videoSrc:'',
+  videoSrc:'economy-preview.mp4',
   bilibiliBvid:'BV1Zf24z6EpL',
   videoNote:'贸易与能源传导',
   coreLoop:['选择历史/架空剧本','调整一国核心政策','触发跨国贸易传导','观测区域格局演化','动态修正战略路线'],
@@ -420,6 +421,12 @@ function renderPreview(card){
   const data=gameDossiers[id];
   const visible=data && view==='library' && activeDossierTab==='video';
   if(visible && slot.dataset.game===id && slot.firstChild)return;
+  const previousVideo=slot.querySelector('video');
+  if(previousVideo){
+    previousVideo.pause();
+    previousVideo.removeAttribute('src');
+    previousVideo.load();
+  }
   slot.replaceChildren();
   delete slot.dataset.game;
   external.hidden=true;
@@ -428,7 +435,26 @@ function renderPreview(card){
   slot.dataset.game=id;
   const title=titleOf(card);
   const bvid=data.bilibiliBvid.trim();
-  if(/^BV[0-9a-zA-Z]{10}$/.test(bvid)){
+  const hasBili=/^BV[0-9a-zA-Z]{10}$/.test(bvid);
+  if(hasBili){
+    external.href='https://www.bilibili.com/video/'+bvid+'/';
+    external.setAttribute('aria-label','在 B 站观看'+title+'五分钟实机演示');
+    textOf('videoCaption',data.videoNote);
+    external.hidden=false;
+  }
+  if(data.videoSrc){
+    const vid=document.createElement('video');
+    vid.setAttribute('aria-label',title+' · 五分钟实机演示');
+    vid.controls=true;
+    vid.playsInline=true;
+    vid.preload='metadata';
+    vid.poster=imageOf(card);
+    // 只在创建播放器时设置。部分移动浏览器只允许硬件调音，避免突然大声播放。
+    vid.volume=PORTFOLIO_CONFIG.previewVolume;
+    if(vid.volume>PORTFOLIO_CONFIG.previewVolume+0.001)vid.muted=true;
+    vid.src=data.videoSrc;
+    slot.append(vid);
+  }else if(hasBili){
     const frame=document.createElement('iframe');
     frame.className='biliFrame';
     frame.title=title+' · B 站实机演示';
@@ -438,18 +464,6 @@ function renderPreview(card){
     frame.referrerPolicy='strict-origin-when-cross-origin';
     frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox');
     slot.append(frame);
-    external.href='https://www.bilibili.com/video/'+bvid+'/';
-    external.setAttribute('aria-label','在 B 站观看'+title+'五分钟实机演示');
-    textOf('videoCaption',data.videoNote);
-    external.hidden=false;
-  }else if(data.videoSrc){
-    const vid=document.createElement('video');
-    vid.controls=true;
-    vid.playsInline=true;
-    vid.preload='metadata';
-    vid.poster=imageOf(card);
-    vid.src=data.videoSrc;
-    slot.append(vid);
   }else{
     const button=document.createElement('button');
     button.type='button';
@@ -680,13 +694,14 @@ all('[data-scope]').forEach(b=>b.onclick=()=>{
   if(active.dataset.kind!==b.dataset.scope)navigate(b.dataset.scope==='major'?'#library':'#mini');
 });
 document.addEventListener('keydown',e=>{
-  if(!player.hidden||e.ctrlKey||e.metaKey||e.altKey||e.target===search||find('dialog[open]')||view==='analysis')return;
+  if(e.target.tagName==='VIDEO'||!player.hidden||e.ctrlKey||e.metaKey||e.altKey||e.target===search||find('dialog[open]')||view==='analysis')return;
   if(!el('shelf').hidden){if(e.key==='Escape')closeShelf();return}
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
     const by=e.key==='ArrowRight'?1:-1;
     e.preventDefault();
     if(!landing.hidden){
-      if(e.target.closest('#profile')||el('profile').getBoundingClientRect().top<innerHeight*.5)showRecords(page+by);
+      const profileBounds=el('profile').getBoundingClientRect();
+      if(profileBounds.top<innerHeight*.5&&profileBounds.bottom>innerHeight*.5)showRecords(page+by);
       else setPreview(preview+by);
       return;
     }
@@ -986,7 +1001,7 @@ if(el('focus'))el('focus').dataset.dtab=activeDossierTab;
 // Keyboard 1/2/3 shortcuts to switch ZZZ dossier tabs in library view
 document.addEventListener('keydown',e=>{
   if(view!=='library'||!player.hidden||find('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
-  if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.target&&/INPUT|TEXTAREA|VIDEO/.test(e.target.tagName))return;
   if(e.key==='1')switchDossierTab('video',true);
   else if(e.key==='2')switchDossierTab('features',true);
   else if(e.key==='3')switchDossierTab('reviews',true);
