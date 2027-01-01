@@ -24,8 +24,8 @@
  <link rel="icon" href="sun.svg" type="image/svg+xml">
  <link rel="preload" href="brand.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" href="type.woff2?v=studio" as="font" type="font/woff2" crossorigin>
- <link rel="stylesheet" href="style.css?v=upgrade-4">
- <script defer src="app.js?v=upgrade-4"></script>
+ <link rel="stylesheet" href="style.css?v=upgrade-11">
+ <script defer src="app.js?v=upgrade-11"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -166,7 +166,6 @@
   <div class="homeFloor">
     <div class="floorLinks">
       <a class="logJump" href="#skills"><span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></span>能力与建模栈 <small>TOOLCHAIN</small></a>
-      <button type="button" class="logJump contactJump" id="floorContact"><span><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>联系与简历 <small>CONTACT / CV</small></button>
     </div>
   </div>
  </div>
@@ -174,29 +173,103 @@
  <div class="recordPane">
   <div class="recordHeading">
    <div>
-    <div class="flag"><b>能力与工作流</b><i>CAPABILITIES &amp; TOOLCHAIN</i><em></em></div>
+    <div class="flag"><b>标准化管线与能力栈</b><i>SOP PIPELINES &amp; AI WORKFLOW</i><em></em></div>
     <h2 id="skillsTitle">开发与建模栈<span>.</span></h2>
    </div>
-   <p>本人主导规则架构、数值结构、公式推导与参数校验；<br>AI 用于加速引擎工程落地与大样本测试脚本，再回到实机检验手感。</p>
+   <p>数值建模、系统拆解、引擎原型与 AI 协作共整理出 6 套常用工作流；<br>点击任意卡片可查看<strong>完整流程图、工具链与验收标准</strong>。</p>
   </div>
-  <div class="skillGrid" aria-label="核心能力矩阵">
-   <article class="tasteCard skillCard">
-    <div class="tasteMeta"><b>01 · 数值建模与平衡验证</b><span>NUMERICAL MODELING</span></div>
+  <div class="skillBandHead coreBand">
+   <span class="bandTag">CORE 01–03</span><b>核心数值、系统与引擎开发</b>
+  </div>
+  <div class="skillGrid" aria-label="核心数值与引擎工程管线">
+   <article class="tasteCard skillCard" data-wf="numerical">
+    <div class="tasteMeta"><b>01 · 数值建模与平衡验证</b><span>SOP-01 · NUMERICAL</span></div>
     <h3>Excel · MATLAB · Python</h3>
-    <p>使用 Excel 参数配表与公式审计、MATLAB 与 Python 搭建伤害、消耗及通关期望模型，并编写自定义 Skill 跑自动化仿真，用分位数结果反推平衡参数。</p>
-    <div class="skillTags"><span>Excel 配表审计</span><span>MATLAB</span><span>Python</span><span>自动化仿真</span></div>
+    <div class="miniFlow" aria-label="核心流程概览"><span>变量拆解</span><i>→</i><span>配表/仿真</span><i>→</i><span>分位数扫描</span><i>→</i><span>边界复算</span></div>
+    <ul class="skillPoints">
+     <li><strong>配表与建模：</strong>搭建伤害乘区、资金守恒账与单因素敏感性表，核查公式边界误差。</li>
+     <li><strong>模拟定基准：</strong>跑通 10,000 条养成路径、60,000 次抽卡与牌阵分布，用 P50 / P90 标定通关门槛。</li>
+    </ul>
+    <div class="skillFoot">
+     <div class="skillTags"><span>配表审计</span><span>MATLAB</span><span>Python</span></div>
+     <button type="button" class="wfOpenBtn" data-wf-open="numerical">完整流程图 →</button>
+    </div>
    </article>
-   <article class="tasteCard skillCard">
-    <div class="tasteMeta"><b>02 · 系统拆解与文档沉淀</b><span>DOCUMENTATION</span></div>
-    <h3>Markdown · 可复算模型</h3>
-    <p>用 Markdown 记录规则边界、公式推导与受控实验，每篇均附可复算的 Excel / CSV 表格，支持直接替换输入重算并核对结论。</p>
-    <div class="skillTags"><span>Markdown</span><span>公式推导</span><span>受控实验</span><span>系统设计</span></div>
+   <article class="tasteCard skillCard" data-wf="teardown">
+    <div class="tasteMeta"><b>02 · 系统拆解与可复算研究</b><span>SOP-02 · TEARDOWN</span></div>
+    <h3>Markdown · 可复算工作簿</h3>
+    <div class="miniFlow" aria-label="核心流程概览"><span>规则采样</span><i>→</i><span>状态字典</span><i>→</i><span>四级证据</span><i>→</i><span>双端交付</span></div>
+    <ul class="skillPoints">
+     <li><strong>状态与事件：</strong>明确状态字段、事件顺序和实例去重规则，在此基础上拆解乘区与资源流转。</li>
+     <li><strong>证据分级：</strong>10 篇拆解按已验证、合理推断、建模假设、待验证分层标注，均附复算表格。</li>
+    </ul>
+    <div class="skillFoot">
+     <div class="skillTags"><span>公式推导</span><span>受控实验</span><span>Excel/CSV</span></div>
+     <button type="button" class="wfOpenBtn" data-wf-open="teardown">完整流程图 →</button>
+    </div>
    </article>
-   <article class="tasteCard skillCard">
-    <div class="tasteMeta"><b>03 · AI 协同独立原型开发</b><span>ENGINE &amp; PROTOTYPING</span></div>
-    <h3>Unity · Godot · H5</h3>
-    <p>本人负责核心系统与数值架构，借助 Codex / Gemini 加速工程实现：用 Godot 做《符码》，用 Unity 搭起《黄金黎明》牌桌和《世界根权限》经济模拟，并交付 9 款 H5 小游戏。</p>
-    <div class="skillTags"><span>Unity</span><span>Godot</span><span>H5</span><span>Codex / Gemini</span></div>
+   <article class="tasteCard skillCard" data-wf="engine">
+    <div class="tasteMeta"><b>03 · 跨引擎原型开发与交付</b><span>SOP-03 · PROTOTYPE</span></div>
+    <h3>Unity · Godot · H5 / WebGL</h3>
+    <div class="miniFlow" aria-label="核心流程概览"><span>最小规则</span><i>→</i><span>数据解耦</span><i>→</i><span>实机手感</span><i>→</i><span>跨端打包</span></div>
+    <ul class="skillPoints">
+     <li><strong>中大型原型：</strong>用 Godot 做了《符码》（35 节点链路），用 Unity 做了《黄金黎明》与《世界根权限》（176 国）。</li>
+     <li><strong>小游戏合集：</strong>独立做了 9 款 H5 玩法原型，完成 WebGL 打包、键鼠/触屏适配与实机录屏。</li>
+    </ul>
+    <div class="skillFoot">
+     <div class="skillTags"><span>Unity</span><span>Godot</span><span>H5 / WebGL</span></div>
+     <button type="button" class="wfOpenBtn" data-wf-open="engine">完整流程图 →</button>
+    </div>
+   </article>
+  </div>
+  <div class="skillBandHead aiBand">
+   <span class="bandTag">AI SOP 04–06</span><b>AI 美术资产、编程与自动化测试</b>
+   <div class="aiPipeline" aria-label="人机协同四步流程">
+    <span>01 定规格与审美<em>人</em></span><i>→</i>
+    <span>02 多工具并行生成<em>AI</em></span><i>→</i>
+    <span>03 Blender / 引擎精修<em>人+AI</em></span><i>→</i>
+    <span>04 跑测与复算验收<em>人</em></span>
+   </div>
+  </div>
+  <div class="skillGrid aiGrid" aria-label="AI 生产与工程化工作流">
+   <article class="tasteCard skillCard aiCard" data-wf="ai-art">
+    <div class="tasteMeta"><b>04 · AI 美术设计与 3D 资产</b><span>SOP-04 · AI ART &amp; 3D</span></div>
+    <h3>图像生成 · Antigravity · Blender · Unity</h3>
+    <div class="miniFlow" aria-label="核心流程概览"><span>原画择优</span><i>→</i><span>三视图拆解</span><i>→</i><span>Blender 精修</span><i>→</i><span>Unity 渲染</span></div>
+    <ul class="skillPoints">
+     <li><strong>2D 原画拆分：</strong>并行运行图像生成与 Antigravity 产出多套原创原画，定稿后补齐三视图、表情集和服装拆解。</li>
+     <li><strong>3D 精修入库：</strong>用 AI 3D 或基础模型起型，在 Blender 修拓扑、材质、骨骼和表情，再进 Unity 实时渲染入库。</li>
+    </ul>
+    <div class="skillFoot">
+     <div class="skillTags"><span>Antigravity</span><span>Blender</span><span>Unity 渲染</span></div>
+     <button type="button" class="wfOpenBtn" data-wf-open="ai-art">完整流程图 →</button>
+    </div>
+   </article>
+   <article class="tasteCard skillCard aiCard" data-wf="ai-code">
+    <div class="tasteMeta"><b>05 · 规格驱动的 AI 编程与协作</b><span>SOP-05 · AI CODING</span></div>
+    <h3>GDD 规格 · 多 Agent 编码 · 引擎 MCP</h3>
+    <div class="miniFlow" aria-label="核心流程概览"><span>规格定义</span><i>→</i><span>分工编码</span><i>→</i><span>MCP 联调</span><i>→</i><span>复核合并</span></div>
+    <ul class="skillPoints">
+     <li><strong>规格与边界：</strong>写明状态字段、事件顺序和禁改项，再按模块交由 Codex / Gemini / Claude Code 编写。</li>
+     <li><strong>联调排错：</strong>配合 .tscn / ScriptableObject 文本场景与引擎 MCP 读取日志，按报错迭代修复。</li>
+    </ul>
+    <div class="skillFoot">
+     <div class="skillTags"><span>规格驱动</span><span>Codex/Gemini</span><span>引擎 MCP</span></div>
+     <button type="button" class="wfOpenBtn" data-wf-open="ai-code">完整流程图 →</button>
+    </div>
+   </article>
+   <article class="tasteCard skillCard aiCard" data-wf="ai-qa">
+    <div class="tasteMeta"><b>06 · 自定义 Skill 与自动化测试</b><span>SOP-06 · SKILL &amp; QA</span></div>
+    <h3>自定义 Skill · 无头跑测 · 独立复算</h3>
+    <div class="miniFlow" aria-label="核心流程概览"><span>提炼规则</span><i>→</i><span>写成 Skill</span><i>→</i><span>自动跑测</span><i>→</i><span>独立复算</span></div>
+    <ul class="skillPoints">
+     <li><strong>复用流程：</strong>把配表核对、代码规范和多端页面检查写成自定义 Skill，驱动 708 次隔离跑测与自动巡检。</li>
+     <li><strong>独立验真：</strong>核心数值公式与变量控制由本人把关，AI 跑出的结果另用独立脚本复算（误差 &lt; 1e-7）。</li>
+    </ul>
+    <div class="skillFoot">
+     <div class="skillTags"><span>自定义 Skill</span><span>无头跑测</span><span>多端 QA</span></div>
+     <button type="button" class="wfOpenBtn" data-wf-open="ai-qa">完整流程图 →</button>
+    </div>
    </article>
   </div>
  </div>
@@ -391,10 +464,6 @@
       <div class="videoChapters" id="videoChapters" hidden aria-label="实机视频章节跳转"></div>
       <a id="videoSource" target="_blank" rel="noopener noreferrer" hidden><span id="videoCaption"></span><b>05:00 · B 站观看 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></b></a>
       <div class="stats"><div class="stat"><span>类型</span><b id="genre"></b></div><div class="stat"><span id="accessLabel">操作</span><b id="control"></b></div></div>
-      <div class="videoHighlight" id="videoHighlight" hidden>
-       <p id="videoHighlightText"></p>
-       <button type="button" id="jumpFeaturesBtn">5 项机制拆解 →</button>
-      </div>
      </div>
      <div class="dossierPane" id="dtab-features" role="tabpanel" aria-labelledby="tabBtnFeatures" hidden>
       <div class="coreLoopBox" aria-label="核心玩法循环">
@@ -406,7 +475,6 @@
        <div class="skillDetailTop"><span class="skillDetailNum"></span><span class="skillDetailTag"></span></div>
        <h3 id="skillTitle"></h3>
        <p id="skillDescription" tabindex="0" aria-labelledby="skillTitle" aria-live="polite"></p>
-       <div class="skillPager"><span id="skillScrollHint">点击上方节点切换机制拆解</span><div class="skillPagerBtns"><button type="button" data-step="-1">上一项</button><button type="button" data-step="1">下一项</button></div></div>
       </article>
       <ul id="designNotes" class="designNotes" aria-label="独立开发职责"></ul>
       <div id="relatedReports" class="relatedStrip" hidden aria-label="关联数值拆解"></div>
@@ -601,7 +669,7 @@
    </div>
   </div>
   <div class="analysisIntro">
-   <p>收录 <strong>8 篇商业头部游戏数值/系统拆解</strong>与 <strong>2 篇自研项目实战复盘</strong>（《六道镇灵录》与 GameJam 动作卡牌）。点击任意报告可查看核心结论、折叠数据表或站内展开全文，并支持下载完整 Markdown 与配套 Excel / CSV 复算模型。</p>
+   <p>收录 <strong>8 篇商业游戏数值/系统拆解</strong>与 <strong>2 篇自研项目复盘</strong>（《六道镇灵录》与 GameJam 动作卡牌）。点击任意报告可查看核心结论、折叠数据表或站内展开全文，并支持下载完整 Markdown 与配套 Excel / CSV 复算模型。</p>
    <div class="analysisPills" aria-label="方法论标签">
     <span>Excel 配表审计</span><span>Python / MATLAB 建模</span><span>受控实验</span><span>公式与曲线拆解</span><span>概率模拟</span>
    </div>
@@ -714,6 +782,36 @@
   <div id="reportModalKpis" class="reportKpiGrid" hidden aria-label="核心量化结论"></div>
   <div id="reportModalBody" class="reportModalBody" tabindex="0" aria-label="报告正文"></div>
   <div id="reportModalLinks" class="contactSocials"></div>
+ </div>
+</dialog>
+<dialog id="workflowDialog" class="stDialog workflowDialog" aria-labelledby="wfModalTitle">
+ <div class="dialogCard workflowCard">
+  <div class="dialogTop">
+   <div class="flag"><b id="wfModalCode">SOP-01</b><i id="wfModalEn">STANDARD WORKFLOW</i><em></em></div>
+   <button type="button" class="dialogClose" id="closeWorkflow" aria-label="关闭工作流蓝图"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="wfTabs" id="wfTabs" role="tablist" aria-label="切换标准化工作流"></div>
+  <h2 id="wfModalTitle"></h2>
+  <p id="wfModalSummary" class="dialogLead"></p>
+  <div class="wfBody" id="wfBody" tabindex="0" aria-label="工作流蓝图与工程规范">
+   <section class="wfChartPane" aria-label="完整流程图">
+    <div class="wfPaneHead"><span>FLOWCHART // 完整流程图</span><em id="wfNodeCount"></em></div>
+    <div id="wfFlowChart" class="wfFlowChart"></div>
+   </section>
+   <section class="wfSpecPane" aria-label="工作流说明与验收标准">
+    <div class="wfPaneHead"><span>WORKFLOW SPEC // 输入 · 工具 · 验收标准</span></div>
+    <div class="wfSpecScroll">
+     <div id="wfSpecGrid" class="wfSpecGrid"></div>
+     <div class="wfTableWrap">
+      <table class="wfStageTable" aria-label="分阶段做法与验收标准">
+       <thead><tr><th>阶段</th><th>具体做法</th><th>验收标准</th></tr></thead>
+       <tbody id="wfStageRows"></tbody>
+      </table>
+     </div>
+    </div>
+   </section>
+  </div>
+  <div id="wfModalLinks" class="contactSocials"></div>
  </div>
 </dialog>
 <div id="globalToast" role="status" aria-live="polite" popover="manual" hidden></div>

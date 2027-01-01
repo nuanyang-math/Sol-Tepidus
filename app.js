@@ -546,7 +546,7 @@ const gameDossiers = {
     coreLoop: ['探索六片地底区域', '收集法术节点', '串联构筑链路', '权衡法力释放', '击败 Boss 解锁上限'],
     features: [
       ['法术节点拓扑构筑', '核心机制', '将收集到的基础法术与修饰节点自由串联成链路；同一组节点交换拓扑顺序会直接改变弹道形态与触发时序。代表构筑「星潮·万剑归环」包含 35 个节点与 34 条连线，随目标数量变化动态派生 3 至 7 支雷箭。'],
-      ['伤害与法力数值体系', '数值体系', '独立搭建法术伤害倍率、单次蓝耗与续航回复模型。高倍率长链路对应更高蓝耗（如 35 节点满链单次耗魔 172）与前摇代价，迫使玩家在高频清杂、单点爆发与持续循环间做清晰取舍。'],
+      ['伤害与法力数值体系', '数值体系', '独立搭建法术伤害倍率、单次蓝耗与续航回复模型。高倍率长链路对应更高蓝耗（如 35 节点满链单次耗魔 172）与前摇代价，需要在高频清杂、单点爆发和持续续航之间做取舍。'],
       ['六片地下区域推进', '关卡结构', '全作规划六片机制各异的地下区域，随着探索深入逐步引入地形阻隔、敌人组合与高阶修饰节点，驱动玩家根据战况持续迭代法术链路而非一套打通。'],
       ['首领战与构筑检验', '战斗节奏', '六场区域 Boss 战承担阶段性构筑检验：面对高速移动目标与弹幕压迫时，飞剑转向效率、火阵落点与蓝量容错会直接暴露构筑的真实实战 DPS。'],
       ['Godot Web 独立交付', '工程落地', '本人主导全部法术规则、节点编辑器交互与数值框架，AI 协同完成 Godot 工程与 Web 打包适配，支持浏览器直接键鼠试玩与 5 分钟实机对照。']
@@ -570,10 +570,10 @@ const gameDossiers = {
     ],
     coreLoop: ['翻开未知塔罗', '识别牌面作用', '组建联动牌阵', '权衡烛火余量', '冲刺目标通关分'],
     features: [
-      ['塔罗翻转与牌阵连锁', '核心机制', '围绕翻转未知牌面与牌位顺序排布展开，玩家依据已翻信息推演期望收益，把单卡得分串联成指数级连携——实机预设五牌牌局按星币十、圣杯回响与高塔顺序可结算至 14,426,930 分。'],
+      ['塔罗翻转与牌阵连锁', '核心机制', '围绕翻转未知牌面与牌位顺序排布展开，玩家根据已翻信息推算期望收益，把单卡得分串成连锁倍率；实机预设五牌牌局按星币十、圣杯回响与高塔顺序可结算至 14,426,930 分。'],
       ['全量卡牌作用与权重', '数值设计', '独立设计每张塔罗牌的作用数值与权重定位，明确拆分基础分核心、倍率放大器与风险对冲牌三类职能，并通过位置/翻转触发顺序制造结算差异。'],
-      ['烛火熄灭风险博弈', '策略张力', '引入持续衰减的烛火倒计时约束：继续翻牌或刷新货架有机会搏出更高倍率，但也承担烛火耗尽前功尽弃的风险，在“贪上限”与“稳过关”之间制造清晰决策张力。'],
-      ['自动测试标定通关分', '数值验证', '拒绝拍脑袋定门槛——编写自动化测试脚本模拟大量牌阵组合与得分分布，依据分位数曲线确立各阶段通关分数基准，同时校验异常高分与卡手边界。'],
+      ['烛火熄灭风险博弈', '策略张力', '加入持续衰减的烛火倒计时：继续翻牌或刷新货架有机会搏出更高倍率，但也面临烛火耗尽前功尽弃的风险，需要在搏上限和稳过关之间做取舍。'],
+      ['自动测试标定通关分', '数值验证', '编写自动化测试脚本模拟大量牌阵组合与得分分布，按分位数曲线定下各阶段通关分数基准，同时排查异常高分和卡手边界。'],
       ['Unity WebGL 落地', '工程交付', '在 Unity 下完成牌桌交互、信物商店与双人对决机制（AI 协同工程），导出 WebGL 网页试玩版并附带五分钟实机与牌桌图集。']
     ],
     tips: [
@@ -600,7 +600,7 @@ const gameDossiers = {
       ['单国政策与全球传导', '核心机制', '围绕 176 个国家节点、995 条连接与 14 个部门 72 项政策展开：调整单一国家的关税、利率或航道策略后，冲击会沿国际贸易网络扩散并触发多国连锁反应。'],
       ['贸易伙伴之间的反馈', '跨国传导', '模型以 2.2% 为增长基准，将贸易伙伴偏离基准的部分按连接权重和 0.09 系数传入本地；伙伴通胀超过 4% 时，超出部分按权重和 0.04 系数传导，不同线路抵达强度差异清晰可测。'],
       ['五个剧本的不同起点', '剧本选择', '可以从第三方视角调节贸易开放度，在双边剧本中推进经济整合，或进入百年沙盒观察长周期演变。切换剧本会重置世界状态，便于做同起点政策对照。'],
-      ['世界地图态势可视化', '信息表达', '针对宏观策略信息密度高的痛点，把航道开放度、能源价格与供应链压力直接映射为地图区域态势与曲线信号，降低宏观数据读图成本。'],
+      ['世界地图态势可视化', '信息表达', '宏观策略数据量较大，这里把航道开放度、能源价格和供应链压力直接映到地图态势与曲线上，读图更直观。'],
       ['政策如何逐周传到能源价格', '经济模型', '每周政策实际值向目标移动比例为 1.5 ÷ 滞后周数（限制在 3%–85%）。航道受阻后通行指数每周吸收差距的 25%，能源与粮食价格各自调整 14%；同起点第 51 周限流组能源指数达 112.86（对照组 100），恢复通行后第 64 周回落至 103.26。']
     ],
     tips: [
@@ -614,9 +614,9 @@ const gameDossiers = {
     coreLoop: ['面对反直觉概率题', '凭直觉给出猜测', '动手运行模拟实验', '观察频率收敛真相', '解锁下一道怪奇谜题'],
     features: [
       ['160 道反直觉概率题库', '内容体量', '完整收录 160 道概率与随机现象实验题，涵盖条件概率、抽样偏差、停时问题与期望陷阱，逐题验证常见概率直觉误区。'],
-      ['先猜后验的认知反转', '核心机制', '先要求玩家凭直觉下注，再通过可重复交互模拟跑出经验频率，利用直觉与理论值的落差制造清晰的机制理解瞬间。'],
+      ['先猜后验的直觉对照', '核心机制', '先凭直觉下注，再用可重复的交互模拟跑出经验频率，在直觉和理论值的反差里看清规律。'],
       ['可视化频率收敛过程', '数学直觉', '将随机试验次数从少量拉大到高频样本，直观呈现样本波动如何逐步收敛至理论概率，把抽象分布转化为可感知的动态反馈。'],
-      ['闯关式知识密度组织', '节奏结构', '按直觉难度梯度拆分 160 个轻量实验节点，单题闭环短促，同时保持严谨的条件边界说明（是否放回、条件是否更新、是否等可能）。'],
+      ['闯关式轻量实验组织', '节奏结构', '按难度拆分 160 个轻量实验，单题节奏紧凑，同时写清是否放回、条件是否更新、是否等可能等边界。'],
       ['数学背景 × 交互落地', '个人特色', '直接结合计算数学专业训练与前端原型能力，体现将复杂概率机制转化为玩家可交互规则的设计思路。']
     ],
     tips: [
@@ -632,11 +632,11 @@ const gameDossiers = {
       ['多角色证词交叉约束', '核心机制', '每起校园事件由多名同学提供局部证词，将时间、地点与人物关系交叉对齐后，隐藏的逻辑矛盾便成为唯一解的锚点。'],
       ['真假数量与反证排除', '解谜深度', '以纯逻辑约束为规则核心，玩家通过假设某人说谎并回代其余证词，检验是否满足题目给定的真话/假话数量条件。'],
       ['轻量校园叙事包装', '题材氛围', '用自然贴近日常的「课间推理社」语境降低逻辑题的抽象门槛，让规则约束藏在角色对话里。'],
-      ['紧凑单局推理闭环', '关卡节奏', '控制单题信息熵与角色数量，几分钟即可完整走完读题、假设、反证与复核闭环。'],
+      ['紧凑单局推理节奏', '关卡节奏', '控制好每题线索量和角色数量，几分钟就能完整走完读题、假设、反证和复核。'],
       ['多端适配与测试发布', '工程交付', '独立开发 H5 版本并上架 TapTap 测试，桌面与触屏端均可快速点选标记证词。']
     ],
     tips: [
-      ['拆开证词', '读题', '先把“谁说了什么”和“谁做了什么”分开记。证词只是线索，不能直接当作已知事实。'],
+      ['拆开证词', '读题', '先把谁说了什么和谁做了什么分开记。证词只是线索，不能直接当作已知事实。'],
       ['尝试假设', '排除', '选一名同学，暂时假设他说了谎。把其他人的话逐条代入，看看哪里出现矛盾。'],
       ['提交之前', '复核', '按题目要求再数一遍真话与假话。遇到新的可行答案，回头找遗漏的限定条件。']
     ]
@@ -647,9 +647,9 @@ const gameDossiers = {
     features: [
       ['白天备餐与现金流效率', '经营阶段', '白天聚焦备料、出餐顺序与高峰订单响应，订单积压直接影响当期现金流上限，决定夜晚可用预算底座。'],
       ['夜间守门与防守转化', '防守阶段', '入夜后节奏切换，白天净收入必须即时转化为防线加固与应急消耗品，检验不同防线缺口的投入产出比。'],
-      ['昼夜跨期资源博弈', '核心权衡', '白天投资扩产可以滚大后期收益，但会直接压缩当晚防守安全边际——本质上是短期存活与长期成长的跨期预算分配。'],
-      ['逐日双轨压力曲线', '数值节奏', '随天数推进同步抬升白天客流复杂度与夜间威胁强度，倒逼玩家依据前一晚的失守位置动态调整资源配比。'],
-      ['反差氛围与轻操作落地', '交互设计', '用“暮灯便利店”与“深夜守门”形成记忆反差，保持 H5 触屏/鼠标低门槛操作以便专注预算决策。']
+      ['昼夜跨期资源博弈', '核心权衡', '白天投入扩产可以拉高后期收入，但会压缩当晚的防守预算，需要在当晚活下来和长期扩产之间权衡。'],
+      ['逐日双轨压力曲线', '数值节奏', '随天数推进同步提高白天客流与夜间威胁，让玩家根据前一晚的失守位置调整资源分配。'],
+      ['反差氛围与轻操作落地', '交互设计', '用暮灯便利店和深夜守门的反差题材做记忆点，保持触屏与鼠标都能轻松操作，把注意力留在预算分配上。']
     ],
     tips: [
       ['白天备餐', '经营', '先观察最容易积压的订单，把备料和出餐的顺序理清。'],
@@ -662,7 +662,7 @@ const gameDossiers = {
     coreLoop: ['观察店铺空间', '划分货架与通道', '模拟顾客入店逛街', '定位拥堵瓶颈', '迭代最优动线方案'],
     features: [
       ['功能分区与动线约束', '核心机制', '在有限平面网格内排布入口、货架与结账区，同时兼顾商品陈列覆盖率与顾客通行的连通性。'],
-      ['坪效与拥堵拓扑权衡', '策略深度', '货架过密会制造转角死角与客流卡顿，通道过宽又牺牲有效陈列面——本质是带连通约束的空间最优化谜题。'],
+      ['坪效与拥堵的布局权衡', '策略深度', '货架摆太密会堵住转角、拖慢客流，通道留太宽又浪费陈列空间，要在坪效和通行顺畅之间找平衡。'],
       ['客流轨迹可视化诊断', '反馈闭环', '顾客真实行走轨迹与停留热区直接暴露瓶颈转角，支持玩家控制变量微调单组货架并对比动线改善。'],
       ['无高压自主迭代节奏', '体验定位', '去掉焦虑倒计时，让玩家专注于反复微调货架朝向、通道宽度与收银出口的秩序优化。'],
       ['双端清晰网格交互', '工程交付', '网格分区直观清晰，桌面鼠标与手机触屏均可顺手摆放并即时回放客流表现。']
@@ -678,9 +678,9 @@ const gameDossiers = {
     coreLoop: ['观察天平倾角', '规划方块落点', '兼顾配重与凑行', '触发消行修正重心', '冲击更高生存轮次'],
     features: [
       ['方块消行与杠杆耦合', '核心机制', '把经典拼图消行放到实时倾斜的物理天平上：每块积木既是几何填充单元，也是在特定力臂上施加力矩的砝码。'],
-      ['几何与力矩双重权衡', '策略深度', '为凑齐整行常需向边缘落子，但偏心力矩过大会瞬间压翻天平，迫使玩家同时评估行填充收益与左右配重安全余量。'],
-      ['消行卸重极限拉回', '高光决策', '消行不仅计分，更会瞬间改变左右质量分布；在濒临倾覆时借关键消行卸去重端压力，创造强戏剧张力。'],
-      ['极简规则长出策略纵深', '设计理念', '核心规则一句话即可理解，但随着方块形态随机序列与倾角累积，预留“救场平衡位”成为高分关键。'],
+      ['几何与力矩双重权衡', '策略深度', '为凑齐整行常需向边缘落子，但偏心力矩过大会瞬间压翻天平，需要同时权衡凑行得分和左右配重余量。'],
+      ['消行卸重极限拉回', '高光决策', '消行不仅计分，更会瞬间改变左右质量分布；在快要翻倒时借关键消行卸去重端压力，往往能把局势一把拉回来。'],
+      ['简单规则里的策略深度', '设计理念', '核心规则一句话就能看懂，但随着方块随机下落和倾角累积，提前留出用来救场的平衡位会成为高分关键。'],
       ['直观物理状态反馈', '交互表现', '倾角趋势、重心偏移与消行反馈清晰可见，触屏与鼠标皆可精准落子。']
     ],
     tips: [
@@ -711,7 +711,7 @@ const gameDossiers = {
     features: [
       ['雪山汤宿布局规划', '题材氛围', '围绕雪山脚下的冬日温泉旅馆展开，从基础客房与露天汤池起步，预留后续扩建所需的空间结构。'],
       ['客群需求与瓶颈诊断', '经营循环', '观察旅客抵达后的设施使用顺序与排队等待点，有针对性地安排单次扩建以提升接待吞吐与资金周转。'],
-      ['低压力慢节奏成长曲线', '节奏定位', '刻意避开严苛失败惩罚与高压倒计时，让经营正反馈聚焦于设施升级对比与旅馆规模增长。'],
+      ['低压力慢节奏成长曲线', '节奏定位', '没有高压倒计时和严苛惩罚，把重心放在设施升级后的变化和旅馆慢慢变大的成就感上。'],
       ['可见的阶段性成长反馈', '数值表达', '每次设施投入都能直观反映在接待容量、旅客满意度与外观丰富度上，形成清晰投入回报感。'],
       ['双端轻量化点选交互', '工程交付', '布局与建造面板简洁克制，桌面与手机端均可顺畅体验完整经营循环。']
     ],
@@ -726,7 +726,7 @@ const gameDossiers = {
     coreLoop: ['滑动操控热锅', '触发玉米连环爆裂', '收集星海收益', '解锁效率与倍率升级', '迈向满屏爆裂奇观'],
     features: [
       ['滑锅热力即时反馈', '核心操作', '以「滑动热锅加热爆裂」构建极简跟手交互，短距离微调与大范围横扫呈现截然不同的连锁收益密度。'],
-      ['高频连爆视觉正反馈', '表现设计', '将日常爆米花放大为“爆成一片星海”的夸张粒子演出，配合收益跳字强化操作即时爽感。'],
+      ['高频连爆的视觉反馈', '表现设计', '把日常爆米花放大成漫天星海般的粒子效果，配合收益跳字放大操作时的即时爽感。'],
       ['增量升级倍率曲线', '数值节奏', '前期升级节点紧凑，玩家可逐项对比爆裂范围、单颗产出与连锁倍率在同路线下的边际收益。'],
       ['主动操作与效率衔接', '玩法延展', '保留手动滑锅寻找密集玉米区的操作价值，同时通过升级逐步抬高单轮产出天花板。'],
       ['竖屏单手 H5 休闲适配', '工程交付', '无需前置教学即可上手，兼顾桌面鼠标拖拽与移动端单手滑动体验。']
@@ -741,9 +741,9 @@ const gameDossiers = {
     videoSrc: '', bilibiliBvid: '', videoNote: '',
     coreLoop: ['擦除第一张试卷', '积累擦除收益', '升级橡皮范围与效率', '突破场景尺阶上限', '一路擦掉整个世界'],
     features: [
-      ['从试卷到世界的尺阶扩张', '题材创意', '以高共鸣的「擦掉一张试卷」起手，随数值成长不断突破目标尺阶，把升级驱动力转化为持续的场景惊喜。'],
-      ['空间尺度与数值绑定', '增量核心', '将传统增量游戏的收益膨胀与擦除面积、目标量级深度绑定，跨入新场景后倒逼玩家重新规划范围与效率配比。'],
-      ['大面积清空的解压反馈', '操作爽感', '升级后的橡皮一次扫过即可抹除大片区域，结合清晰进度推进制造强即时满足感。'],
+      ['从试卷到世界的尺度升级', '题材创意', '从擦掉一张试卷开始，随着数值成长一路把目标放大到整个世界，每次跨场景都有新鲜感。'],
+      ['空间尺度与数值绑定', '增量核心', '把增量数值成长和橡皮面积、目标尺寸绑在一起，进入更大场景后需要重新权衡范围和效率的升级顺序。'],
+      ['大面积清空的解压手感', '操作体验', '升级后的橡皮一扫就能清掉大片画面，配合清晰的进度推进带来很直接的解压感。'],
       ['路线覆盖与效率对比', '策略微调', '对比小块点擦与整行连扫的覆盖效率，在进入更大尺度场景后优化手势移动路径。'],
       ['零门槛 H5 轻快交付', '工程体验', '交互直观跟手，桌面与移动端均可即点即玩，辨识度突出。']
     ],
@@ -976,19 +976,8 @@ function selectWork(card, animate = false, dir = 1) {
   const dData = gameDossiers[id];
   renderPreview(card);
 
-  // Tab 01 紧凑数值/系统亮点摘要
-  const hlBox = el('videoHighlight'), hlText = el('videoHighlightText');
-  const pts = designHighlights[id] || [];
-  if (hlBox && hlText) {
-    if (pts.length) {
-      hlText.textContent = pts[pts.length - 1];
-      hlBox.hidden = false;
-    } else {
-      hlBox.hidden = true;
-    }
-  }
-
   // Tab 02 核心循环、5 节点机制、开发职责与关联拆解
+  const pts = designHighlights[id] || [];
   const notesNode = el('designNotes');
   if (notesNode) {
     notesNode.replaceChildren(...pts.map(txt => {
@@ -1076,13 +1065,6 @@ function selectWork(card, animate = false, dir = 1) {
     screen.innerHTML = '实机画面' + iconOf('wide');
     screen.onclick = () => showPicture(card, 1, screen);
     actions.append(screen);
-  } else if (actions.children.length === 1) {
-    const copy = document.createElement('button');
-    copy.type = 'button';
-    copy.className = 'more';
-    copy.innerHTML = '复制链接' + iconOf('link');
-    copy.onclick = copyWork;
-    actions.append(copy);
   }
 }
 
@@ -1304,11 +1286,6 @@ all('[data-scope]').forEach(b => b.onclick = () => {
     navigate(b.dataset.scope === 'major' ? '#library' : '#mini');
   }
 });
-
-// Tab 01 快捷跳至 Tab 02
-if (el('jumpFeaturesBtn')) {
-  el('jumpFeaturesBtn').onclick = () => switchDossierTab('features', true);
-}
 
 // 全局键盘导航：尊重 [role="tablist"] 与输入控件，首页仅在对应区域可见时响应左右键
 document.addEventListener('keydown', e => {
@@ -1731,8 +1708,6 @@ function syncSkillOverflow() {
   const atBottom = skillDescEl.scrollTop + skillDescEl.clientHeight >= skillDescEl.scrollHeight - 4;
   skillDescEl.classList.toggle('is-overflowing', overflowing);
   skillDescEl.classList.toggle('at-bottom', !overflowing || atBottom);
-  const hint = el('skillScrollHint');
-  if (hint) hint.textContent = overflowing && !atBottom ? '内容较长，可向下滑动阅读完整机制' : '点击上方节点切换机制拆解';
 }
 if (skillDescEl) skillDescEl.addEventListener('scroll', syncSkillOverflow, { passive: true });
 
@@ -1764,14 +1739,6 @@ function renderSkillDetail(dData, idx, dir = 0) {
   }
   requestAnimationFrame(syncSkillOverflow);
 }
-
-all('#skillDetail .skillPagerBtns button').forEach(b => {
-  b.onclick = () => {
-    const step = Number(b.dataset.step);
-    playSfx('switch');
-    renderSkillDetail(currentDossierData, activeSkillIdx + step, step);
-  };
-});
 
 function renderSkillInspector(dData, idx = 0) {
   currentDossierData = dData;
@@ -2278,7 +2245,7 @@ function openContactModal() {
   pausePreviewVideo();
   if (contactDialog && !contactDialog.open) contactDialog.showModal();
 }
-['openContact', 'floorContact', 'endContact'].forEach(btnId => {
+['openContact', 'endContact'].forEach(btnId => {
   const b = el(btnId);
   if (b) b.onclick = openContactModal;
 });
@@ -2300,6 +2267,359 @@ if (el('copyEmailBtn')) {
     }
   };
 }
+
+// 6 套工程与 AI 协作工作流（#workflowDialog）
+const WORKFLOW_BLUEPRINTS = [
+  {
+    id: 'numerical', code: 'SOP-01', tabLabel: '01 数值建模', en: 'NUMERICAL MODELING WORKFLOW', tier: 'core',
+    title: '数值建模与平衡验证流程',
+    summary: '用计算数学方法处理战斗伤害、养成周期、经济账本与抽卡期望，输出可改输入、可复算、能看尾部风险的表格与脚本。',
+    flow: [
+      { step: 'S01', title: '定义问题与变量口径', role: 'human', note: '锁定有效生命、时间分母、资源预算和控制变量，统一计算口径' },
+      { fork: [
+        { step: 'S02A', title: 'Excel 配表与公式核查', role: 'tool', note: '搭建多主体资金账与单因素敏感性表，检查公式引用和边界条件' },
+        { step: 'S02B', title: 'Python / MATLAB 建模计算', role: 'tool', note: '编写离散击杀、状态转移和联合养成排程脚本' }
+      ]},
+      { step: 'S03', title: '蒙特卡洛模拟与分位数统计', role: 'auto', note: '跑 10,000 条养成路径、60,000 次抽卡与牌阵分布，记录均值与 P50 / P90 / P95' },
+      { step: 'S04', title: '独立脚本复算与边界排查', role: 'gate', note: '用独立代码复核表格结果（误差 < 1e-7），排查换弹阈值、暴击封顶与资源溢出' },
+      { step: 'S05', title: '回写配表与实机体感核验', role: 'human', note: '将参数填回游戏配置表，在实机中核验输出反馈、压力曲线和容错空间' }
+    ],
+    specs: [
+      ['INPUT // 输入条件', '游戏机制规则、基础技能倍率、资源掉落与投放表、版本范围与玩家配置假设。'],
+      ['TOOLCHAIN // 常用工具', 'Excel 配表与公式检查 · MATLAB 数值计算 · Python（蒙特卡洛、动态规划、状态转移）。'],
+      ['ACCEPTANCE // 验收标准', '多主体资金账全边界净变动为 0；脚本复算与表格误差 < 1e-7；同时给出均值与 P90 尾部数据。'],
+      ['DELIVERABLES // 最终产出', '变量口径说明、可改参数复算的 Excel / CSV 工作簿、敏感性对照表与调参建议。']
+    ],
+    stages: [
+      ['口径确认', '区分录像时长、关卡停表和循环分母，拆分固定养成与概率长尾', '不跨配置、不跨分母混排 DPS'],
+      ['模拟仿真', '用状态转移和动态规划计算停时分布与有效前沿', '穷举算例误差为 0，不截断路径'],
+      ['敏感性测试', '固定其余变量做单因素改动，找出收益拐点和突变阈值', '附带副作用说明与下一轮复测条件']
+    ],
+    links: [
+      { href: '#analysis/zzz-damage', label: '代表产出：绝区零 59 条公式推导' },
+      { href: '#analysis/genshin', label: '代表产出：原神 10,000 路径养成模拟' },
+      { href: '#analysis/gamejam', label: '代表产出：60,000 次抽卡状态转移' }
+    ]
+  },
+  {
+    id: 'teardown', code: 'SOP-02', tabLabel: '02 系统拆解', en: 'SYSTEM TEARDOWN WORKFLOW', tier: 'core',
+    title: '系统拆解与可复算研究流程',
+    summary: '依次梳理状态字段、事件顺序、数值乘区与证据层级，让每篇系统拆解都能对照表格逐行复算。',
+    flow: [
+      { step: 'S01', title: '版本公告、实机录像与社区数据采样', role: 'tool', note: '记清版本快照与数据来源，对照录像逐帧核对动作耗时与停表区间' },
+      { step: 'S02', title: '梳理状态字段与事件结算顺序', role: 'human', note: '写清字段、来源编号、去重规则和快照时机，界定联动叠加条件' },
+      { step: 'S03', title: '归类乘区与搭建事件流水账', role: 'tool', note: '区分加算与乘算区、即时结算与跨期延迟，按事件顺序逐条记账' },
+      { step: 'S04', title: '四级证据标注与边界声明', role: 'gate', note: '逐条标明已验证、合理推断、建模假设或待验证，写清配置前提' },
+      { step: 'S05', title: '输出报告、复算表与复测方案', role: 'human', note: '整理 Markdown 报告与可改输入的 Excel / CSV，附带控制变量测试方案' }
+    ],
+    specs: [
+      ['INPUT // 输入条件', '版本公告、技能描述、实机录像帧数、社区统计数据，以及尚未确认的缺项清单。'],
+      ['TOOLCHAIN // 常用工具', 'Markdown 文档 · Excel / CSV 复算工作簿 · Python 核对脚本。'],
+      ['ACCEPTANCE // 验收标准', '缺项不填零，社区预估不写成官方实发；所有算例写明配置前提与适用边界。'],
+      ['DELIVERABLES // 最终产出', '10 篇站内可展开全文的拆解报告、配套 Excel / CSV 表格与事件排轴账本。']
+    ],
+    stages: [
+      ['数据采样', '记录数据来源、版本日期和样本偏差（如满星投稿的筛选偏差）', '明确标出未识别和待实测项'],
+      ['结构建模', '按伤害、致死快照、状态、派生的顺序排好事件队列，再填入公式', '排除死亡后补状态、同阵重复触发等逻辑错误'],
+      ['结论落地', '把体验上的卡手拆成可测指标，如暴露秒数、断循环率、核心余血', '给出可直接执行的控制变量复测方法']
+    ],
+    links: [
+      { href: '#analysis/zzz-rotation', label: '代表产出：雅南柚 21 步排轴账' },
+      { href: '#analysis/cities-economy', label: '代表产出：天际线 13 笔资金守恒' },
+      { href: '#analysis/apex-map', label: '代表产出：Apex 路线暴露沙盘' }
+    ]
+  },
+  {
+    id: 'engine', code: 'SOP-03', tabLabel: '03 引擎原型', en: 'PROTOTYPE DELIVERY WORKFLOW', tier: 'core',
+    title: '跨引擎原型开发与试玩交付流程',
+    summary: '把规则文档和数值配表做成可玩原型，在实机里验证核心循环手感，并打包为浏览器可直接试玩的版本。',
+    flow: [
+      { step: 'S01', title: '提炼核心循环与最小可玩规则', role: 'human', note: '收敛出 5 步核心循环，明确玩家每一步面对的数值取舍' },
+      { step: 'S02', title: '选定引擎与拆分数据配置', role: 'human', note: '按体量选用 Godot、Unity 或原生 H5，将配置数据与核心逻辑分开存放' },
+      { fork: [
+        { step: 'S03A', title: '实现战斗、经济与构筑规则', role: 'tool', note: '完成节点链路、牌阵连锁、跨国周滞后传导等核心系统代码' },
+        { step: 'S03B', title: '制作界面与数值反馈表现', role: 'tool', note: '把数值变化映到地图态势、天平倾角、粒子和结算提示上' }
+      ]},
+      { step: 'S04', title: '实机试玩与极限情况排查', role: 'gate', note: '测试高倍率连携、长周期推演和极端操作，排查卡死与数值溢出' },
+      { step: 'S05', title: '网页端打包与实机录屏交付', role: 'human', note: '压缩包体、适配键鼠与触屏操作，录制 5 分钟实机视频对照' }
+    ],
+    specs: [
+      ['INPUT // 输入条件', '核心玩法循环、数值配表、关键规则边界与目标运行平台要求。'],
+      ['TOOLCHAIN // 常用工具', 'Godot 4（GDScript / Web 导出）· Unity（C# / WebGL）· 原生 HTML5 / Canvas / JS。'],
+      ['ACCEPTANCE // 验收标准', '数据表与逻辑解耦、关键局面可复现对照、网页端能稳定启动且控制台无报错。'],
+      ['DELIVERABLES // 最终产出', '3 款中大型独立原型（附 5 分钟实机与档案）以及 9 款在线可玩 H5 小游戏。']
+    ],
+    stages: [
+      ['数据解耦', '把法术节点、塔防分支、国家政策等参数放到 JSON 或 Resource 文件中', '改数值不用改动核心逻辑代码'],
+      ['局面对照', '内置预设牌局、自由工坊和同起点剧本，对照参数改动前后的表现', '高光局面与对照曲线可稳定复现'],
+      ['跨端适配', '电脑端支持键鼠试玩，手机端对 100MB 以上大包体弹窗提示并保留实机预览', '兼顾打开速度和完整展示']
+    ],
+    links: [
+      { href: '#library/sigil', label: 'Godot 实机：符码（35 节点链路）' },
+      { href: '#library/tarot', label: 'Unity 实机：黄金黎明（牌阵连锁）' },
+      { href: '#library/economy', label: 'Unity 模拟：世界根权限（176 国）' }
+    ]
+  },
+  {
+    id: 'ai-art', code: 'SOP-04', tabLabel: '04 AI 美术与3D', en: 'AI ART & 3D ASSET WORKFLOW', tier: 'ai',
+    title: 'AI 美术设计与 3D 角色资产流程',
+    summary: '从原创角色生图起步，经人工审美定稿、三视图与服装拆解、三维起型、Blender 精修绑定，到 Unity 实时渲染并接入动作库与游戏实机。',
+    flow: [
+      { step: 'S01', title: 'AI 美术设计', role: 'human', note: '确定角色设定、美术风格、配色比例与剪影方向' },
+      { fork: [
+        { step: 'S02A', title: '我的图像生成', role: 'ai', note: '用自建生图工作流控制构图与画风，快速试探造型方向' },
+        { step: 'S02B', title: 'Antigravity', role: 'ai', note: '并行拓展多套概念变体、细节设定与一致的风格参考' }
+      ]},
+      { step: 'S03', title: '多套原创角色原画', role: 'ai', note: '输出多套不同剪影与气质的原创角色立绘用于横向筛选' },
+      { step: 'S04', title: '选择最佳审美方案', role: 'gate', note: '从辨识度、视觉层次和 3D 可实现度中锁定定稿方案' },
+      { step: 'S05', title: '三视图 / 表情集 / 服装拆解', role: 'ai', note: '补齐正侧背三视图、常用表情集与多层服饰结构拆解图' },
+      { step: 'S06', title: 'AI 三维生成或基础模型', role: 'ai', note: '基于三视图用 AI 生成 3D 初模，或从标准比例基础模型起型' },
+      { step: 'S07', title: 'Blender 精修', role: 'tool', note: '清理杂面与破面，整理布线结构、展 UV 并精修模型细节' },
+      { step: 'S08', title: '专用材质 / 骨骼 / 表情', role: 'tool', note: '制作专用 PBR 或风格化材质贴图，完成人形骨骼权重绑定与表情形态键' },
+      { step: 'S09', title: 'Unity 实时渲染', role: 'tool', note: '导入 Unity 调整着色器、灯光、轮廓描边与实时渲染效果' },
+      { step: 'S10', title: '动作资产库 / 剧情 / 游戏', role: 'human', note: '对接通用动作资产库，复用于剧情演出、过场展示与游戏实机' }
+    ],
+    specs: [
+      ['INPUT // 输入条件', '角色设定、美术风格参考、渲染方式（PBR 或风格化）与目标面数范围。'],
+      ['TOOLCHAIN // 常用工具', '图像生成工作流 · Antigravity · AI 3D 生成 / 基础模型 · Blender · Unity 实时渲染。'],
+      ['ACCEPTANCE // 验收标准', '原画通过审美定稿；三视图比例对齐；Blender 无破面穿模、关节变形自然；Unity 实时渲染达标。'],
+      ['DELIVERABLES // 最终产出', '原创角色原画与三视图设定、完成拓扑与绑定的 3D 模型、Unity 实时渲染预制体。']
+    ],
+    stages: [
+      ['原画与拆解', '并行生成多套原创立绘，定稿后补齐三视图、表情集和服装拆解', '三视图比例对齐，解决单图转 3D 的背面失真问题'],
+      ['模型与绑定', '用 AI 3D 或基础模型起型，在 Blender 里完成重拓扑、UV、材质、骨骼与表情', '关节弯曲自然、表情清晰、贴图规整'],
+      ['渲染与复用', '在 Unity 内调试实时渲染与灯光，按统一骨骼接入动作资产库', '一套角色资产直接用于动作库、剧情与游戏实机']
+    ],
+    links: [
+      { href: '#library/tarot', label: 'Unity 实机展示：黄金黎明' },
+      { href: '#library/economy', label: 'Unity 项目档案：世界根权限' }
+    ]
+  },
+  {
+    id: 'ai-code', code: 'SOP-05', tabLabel: '05 AI 编程与MCP', en: 'SPEC-DRIVEN AI CODING', tier: 'ai',
+    title: '规格驱动的多 Agent 编程与引擎协作流程',
+    summary: '写明数据结构、系统边界和禁改项，再按职责拆给不同 Agent 编写代码，配合引擎 MCP 与日志定位修复。',
+    flow: [
+      { step: 'S01', title: '系统规格与红线清单', role: 'human', note: '锁定状态字段、接口约束和禁止修改的文件，作为编码依据' },
+      { step: 'S02', title: '按模块与职责拆分任务', role: 'human', note: '将系统逻辑、引擎脚本、界面排版和动效拆开，各改各的文件' },
+      { fork: [
+        { step: 'S03A', title: 'Codex / Gemini / Claude Code 分块编码', role: 'ai', note: '每次改动限定在单个模块，生成结构清晰的 C# / GDScript / 前端代码' },
+        { step: 'S03B', title: 'Unity / Godot 文本场景与 MCP 联调', role: 'tool', note: '借助 .tscn / ScriptableObject 文本文件与引擎 MCP 读取日志、核查节点' }
+      ]},
+      { step: 'S04', title: '语法检查、编译校验与报错修复', role: 'auto', note: '根据编译器、静态检查与控制台报错逐条定位，修复后重新验证' },
+      { step: 'S05', title: 'Git 分支复核与实机确认后合并', role: 'gate', note: '改动留在功能分支，逐项核对 git diff 并本地实测后再合入主分支' }
+    ],
+    specs: [
+      ['INPUT // 输入条件', '系统设计文档（GDD）、状态字段表、不可改动项清单与目标引擎版本。'],
+      ['TOOLCHAIN // 常用工具', 'Codex · Gemini · Claude Code · Antigravity · Unity / Godot MCP · Git 分支管理。'],
+      ['ACCEPTANCE // 验收标准', '多 Agent 修改范围互不重叠；语法与编译无报错；不允许为凑合代码而私改核心规则。'],
+      ['DELIVERABLES // 最终产出', '结构清晰的工程源码、提交记录干净的功能分支与可追溯的改动清单。']
+    ],
+    stages: [
+      ['规格定义', '把策划需求写成明确的输入输出、状态流转和禁改范围', '多轮迭代后逻辑口径与原设计一致'],
+      ['分工协作', '调研、评审和编码按职责隔开，单个对话只处理明确范围内的文件', '并行推进验证与原型编写'],
+      ['分支把关', '改动在独立分支完成语法检查与本地实测，确认无误再合并上线', '已有资源包、运行引擎和稳定功能不受影响']
+    ],
+    links: [
+      { href: '#library/sigil', label: 'Godot 工程实践：符码' },
+      { href: '#mini', label: 'H5 快速原型合集（09 款）' }
+    ]
+  },
+  {
+    id: 'ai-qa', code: 'SOP-06', tabLabel: '06 Skill 与自动QA', en: 'CUSTOM SKILL & AUTO-QA', tier: 'ai',
+    title: '自定义 Skill 与自动化测试流程',
+    summary: '把高频的配表检查、隔离副本跑测和多端页面巡检整理成自定义 Skill，改完代码自动跑测试、核数据，最后由本人复核确认。',
+    flow: [
+      { step: 'S01', title: '梳理高频检查项与测试规则', role: 'human', note: '整理数值异常判定、配置求和校验、页面视口溢出等重复检查项' },
+      { step: 'S02', title: '编写自定义 Skill 与测试脚本', role: 'tool', note: '固定触发步骤、输入参数、运行环境和输出格式，跨项目直接复用' },
+      { fork: [
+        { step: 'S03A', title: '无头隔离副本批量跑测', role: 'auto', note: '自动运行 708 次塔防对照、多策略多随机种子测试与牌阵通关分模拟' },
+        { step: 'S03B', title: '多分辨率浏览器自动巡检', role: 'auto', note: '覆盖桌面与手机常见尺寸，自动测交互、查排版溢出和控制台报错' }
+      ]},
+      { step: 'S04', title: '汇总异常指标、日志与回归差异', role: 'auto', note: '输出像素位移、击杀分布与不同帧步长的对照结果，直接定位根因' },
+      { step: 'S05', title: '独立脚本复算与本人实机确认', role: 'gate', note: '核心数值另写脚本复算核对（误差 < 1e-7），体验类改动亲自实机过一遍' }
+    ],
+    specs: [
+      ['INPUT // 输入条件', '待测工程快照或配置表、固定随机种子、控制变量清单与验收阈值。'],
+      ['TOOLCHAIN // 常用工具', '自定义 Skill · Python 仿真与复算脚本 · 无头引擎跑测 · 浏览器自动化测试。'],
+      ['ACCEPTANCE // 验收标准', '30/60 帧双步长结果方向一致；配置全量求和无遗漏；桌面与手机端零报错、零横向溢出。'],
+      ['DELIVERABLES // 最终产出', '可复用 Skill 模板、隔离运行日志与 CSV 数据包、多视口实测检查记录。']
+    ],
+    stages: [
+      ['规则复用', '把高频的配表核对、引擎约定和测试步骤写成 Skill', '跨项目按同一套标准执行'],
+      ['自动跑测', '用无头跑局和自动化浏览器批量扫边界情况', '覆盖逐怪取整误差、移动端窄屏裁切等容易漏测的角落'],
+      ['人工复核', 'AI 负责批量执行和扫描，判断口径、核心公式复算和最终验收由本人把关', '交付的数值结论与实机体验均有据可查']
+    ],
+    links: [
+      { href: '#analysis/six-paths', label: '无头仿真实证：六道镇灵录 708 次运行' },
+      { href: '#library/tarot', label: '自动化标定：黄金黎明通关分基准' }
+    ]
+  }
+];
+
+const WF_ROLE_LABELS = {
+  human: ['人工主导', 'role-human'],
+  ai: ['AI 生成', 'role-ai'],
+  tool: ['工具 / 引擎', 'role-tool'],
+  auto: ['自动运行', 'role-auto'],
+  gate: ['验收卡点', 'role-gate']
+};
+
+const workflowDialog = el('workflowDialog');
+let activeWorkflowId = 'ai-art';
+
+function buildFlowNode(item) {
+  const box = document.createElement('div');
+  const [roleText, roleCls] = WF_ROLE_LABELS[item.role] || ['标准步骤', 'role-tool'];
+  box.className = 'wfNode ' + roleCls;
+  const head = document.createElement('div');
+  head.className = 'wfNodeTop';
+  const code = document.createElement('span');
+  code.className = 'wfStepCode';
+  code.textContent = item.step;
+  const badge = document.createElement('em');
+  badge.className = 'wfRoleBadge';
+  badge.textContent = roleText;
+  head.append(code, badge);
+  const title = document.createElement('strong');
+  title.textContent = item.title;
+  const note = document.createElement('p');
+  note.textContent = item.note;
+  box.append(head, title, note);
+  return box;
+}
+
+function renderWorkflowModal(wfId, withSfx = false) {
+  const wf = WORKFLOW_BLUEPRINTS.find(w => w.id === wfId) || WORKFLOW_BLUEPRINTS[0];
+  if (!wf || !workflowDialog) return;
+  activeWorkflowId = wf.id;
+  workflowDialog.dataset.tier = wf.tier;
+  textOf('wfModalCode', wf.code);
+  textOf('wfModalEn', wf.en);
+  textOf('wfModalTitle', wf.title);
+  textOf('wfModalSummary', wf.summary);
+
+  const tabsWrap = el('wfTabs');
+  if (tabsWrap && !tabsWrap.childElementCount) {
+    tabsWrap.replaceChildren(...WORKFLOW_BLUEPRINTS.map(item => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.dataset.wf = item.id;
+      b.className = item.tier === 'ai' ? 'wfTab isAi' : 'wfTab';
+      b.textContent = item.tabLabel;
+      b.onclick = () => {
+        if (activeWorkflowId === item.id) return;
+        renderWorkflowModal(item.id, true);
+      };
+      return b;
+    }));
+  }
+  all('#wfTabs button').forEach(b => {
+    const on = b.dataset.wf === wf.id;
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.tabIndex = on ? 0 : -1;
+  });
+
+  // Render visual flowchart (supports sequential steps + parallel fork/merge brackets)
+  const chart = el('wfFlowChart');
+  const totalSteps = wf.flow.reduce((acc, entry) => acc + (entry.fork ? entry.fork.length : 1), 0);
+  textOf('wfNodeCount', n2(totalSteps) + ' 个标准节点');
+  const frag = document.createDocumentFragment();
+  wf.flow.forEach((entry, idx) => {
+    if (idx > 0) {
+      const conn = document.createElement('div');
+      conn.className = 'wfArrow';
+      conn.setAttribute('aria-hidden', 'true');
+      conn.textContent = '↓';
+      frag.append(conn);
+    }
+    if (entry.fork) {
+      const forkWrap = document.createElement('div');
+      forkWrap.className = 'wfFork';
+      const topBracket = document.createElement('div');
+      topBracket.className = 'wfBracket top';
+      topBracket.setAttribute('aria-hidden', 'true');
+      const cols = document.createElement('div');
+      cols.className = 'wfForkCols';
+      entry.fork.forEach(branch => cols.append(buildFlowNode(branch)));
+      const botBracket = document.createElement('div');
+      botBracket.className = 'wfBracket bottom';
+      botBracket.setAttribute('aria-hidden', 'true');
+      forkWrap.append(topBracket, cols, botBracket);
+      frag.append(forkWrap);
+    } else {
+      frag.append(buildFlowNode(entry));
+    }
+  });
+  chart.replaceChildren(frag);
+
+  // Render 4-part standardized spec matrix
+  const specGrid = el('wfSpecGrid');
+  specGrid.replaceChildren(...wf.specs.map(([label, body]) => {
+    const card = document.createElement('div');
+    card.className = 'wfSpecCard';
+    const dt = document.createElement('span');
+    dt.textContent = label;
+    const dd = document.createElement('p');
+    dd.textContent = body;
+    card.append(dt, dd);
+    return card;
+  }));
+
+  // Render stage-by-stage engineering standards table
+  const tbody = el('wfStageRows');
+  tbody.replaceChildren(...wf.stages.map(row => {
+    const tr = document.createElement('tr');
+    row.forEach(cell => {
+      const td = document.createElement('td');
+      td.textContent = cell;
+      tr.append(td);
+    });
+    return tr;
+  }));
+
+  // Render portfolio proof links
+  const linksWrap = el('wfModalLinks');
+  linksWrap.replaceChildren(...(wf.links || []).map(l => {
+    const a = document.createElement('a');
+    a.href = l.href;
+    a.textContent = l.label + ' →';
+    return a;
+  }));
+
+  const bodyScroll = el('wfBody');
+  if (bodyScroll) bodyScroll.scrollTop = 0;
+  if (chart) chart.scrollTop = 0;
+  const specScroll = find('.wfSpecScroll');
+  if (specScroll) specScroll.scrollTop = 0;
+  if (withSfx) playSfx('switch');
+}
+
+function openWorkflowModal(wfId) {
+  if (!workflowDialog) return;
+  pausePreviewVideo();
+  renderWorkflowModal(wfId, false);
+  playSfx('confirm');
+  if (!workflowDialog.open) workflowDialog.showModal();
+  workflowDialog.scrollTop = 0;
+}
+
+all('[data-wf-open]').forEach(btn => {
+  btn.onclick = e => {
+    e.stopPropagation();
+    openWorkflowModal(btn.dataset.wfOpen);
+  };
+});
+all('#skills .skillCard[data-wf]').forEach(card => {
+  card.addEventListener('click', e => {
+    if (e.target.closest('button, a')) return;
+    openWorkflowModal(card.dataset.wf);
+  });
+});
+if (el('closeWorkflow')) el('closeWorkflow').onclick = () => { playSfx('close'); workflowDialog.close(); };
+bindBackdropClose(workflowDialog);
+bindTablistKeyboard('#wfTabs', 'button[role="tab"]', btn => renderWorkflowModal(btn.dataset.wf, true));
 
 // Large Web Build Guard (for mobile / touch visitors clicking 100MB+ keyboard-mouse games)
 const playGuard = el('playGuard');
