@@ -1731,8 +1731,6 @@ function syncSkillOverflow() {
   const atBottom = skillDescEl.scrollTop + skillDescEl.clientHeight >= skillDescEl.scrollHeight - 4;
   skillDescEl.classList.toggle('is-overflowing', overflowing);
   skillDescEl.classList.toggle('at-bottom', !overflowing || atBottom);
-  const hint = el('skillScrollHint');
-  if (hint) hint.textContent = overflowing && !atBottom ? '内容较长，可向下滑动阅读完整机制' : '点击上方节点切换机制拆解';
 }
 if (skillDescEl) skillDescEl.addEventListener('scroll', syncSkillOverflow, { passive: true });
 
@@ -1764,14 +1762,6 @@ function renderSkillDetail(dData, idx, dir = 0) {
   }
   requestAnimationFrame(syncSkillOverflow);
 }
-
-all('#skillDetail .skillPagerBtns button').forEach(b => {
-  b.onclick = () => {
-    const step = Number(b.dataset.step);
-    playSfx('switch');
-    renderSkillDetail(currentDossierData, activeSkillIdx + step, step);
-  };
-});
 
 function renderSkillInspector(dData, idx = 0) {
   currentDossierData = dData;
