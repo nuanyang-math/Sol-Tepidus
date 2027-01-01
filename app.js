@@ -976,19 +976,8 @@ function selectWork(card, animate = false, dir = 1) {
   const dData = gameDossiers[id];
   renderPreview(card);
 
-  // Tab 01 紧凑数值/系统亮点摘要
-  const hlBox = el('videoHighlight'), hlText = el('videoHighlightText');
-  const pts = designHighlights[id] || [];
-  if (hlBox && hlText) {
-    if (pts.length) {
-      hlText.textContent = pts[pts.length - 1];
-      hlBox.hidden = false;
-    } else {
-      hlBox.hidden = true;
-    }
-  }
-
   // Tab 02 核心循环、5 节点机制、开发职责与关联拆解
+  const pts = designHighlights[id] || [];
   const notesNode = el('designNotes');
   if (notesNode) {
     notesNode.replaceChildren(...pts.map(txt => {
@@ -1076,13 +1065,6 @@ function selectWork(card, animate = false, dir = 1) {
     screen.innerHTML = '实机画面' + iconOf('wide');
     screen.onclick = () => showPicture(card, 1, screen);
     actions.append(screen);
-  } else if (actions.children.length === 1) {
-    const copy = document.createElement('button');
-    copy.type = 'button';
-    copy.className = 'more';
-    copy.innerHTML = '复制链接' + iconOf('link');
-    copy.onclick = copyWork;
-    actions.append(copy);
   }
 }
 
@@ -1304,11 +1286,6 @@ all('[data-scope]').forEach(b => b.onclick = () => {
     navigate(b.dataset.scope === 'major' ? '#library' : '#mini');
   }
 });
-
-// Tab 01 快捷跳至 Tab 02
-if (el('jumpFeaturesBtn')) {
-  el('jumpFeaturesBtn').onclick = () => switchDossierTab('features', true);
-}
 
 // 全局键盘导航：尊重 [role="tablist"] 与输入控件，首页仅在对应区域可见时响应左右键
 document.addEventListener('keydown', e => {
@@ -2268,7 +2245,7 @@ function openContactModal() {
   pausePreviewVideo();
   if (contactDialog && !contactDialog.open) contactDialog.showModal();
 }
-['openContact', 'floorContact', 'endContact'].forEach(btnId => {
+['openContact', 'endContact'].forEach(btnId => {
   const b = el(btnId);
   if (b) b.onclick = openContactModal;
 });

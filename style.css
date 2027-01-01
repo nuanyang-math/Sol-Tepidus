@@ -1039,9 +1039,6 @@ html:not(.motionOn) .lane,.browsing .lane,.motionOff .lane{animation-play-state:
 }
 
 .floorLinks{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(10px,1.4vw,22px)}
-.contactJump{color:#f2f2f5}
-.contactJump span{background:#26262a;color:var(--electric)}
-.contactJump:hover span{background:var(--electric);color:#09090a}
 .endLinks button.jump{cursor:pointer}
 
 /* Capabilities & toolchain section (#skills) */
@@ -2248,25 +2245,6 @@ html.lobbyMode{scroll-snap-type:y proximity}
 .chapterChip:hover{background:var(--tone);color:#09090a;border-color:#09090a}
 .chapterChip:active{scale:.96}
 
-.videoHighlight{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:8px 11px;border-radius:8px;
-  background:#131317;border:1px solid #32323b;border-left:3px solid var(--tone);
-}
-.videoHighlight p{
-  margin:0;flex:1;min-width:0;
-  font:600 max(12px,11.8em)/1.42 Inter,"PingFang SC","Microsoft YaHei",sans-serif;
-  color:#dcdce4;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-}
-.videoHighlight button{
-  flex:none;padding:5px 10px;border-radius:6px;
-  background:#23232a;border:1px solid #444450;color:var(--tone);
-  font:800 max(11px,11em)/1.2 Inter,"PingFang SC","Microsoft YaHei",sans-serif;
-  white-space:nowrap;transition:background-color 140ms,color 140ms;
-}
-.videoHighlight button:hover{background:var(--tone);color:#09090a;border-color:#09090a}
-
 /* Tab 02 related reports strip & overflow cue (strictly keeping #skillDetail height fixed) */
 .relatedStrip{
   display:flex;flex-wrap:wrap;align-items:center;gap:6px;
@@ -2869,9 +2847,6 @@ html.motionOff .aiPipeline i{animation:none!important}
 /* ==========================================================================
    Standardized Workflow Blueprint Cards & Interactive Flowchart Modal (#workflowDialog)
    ========================================================================== */
-.skillBandHead .bandHint{
-  margin-left:auto;font-size:12px;font-weight:700;color:#9d9dac;
-}
 #skills .skillCard[data-wf]{cursor:pointer}
 .miniFlow{
   display:flex;align-items:center;flex-wrap:wrap;gap:4px;
@@ -3071,7 +3046,6 @@ html.motionOff .aiPipeline i{animation:none!important}
   .wfTabs{grid-template-columns:repeat(3,minmax(0,1fr))}
   .wfBody{grid-template-columns:1fr;max-height:none;overflow:visible}
   .wfSpecGrid{grid-template-columns:1fr}
-  .skillBandHead .bandHint{display:none}
 }
 @media(max-width:520px){
   .wfTabs{grid-template-columns:repeat(2,minmax(0,1fr))}
