@@ -2301,6 +2301,356 @@ if (el('copyEmailBtn')) {
   };
 }
 
+// 6 套标准化工程与 AI 生产工作流蓝图（#workflowDialog）
+const WORKFLOW_BLUEPRINTS = [
+  {
+    id: 'numerical', code: 'SOP-01', tabLabel: '01 数值建模', en: 'NUMERICAL MODELING PIPELINE', tier: 'core',
+    title: '数值建模与平衡验证标准管线',
+    summary: '以计算数学方法为底座，把战斗伤害、养成周期、经济守恒与抽卡期望从抽象直觉转化为可复算、可做敏感性与分位数校验的工程模型。',
+    flow: [
+      { step: 'S01', title: '设计问题与变量口径冻结', role: 'human', note: '锁定有效生命、时间分母、收益预算与控制变量，明确模型边界' },
+      { fork: [
+        { step: 'S02A', title: 'Excel 参数配表与公式审计', role: 'tool', note: '建立多主体资金账、单因素敏感性矩阵与公式错误检查表' },
+        { step: 'S02B', title: 'Python / MATLAB 数学建模', role: 'tool', note: '编写离散击杀、马尔可夫状态转移与联合日历排程脚本' }
+      ]},
+      { step: 'S03', title: '大样本蒙特卡洛与分位数扫描', role: 'auto', note: '运行 10,000 养成路径 / 60,000 次抽卡 / 牌阵得分分布，输出 P50 / P90 / P95' },
+      { step: 'S04', title: '独立公式复算与极端边界反例核查', role: 'gate', note: '强制交叉复算误差 < 1e-7，排查换弹阈值、暴击封顶与资源溢出漏洞' },
+      { step: 'S05', title: '基准参数冻结与实机体感回归', role: 'human', note: '回写游戏配表并在实机中核验高光反馈、压力曲线与容错边界' }
+    ],
+    specs: [
+      ['INPUT // 输入契约', '官方机制规则、基础技能倍率、资源掉落/投放表、版本边界与玩家投资情景定义。'],
+      ['TOOLCHAIN // 标准工具链', 'Excel 参数配表与公式审计 · MATLAB 数值分析 · Python（蒙特卡洛 / 动态规划 / 状态转移）。'],
+      ['QUALITY GATE // 质量门控', '多主体资金账全边界守恒（净变动 = 0）；独立代码复算与表格最大误差 < 1e-7；同时输出均值与 P90 尾部风险。'],
+      ['DELIVERABLES // 标准交付物', '结构化参数字典、可改输入复算的 Excel/CSV 工作簿、敏感性对比矩阵与平衡调整建议清单。']
+    ],
+    stages: [
+      ['口径定义', '区分墙钟时间、战斗停表与名义循环分母；分离确定性养成与概率长尾', '禁止跨配置/跨分母混排 DPS'],
+      ['分布仿真', '用动态规划/状态转移替代拍脑袋估算，记录非劣前沿与停时分布', '160 组穷举误差 0；无路径截断'],
+      ['敏感性校验', '固定其余变量执行单因素扰动，识别边际收益递减与突变阈值', '附带副作用与跨波次复测方案']
+    ],
+    links: [
+      { href: '#analysis/zzz-damage', label: '代表产出：绝区零 59 条公式推导' },
+      { href: '#analysis/genshin', label: '代表产出：原神 10,000 路径养成模拟' },
+      { href: '#analysis/gamejam', label: '代表产出：60,000 次抽卡状态转移' }
+    ]
+  },
+  {
+    id: 'teardown', code: 'SOP-02', tabLabel: '02 系统拆解', en: 'SYSTEM TEARDOWN PIPELINE', tier: 'core',
+    title: '系统拆解与可复算研究标准管线',
+    summary: '遵循“先状态字段、再事件顺序、后数值乘区与证据分级”的策划研究规范，确保每篇系统拆解都经得起同行与面试官逐行复算。',
+    flow: [
+      { step: 'S01', title: '公开公告、实机录像与社区归档采样', role: 'tool', note: '锁定版本快照与数据来源，逐帧核对动作时长与关卡停表' },
+      { step: 'S02', title: '状态字段与事件结算顺序字典', role: 'human', note: '先定义实体字段、来源 ID、去重与快照时机，消除联动叠加歧义' },
+      { step: 'S03', title: '乘区归类与因果回路 / 存量流量建模', role: 'tool', note: '区分加算/乘算区、瞬时结算与跨期延迟反馈，构建逐事件流水账' },
+      { step: 'S04', title: '四级证据分层与边界反例声明', role: 'gate', note: '逐条标注【已验证 / 合理推断 / 建模假设 / 待验证】，拒绝以局部冒充全服' },
+      { step: 'S05', title: '双端交付（Markdown + 复算表格）与实验设计', role: 'human', note: '输出可改输入的工作簿，落脚到可执行的对照验证方案与风险清单' }
+    ],
+    specs: [
+      ['INPUT // 输入契约', '版本更新公告、技能文案、实机录像帧数据、社区统计归档及明确缺失项清单。'],
+      ['TOOLCHAIN // 标准工具链', 'Markdown 结构化文档 · Excel / CSV 可复算工作簿 · Python 核对脚本。'],
+      ['QUALITY GATE // 质量门控', '缺项不填零、预估不冒充实发；所有算例写清配置前提与不可外推边界。'],
+      ['DELIVERABLES // 标准交付物', '10 篇站内可展开全文拆解报告 + 配套 Excel / CSV 表格 + 排轴事件流水账。']
+    ],
+    stages: [
+      ['数据采样', '记录来源链接、版本时间线与抽样偏差（如满星投稿选择偏差）', '显式声明未识别与待实测项'],
+      ['结构建模', '先建事件队列顺序（伤害→致死快照→状态→派生），再填入数值公式', '杜绝死亡后补状态、同阵重复触发等逻辑错'],
+      ['结论沉淀', '将玩家主观“难受”转译为可测指标（暴露秒、断循环率、核心余血）', '给出可落地的控制变量复测设计']
+    ],
+    links: [
+      { href: '#analysis/zzz-rotation', label: '代表产出：雅南柚 21 步排轴账' },
+      { href: '#analysis/cities-economy', label: '代表产出：天际线 13 笔资金守恒' },
+      { href: '#analysis/apex-map', label: '代表产出：Apex 路线暴露沙盘' }
+    ]
+  },
+  {
+    id: 'engine', code: 'SOP-03', tabLabel: '03 引擎原型', en: 'PROTOTYPE DELIVERY PIPELINE', tier: 'core',
+    title: '跨引擎原型架构与实机交付管线',
+    summary: '把纸面规则与数值配表快速落地为可操作、可观测的跨引擎实机原型，验证核心循环手感并完成浏览器端轻量交付。',
+    flow: [
+      { step: 'S01', title: '核心循环提炼与最小可行规则（MVR）', role: 'human', note: '收敛 5 步核心玩法循环，锚定最核心的数值取舍与策略张力' },
+      { step: 'S02', title: '引擎选型与数据—逻辑解耦架构', role: 'human', note: 'Godot（.tscn / .tres）、Unity（ScriptableObject）或 H5 纯前端状态机' },
+      { fork: [
+        { step: 'S03A', title: '核心战斗 / 经济 / 构筑系统编码', role: 'tool', note: '实现节点拓扑链路、牌阵连锁结算、跨国周滞后传导等核心规则' },
+        { step: 'S03B', title: '交互 HUD 与实时反馈打磨', role: 'tool', note: '将抽象数值波动转译为可视化态势、倾角、连爆与结算反馈' }
+      ]},
+      { step: 'S04', title: '实机试玩校准与极限状态压力测试', role: 'gate', note: '校验高倍率连携、长周期推演与极端操作下的数值稳定性与手感' },
+      { step: 'S05', title: 'WebGL / H5 打包优化与实机对照交付', role: 'human', note: '控制加载体量、适配桌面键鼠/移动端触屏并录制 5 分钟实机演示' }
+    ],
+    specs: [
+      ['INPUT // 输入契约', '核心玩法循环定义、数值配置表、关键机制约束与目标运行平台规范。'],
+      ['TOOLCHAIN // 标准工具链', 'Godot 4（GDScript / Web Export）· Unity（C# / WebGL）· 原生 HTML5 / Canvas / JS。'],
+      ['QUALITY GATE // 质量门控', '配置表与代码逻辑解耦、关键系统可复现对照测试、浏览器端稳定启动与零阻断报错。'],
+      ['DELIVERABLES // 标准交付物', '3 款中大型独立原型（含 5 分钟实机与档案）+ 9 款在线即开即玩 H5 原型。']
+    ],
+    stages: [
+      ['架构解耦', '将法术节点、塔防分支、国家政策等参数抽离为 JSON / Resource 数据表', '改数无需重写核心系统代码'],
+      ['系统验证', '内置预设牌局、自由工坊与同起点剧本对照，便于直接检验数值表现', '可稳定复现典型高光与对照曲线'],
+      ['跨端交付', '桌面端支持键鼠深度试玩，移动端对 100MB+ 大包体提供体量提示与实机预览', '兼顾展示效率与加载体验']
+    ],
+    links: [
+      { href: '#library/sigil', label: 'Godot 实机：符码（35 节点链路）' },
+      { href: '#library/tarot', label: 'Unity 实机：黄金黎明（牌阵连锁）' },
+      { href: '#library/economy', label: 'Unity 模拟：世界根权限（176 国）' }
+    ]
+  },
+  {
+    id: 'ai-art', code: 'SOP-04', tabLabel: '04 AI 美术与3D', en: 'AI ART & 3D ASSET PIPELINE', tier: 'ai',
+    title: 'AI 美术设计与 3D 角色资产生产管线',
+    summary: '打通“概念生图 → 人工审美定稿 → 规范三视图拆解 → AI 三维/白模起型 → Blender 精修绑定 → Unity 实时渲染入库”的完整 2D-to-3D 生产链路。',
+    flow: [
+      { step: 'S01', title: 'AI 美术设计 · 视觉企划与风格锚定', role: 'human', note: '明确角色人设、世界观美术风格、色彩比例与轮廓关键词' },
+      { fork: [
+        { step: 'S02A', title: '我的图像生成工作流', role: 'ai', note: '可控生图参数与风格参考迭代，快速探索造型方向' },
+        { step: 'S02B', title: 'Antigravity 协同生成', role: 'ai', note: '并行拓展概念变体、细节构思与多视角一致性参考' }
+      ]},
+      { step: 'S03', title: '多套原创角色原画探索', role: 'ai', note: '批量产出多套差异化原创角色立绘方案，覆盖不同剪影与气质' },
+      { step: 'S04', title: '选择最佳审美方案（定稿门控）', role: 'gate', note: '人工从辨识度、视觉层级与 3D 可落地性中锁定最终原画方案' },
+      { step: 'S05', title: '三视图 / 表情集 / 服装拆解', role: 'ai', note: '生成标准正侧背三视图、核心情绪表情集与多层服饰结构拆解图' },
+      { step: 'S06', title: 'AI 三维生成或基础模型（白模）', role: 'ai', note: '基于三视图进行 AI 3D 生成起型，或结合标准比例基础模型搭建雏形' },
+      { step: 'S07', title: 'Blender 精修（重拓扑 / UV / 雕刻）', role: 'tool', note: '清理 AI 生成杂面与破面，重构变形布线流、规范展 UV 与细节精修' },
+      { step: 'S08', title: '专用材质 / 骨骼 / 表情', role: 'tool', note: '制作 PBR 或风格化专用材质贴图、标准人形骨骼权重绑定与 BlendShape 表情' },
+      { step: 'S09', title: 'Unity 实时渲染', role: 'tool', note: '导入 Unity 校准着色器、打光、轮廓描边与实时管线渲染表现' },
+      { step: 'S10', title: '动作资产库 / 剧情 / 游戏', role: 'human', note: '接入通用动画资产库，直接复用于剧情演出、过场展示与游戏实机' }
+    ],
+    specs: [
+      ['INPUT // 输入契约', '角色设定企划、世界观 Art Bible 锚点、渲染风格规范（PBR / 风格化 NPR）与目标面数预算。'],
+      ['TOOLCHAIN // 标准工具链', '自主图像生成工作流 · Antigravity · AI 3D 生成 / 基础白模 · Blender（重拓扑/UV/材质/绑定）· Unity 实时渲染。'],
+      ['QUALITY GATE // 质量门控', '原画定稿门控（审美与结构合理）→ 三视图比例一致 → Blender 拓扑无非流形/穿模、权重变形自然 → Unity 实时帧率与渲染风格达标。'],
+      ['DELIVERABLES // 标准交付物', '原创角色原画与三视图设定集、规范拓扑与绑定的 3D 角色资产、Unity 实时渲染预制体（可复用至动作资产库 / 剧情 / 游戏）。']
+    ],
+    stages: [
+      ['概念与拆分', '并行生图产出多套原创方案，人工定稿后强制补齐三视图、表情集与服装拆解', '避免直接“单图转 3D”导致的背面失真与结构糊成一团'],
+      ['3D 精修与绑定', '用 AI 3D / 基础模型提速起型，在 Blender 内完成重拓扑、UV、专用材质、骨骼与表情形态键', '确保关节弯曲不塌陷、表情自然且贴图精度合规'],
+      ['引擎实时落地', '导入 Unity 校准实时渲染材质与灯光，统一骨骼标准接入动作资产库', '一套资产无缝复用于动作库、剧情演出与游戏实机']
+    ],
+    links: [
+      { href: '#library/tarot', label: 'Unity 实机展示：黄金黎明' },
+      { href: '#library/economy', label: 'Unity 项目档案：世界根权限' }
+    ]
+  },
+  {
+    id: 'ai-code', code: 'SOP-05', tabLabel: '05 AI 编程与MCP', en: 'SPEC-DRIVEN AGENT CODING', tier: 'ai',
+    title: 'Spec-Driven 多 Agent 编程与引擎桥接管线',
+    summary: '拒绝黑盒“玄学写代码”：先由人工确立单一真相源契约，再编排多专职 Agent 结合文本场景与引擎 MCP 完成切片编码与自修复。',
+    flow: [
+      { step: 'S01', title: '单一真相源契约（GDD / 状态字段 / 架构红线）', role: 'human', note: '先锁定数据契约、系统边界与禁止修改项，作为全部 Agent 的硬约束' },
+      { step: 'S02', title: '任务切片与专职 Agent 角色分工', role: 'human', note: '按架构设计、引擎编码、视觉 UX、动效精修拆出无冲突并行职责' },
+      { fork: [
+        { step: 'S03A', title: 'Codex / Gemini / Claude Code 切片实现', role: 'ai', note: '按单一小切片生成模块化 C# / GDScript / 前端代码，杜绝巨型失控文件' },
+        { step: 'S03B', title: 'Unity / Godot 文本场景与 MCP 桥接', role: 'tool', note: '利用 .tscn / ScriptableObject 文本化与 MCP 直连编辑器读日志、查节点' }
+      ]},
+      { step: 'S04', title: '编译校验、语法静态检查与报错自修复', role: 'auto', note: '自动回读编译器/控制台报错与静态检查结果，闭环定位并迭代补丁' },
+      { step: 'S05', title: 'Git 分支隔离审阅与人工验收合入', role: 'gate', note: '坚持功能分支开发、`git diff` 逐项复核与本地实机验收后再合并主干' }
+    ],
+    specs: [
+      ['INPUT // 输入契约', '结构化系统规格文档（PRD/GDD）、状态字段表、代码架构红线与目标引擎版本约定。'],
+      ['TOOLCHAIN // 标准工具链', 'Codex · Gemini · Claude Code · Antigravity Swarm · Unity / Godot MCP · Git 分支工作流。'],
+      ['QUALITY GATE // 质量门控', '多 Agent 编辑域零碰撞；静态语法与编译零报错；禁止 AI 擅自篡改核心设计契约来迁就错误代码。'],
+      ['DELIVERABLES // 标准交付物', '模块化可维护工程源码、清晰提交历史的 Git 功能分支、多视角评审与变更验收清单。']
+    ],
+    stages: [
+      ['契约先行', '将策划意图翻译为输入/输出数据结构、状态机转换与明确红线清单', '防止长对话后期出现架构腐化与逻辑漂移'],
+      ['并行编排', '读审、调研与编码按文件与职责严格隔离，避免单窗口上下文过载', '显著压缩从方案评估到原型落地周期'],
+      ['版本受控', '全部改动在独立功能分支完成静态检查与实测，确认无回归后再合并', '保护核心资源包、引擎与已有稳定功能']
+    ],
+    links: [
+      { href: '#library/sigil', label: 'Godot 工程实践：符码' },
+      { href: '#mini', label: 'H5 快速原型合集（09 款）' }
+    ]
+  },
+  {
+    id: 'ai-qa', code: 'SOP-06', tabLabel: '06 Skill 与自动QA', en: 'CUSTOM SKILL & AUTO-QA PIPELINE', tier: 'ai',
+    title: '自定义 Skill 编排与自动化验证闭环',
+    summary: '把重复的配表核对、隔离副本跑测与多端视觉验收沉淀为可复用自定义 Skill，将“生成代码”与“自动玩/自动验”连成可信闭环。',
+    flow: [
+      { step: 'S01', title: '高频验证任务与验收规则抽象', role: 'human', note: '沉淀数值异常判定、配置全量求和与 UI 视口边界等可自动化检查项' },
+      { step: 'S02', title: '封装标准化自定义 Skill 与脚本模板', role: 'tool', note: '固化触发规则、参数输入、隔离执行环境与结构化输出规范，跨项目复用' },
+      { fork: [
+        { step: 'S03A', title: '无头隔离副本大样本平衡仿真', role: 'auto', note: '自动跑通 708 次塔防受控运行、4 策略 × 3 种子对照与牌阵通关分模拟' },
+        { step: 'S03B', title: '多视口自动化浏览器视觉 QA', role: 'auto', note: '覆盖桌面/平板/手机多分辨率自动测交互、核查溢出裁切与控制台报错' }
+      ]},
+      { step: 'S04', title: '异常指标、日志与回归差异捕获', role: 'auto', note: '输出精确像素测量、击杀/通关分布与跨步长一致性报告，定位根因' },
+      { step: 'S05', title: '独立公式复算与人机边界签收', role: 'gate', note: '核心数值结果经独立脚本复算验真（误差 < 1e-7），最终由本人实机签收' }
+    ],
+    specs: [
+      ['INPUT // 输入契约', '待测工程快照/配置表、固定随机种子与控制变量清单、多端验收红线与预期指标区间。'],
+      ['TOOLCHAIN // 标准工具链', '自定义 Skill 工作流 · Python 仿真与复算脚本 · 无头引擎测试运行器 · 浏览器自动化视觉 QA。'],
+      ['QUALITY GATE // 质量门控', '30/60 帧双步长复核方向一致；配置全量求和校验 0 漏项；全视口零报错零横向溢出。'],
+      ['DELIVERABLES // 标准交付物', '可复用自定义 Skill 模板、隔离运行日志与 CSV 复现包、多视口量化 QA 验收报告。']
+    ],
+    stages: [
+      ['Skill 封装', '把反复执行的配表检查、引擎约定与测试步骤写成标准 Skill 而非临时口述', '实现多项目稳定复用与零遗漏执行'],
+      ['自动闭环', '通过无头跑局与多视口浏览器自动执行边界压测，替代低效手工盲点', '提早暴露如逐怪取整压力、移动端窄屏裁切等隐患'],
+      ['人机底线', '明确“AI 执行与扫描、人做判断与复算”的权责边界，不轻信黑盒结论', '保证交付给玩家的数值与体验 100% 真实可靠']
+    ],
+    links: [
+      { href: '#analysis/six-paths', label: '无头仿真实证：六道镇灵录 708 次运行' },
+      { href: '#library/tarot', label: '自动化标定：黄金黎明通关分基准' }
+    ]
+  }
+];
+
+const WF_ROLE_LABELS = {
+  human: ['人工主导', 'role-human'],
+  ai: ['AI 加速', 'role-ai'],
+  tool: ['工程 / DCC', 'role-tool'],
+  auto: ['自动化闭环', 'role-auto'],
+  gate: ['质量门控', 'role-gate']
+};
+
+const workflowDialog = el('workflowDialog');
+let activeWorkflowId = 'ai-art';
+
+function buildFlowNode(item) {
+  const box = document.createElement('div');
+  const [roleText, roleCls] = WF_ROLE_LABELS[item.role] || ['标准步骤', 'role-tool'];
+  box.className = 'wfNode ' + roleCls;
+  const head = document.createElement('div');
+  head.className = 'wfNodeTop';
+  const code = document.createElement('span');
+  code.className = 'wfStepCode';
+  code.textContent = item.step;
+  const badge = document.createElement('em');
+  badge.className = 'wfRoleBadge';
+  badge.textContent = roleText;
+  head.append(code, badge);
+  const title = document.createElement('strong');
+  title.textContent = item.title;
+  const note = document.createElement('p');
+  note.textContent = item.note;
+  box.append(head, title, note);
+  return box;
+}
+
+function renderWorkflowModal(wfId, withSfx = false) {
+  const wf = WORKFLOW_BLUEPRINTS.find(w => w.id === wfId) || WORKFLOW_BLUEPRINTS[0];
+  if (!wf || !workflowDialog) return;
+  activeWorkflowId = wf.id;
+  workflowDialog.dataset.tier = wf.tier;
+  textOf('wfModalCode', wf.code);
+  textOf('wfModalEn', wf.en);
+  textOf('wfModalTitle', wf.title);
+  textOf('wfModalSummary', wf.summary);
+
+  const tabsWrap = el('wfTabs');
+  if (tabsWrap && !tabsWrap.childElementCount) {
+    tabsWrap.replaceChildren(...WORKFLOW_BLUEPRINTS.map(item => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.dataset.wf = item.id;
+      b.className = item.tier === 'ai' ? 'wfTab isAi' : 'wfTab';
+      b.textContent = item.tabLabel;
+      b.onclick = () => {
+        if (activeWorkflowId === item.id) return;
+        renderWorkflowModal(item.id, true);
+      };
+      return b;
+    }));
+  }
+  all('#wfTabs button').forEach(b => {
+    const on = b.dataset.wf === wf.id;
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.tabIndex = on ? 0 : -1;
+  });
+
+  // Render visual flowchart (supports sequential steps + parallel fork/merge brackets)
+  const chart = el('wfFlowChart');
+  const totalSteps = wf.flow.reduce((acc, entry) => acc + (entry.fork ? entry.fork.length : 1), 0);
+  textOf('wfNodeCount', n2(totalSteps) + ' 个标准节点');
+  const frag = document.createDocumentFragment();
+  wf.flow.forEach((entry, idx) => {
+    if (idx > 0) {
+      const conn = document.createElement('div');
+      conn.className = 'wfArrow';
+      conn.setAttribute('aria-hidden', 'true');
+      conn.textContent = '↓';
+      frag.append(conn);
+    }
+    if (entry.fork) {
+      const forkWrap = document.createElement('div');
+      forkWrap.className = 'wfFork';
+      const topBracket = document.createElement('div');
+      topBracket.className = 'wfBracket top';
+      topBracket.setAttribute('aria-hidden', 'true');
+      const cols = document.createElement('div');
+      cols.className = 'wfForkCols';
+      entry.fork.forEach(branch => cols.append(buildFlowNode(branch)));
+      const botBracket = document.createElement('div');
+      botBracket.className = 'wfBracket bottom';
+      botBracket.setAttribute('aria-hidden', 'true');
+      forkWrap.append(topBracket, cols, botBracket);
+      frag.append(forkWrap);
+    } else {
+      frag.append(buildFlowNode(entry));
+    }
+  });
+  chart.replaceChildren(frag);
+
+  // Render 4-part standardized spec matrix
+  const specGrid = el('wfSpecGrid');
+  specGrid.replaceChildren(...wf.specs.map(([label, body]) => {
+    const card = document.createElement('div');
+    card.className = 'wfSpecCard';
+    const dt = document.createElement('span');
+    dt.textContent = label;
+    const dd = document.createElement('p');
+    dd.textContent = body;
+    card.append(dt, dd);
+    return card;
+  }));
+
+  // Render stage-by-stage engineering standards table
+  const tbody = el('wfStageRows');
+  tbody.replaceChildren(...wf.stages.map(row => {
+    const tr = document.createElement('tr');
+    row.forEach(cell => {
+      const td = document.createElement('td');
+      td.textContent = cell;
+      tr.append(td);
+    });
+    return tr;
+  }));
+
+  // Render portfolio proof links
+  const linksWrap = el('wfModalLinks');
+  linksWrap.replaceChildren(...(wf.links || []).map(l => {
+    const a = document.createElement('a');
+    a.href = l.href;
+    a.textContent = l.label + ' →';
+    return a;
+  }));
+
+  const bodyScroll = el('wfBody');
+  if (bodyScroll) bodyScroll.scrollTop = 0;
+  if (withSfx) playSfx('switch');
+}
+
+function openWorkflowModal(wfId) {
+  if (!workflowDialog) return;
+  pausePreviewVideo();
+  renderWorkflowModal(wfId, false);
+  playSfx('confirm');
+  if (!workflowDialog.open) workflowDialog.showModal();
+  workflowDialog.scrollTop = 0;
+}
+
+all('[data-wf-open]').forEach(btn => {
+  btn.onclick = e => {
+    e.stopPropagation();
+    openWorkflowModal(btn.dataset.wfOpen);
+  };
+});
+all('#skills .skillCard[data-wf]').forEach(card => {
+  card.addEventListener('click', e => {
+    if (e.target.closest('button, a')) return;
+    openWorkflowModal(card.dataset.wf);
+  });
+});
+if (el('closeWorkflow')) el('closeWorkflow').onclick = () => { playSfx('close'); workflowDialog.close(); };
+bindBackdropClose(workflowDialog);
+bindTablistKeyboard('#wfTabs', 'button[role="tab"]', btn => renderWorkflowModal(btn.dataset.wf, true));
+
 // Large Web Build Guard (for mobile / touch visitors clicking 100MB+ keyboard-mouse games)
 const playGuard = el('playGuard');
 let pendingPlayLink = null, pendingPlayId = '';

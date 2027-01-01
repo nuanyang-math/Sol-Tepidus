@@ -2882,3 +2882,182 @@ html.motionOff .aiPipeline i{animation:none!important}
   .aiPipeline{gap:4px;font-size:11px}
   .aiPipeline span{padding:3px 8px}
 }
+
+
+/* ==========================================================================
+   Standardized Workflow Blueprint Cards & Interactive Flowchart Modal (#workflowDialog)
+   ========================================================================== */
+.skillBandHead .bandHint{
+  margin-left:auto;font-size:12px;font-weight:700;color:#9d9dac;
+}
+#skills .skillCard[data-wf]{cursor:pointer}
+.miniFlow{
+  display:flex;align-items:center;flex-wrap:wrap;gap:4px;
+  padding:5px 8px;border-radius:7px;
+  background:#0e0e12;border:1px solid #2c2c35;
+  font:750 11px/1.2 Inter,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:#e4e4ee;
+}
+.miniFlow span{
+  padding:2px 6px;border-radius:4px;background:#1c1c23;border:1px solid #353540;
+}
+.miniFlow i{font-style:normal;color:var(--electric);font-weight:900}
+#skills .aiCard .miniFlow i{color:#19dacf}
+#skills .aiCard .miniFlow span{border-color:#19dacf38;background:#111c1d}
+
+.skillFoot{
+  margin-top:auto;padding-top:6px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  border-top:1px dashed #2f2f38;
+}
+.skillFoot .skillTags{margin-top:0;padding-top:0}
+.wfOpenBtn{
+  flex:none;display:inline-flex;align-items:center;gap:4px;
+  padding:4px 10px;border-radius:6px;
+  background:#1f1f27;border:1.5px solid #454552;color:var(--electric);
+  font:850 11.5px/1.2 var(--strong);white-space:nowrap;
+  transition:background-color 140ms,color 140ms,border-color 140ms,scale 110ms;
+}
+.wfOpenBtn:hover,#skills .skillCard:hover .wfOpenBtn{
+  background:var(--electric);color:#09090a;border-color:#09090a;
+}
+#skills .aiCard .wfOpenBtn{color:#19dacf;border-color:#19dacf66;background:#111e1f}
+#skills .aiCard .wfOpenBtn:hover,#skills .aiCard:hover .wfOpenBtn{
+  background:#19dacf;color:#09090a;border-color:#09090a;
+}
+.wfOpenBtn:active{scale:.96}
+
+/* Workflow Blueprint Modal (#workflowDialog) */
+.workflowDialog{max-width:min(95vw,1080px)}
+.workflowDialog[data-tier="ai"] .dialogCard{border-top-color:#19dacf}
+.workflowDialog[data-tier="ai"] .dialogTop .flag b{background:#19dacf}
+.workflowCard{gap:12px}
+
+.wfTabs{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;
+  background:#0f0f13;border:1.5px solid #2e2e37;border-radius:10px;padding:4px;
+}
+.wfTab{
+  padding:7px 6px;border-radius:7px;
+  font:850 12.5px/1.2 var(--strong);color:#b6b6c4;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+  transition:background-color 140ms,color 140ms;
+}
+.wfTab:hover{background:#23232b;color:#fff}
+.wfTab[aria-selected="true"]{background:var(--electric);color:#09090a}
+.wfTab.isAi[aria-selected="true"]{background:#19dacf;color:#09090a}
+
+.wfBody{
+  display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:18px;
+  max-height:min(58dvh,560px);overflow-y:auto;padding-right:4px;
+  scrollbar-width:thin;scrollbar-color:#4b4b52 transparent;
+  overscroll-behavior:contain;
+}
+.wfChartPane,.wfSpecPane{
+  display:flex;flex-direction:column;gap:10px;min-width:0;
+}
+.wfPaneHead{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding-bottom:6px;border-bottom:1px solid #30303a;
+  font:900 11.5px/1 var(--num);letter-spacing:.06em;color:#a8a8b6;
+}
+.wfPaneHead em{font-style:normal;color:var(--electric)}
+.workflowDialog[data-tier="ai"] .wfPaneHead em{color:#19dacf}
+
+/* Visual Pipeline Flowchart with Fork & Merge Brackets */
+.wfFlowChart{
+  display:flex;flex-direction:column;align-items:stretch;gap:0;
+  padding:12px;border-radius:10px;
+  background:radial-gradient(#ffffff0c 1px,transparent 1px) 0 0/12px 12px,#0d0d11;
+  border:1px solid #2e2e37;
+}
+.wfArrow{
+  text-align:center;line-height:1;padding:3px 0;
+  font:900 14px/1 var(--num);color:#7f7f90;user-select:none;
+}
+.wfNode{
+  background:#16161c;border:1.5px solid #3a3a46;border-left:3.5px solid #7e7e8f;
+  border-radius:8px;padding:8px 11px;display:flex;flex-direction:column;gap:3px;
+}
+.wfNode.role-human{border-left-color:var(--electric)}
+.wfNode.role-ai{border-left-color:#19dacf}
+.wfNode.role-tool{border-left-color:#8faeff}
+.wfNode.role-auto{border-left-color:#b69bff}
+.wfNode.role-gate{border-left-color:#ff7254;background:#1c1518;border-color:#5a3734}
+
+.wfNodeTop{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.wfStepCode{font:900 11px/1 var(--num);color:#9f9fae;letter-spacing:.05em}
+.wfRoleBadge{
+  font-style:normal;font-size:10.5px;font-weight:800;line-height:1.2;
+  padding:2px 7px;border-radius:999px;background:#23232c;color:#dcdce6;
+}
+.wfNode.role-human .wfRoleBadge{background:#ffe60022;color:var(--electric)}
+.wfNode.role-ai .wfRoleBadge{background:#19dacf22;color:#19dacf}
+.wfNode.role-tool .wfRoleBadge{background:#8faeff22;color:#a8c1ff}
+.wfNode.role-auto .wfRoleBadge{background:#b69bff22;color:#cbb8ff}
+.wfNode.role-gate .wfRoleBadge{background:#ff725426;color:#ff937b}
+
+.wfNode strong{
+  font:900 13.5px/1.28 var(--strong);color:#fff;
+}
+.wfNode p{
+  margin:0;font-size:11.8px;line-height:1.45;color:#bcbcc8;
+}
+
+/* Parallel Fork & Merge Brackets (matching user's vertical branching flowchart) */
+.wfFork{display:flex;flex-direction:column;align-items:stretch}
+.wfForkCols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wfBracket{
+  position:relative;height:14px;width:50%;margin:0 auto;
+}
+.wfBracket.top{
+  border-top:2px solid #6b6b7a;border-left:2px solid #6b6b7a;border-right:2px solid #6b6b7a;
+  border-radius:6px 6px 0 0;
+}
+.wfBracket.bottom{
+  border-bottom:2px solid #6b6b7a;border-left:2px solid #6b6b7a;border-right:2px solid #6b6b7a;
+  border-radius:0 0 6px 6px;
+}
+
+/* Right Column: 4-Part Standardized Spec Matrix + Stage Standards Table */
+.wfSpecGrid{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+}
+.wfSpecCard{
+  background:#121217;border:1px solid #30303b;border-top:2.5px solid var(--electric);
+  border-radius:8px;padding:9px 11px;display:flex;flex-direction:column;gap:4px;
+}
+.workflowDialog[data-tier="ai"] .wfSpecCard{border-top-color:#19dacf}
+.wfSpecCard span{
+  font:900 10.5px/1 var(--num);letter-spacing:.04em;color:var(--electric);
+}
+.workflowDialog[data-tier="ai"] .wfSpecCard span{color:#19dacf}
+.wfSpecCard p{margin:0;font-size:12.2px;line-height:1.52;color:#d6d6e0}
+
+.wfTableWrap{
+  overflow-x:auto;border:1px solid #30303a;border-radius:8px;background:#101014;
+}
+.wfStageTable{width:100%;border-collapse:collapse;font-size:12px;line-height:1.5}
+.wfStageTable th,.wfStageTable td{padding:8px 9px;border-top:1px solid #282832;text-align:left;vertical-align:top}
+.wfStageTable th{background:#18181f;color:#e8e8f0;font-weight:800;border-top:0;white-space:nowrap}
+.wfStageTable td:first-child{font-weight:800;color:var(--electric);white-space:nowrap}
+.workflowDialog[data-tier="ai"] .wfStageTable td:first-child{color:#19dacf}
+.wfStageTable td{color:#ccccd8}
+
+@media(min-width:961px) and (max-height:820px){
+  .miniFlow{padding:3px 6px;font-size:10.5px;gap:3px}
+  .miniFlow span{padding:1px 5px}
+  .skillFoot{padding-top:4px}
+  .wfOpenBtn{padding:3px 8px;font-size:11px}
+}
+@media(max-width:860px){
+  .wfTabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wfBody{grid-template-columns:1fr;max-height:none;overflow:visible}
+  .wfSpecGrid{grid-template-columns:1fr}
+  .skillBandHead .bandHint{display:none}
+}
+@media(max-width:520px){
+  .wfTabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wfForkCols{grid-template-columns:1fr;gap:6px}
+  .wfBracket{display:none}
+}
