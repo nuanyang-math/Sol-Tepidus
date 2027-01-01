@@ -531,13 +531,16 @@ const buildSizes = { sigil: '149 MB', tarot: '103 MB' };
 // 游戏档案。B 站视频只保留公开 BV 号，实机章节跳转直接控制本地 <video>。
 const gameDossiers = {
   sigil: {
-    videoSrc: 'sigil-preview.mp4',
+    videoSrc: 'sigil-preview.mp4?v=rift98',
+    videoPoster: 'sigil-rift98.jpg',
+    videoDuration: '01:04',
+    videoLabel: '64 秒实机宣传片',
     bilibiliBvid: 'BV17Z24z3ECu',
-    videoNote: '35 节点构筑与实战',
+    videoNote: '断层天瀑 · 98 节点',
     videoChapters: [
-      [12, '00:12 自由工坊'],
-      [187, '03:07 35 节点试射'],
-      [219, '03:39 六场首领战']
+      [6, '00:06 节点构筑'],
+      [22.5, '00:22 六区首领'],
+      [48, '00:48 断层天瀑']
     ],
     relatedReports: [
       ['zzz-damage', '伤害乘区推导'],
@@ -545,16 +548,16 @@ const gameDossiers = {
     ],
     coreLoop: ['探索六片地底区域', '收集法术节点', '串联构筑链路', '权衡法力释放', '击败 Boss 解锁上限'],
     features: [
-      ['法术节点拓扑构筑', '核心机制', '将收集到的基础法术与修饰节点自由串联成链路；同一组节点交换拓扑顺序会直接改变弹道形态与触发时序。代表构筑「星潮·万剑归环」包含 35 个节点与 34 条连线，随目标数量变化动态派生 3 至 7 支雷箭。'],
-      ['伤害与法力数值体系', '数值体系', '独立搭建法术伤害倍率、单次蓝耗与续航回复模型。高倍率长链路对应更高蓝耗（如 35 节点满链单次耗魔 172）与前摇代价，需要在高频清杂、单点爆发和持续续航之间做取舍。'],
+      ['法术节点拓扑构筑', '核心机制', '将收集到的基础法术与修饰节点自由串联成链路；同一组节点交换拓扑顺序会直接改变弹道形态与触发时序。宣传片中的「断层天瀑」用 98 个节点和 121 条连线，把掘进、流星和反向喷发接在一次施法里。'],
+      ['伤害与法力数值体系', '数值体系', '独立搭建法术伤害倍率、单次蓝耗与续航回复模型。高倍率长链路对应更高蓝耗（如「星潮·万剑归环」单次耗魔 172）与前摇代价，需要在高频清杂、单点爆发和持续续航之间做取舍。'],
       ['六片地下区域推进', '关卡结构', '全作规划六片机制各异的地下区域，随着探索深入逐步引入地形阻隔、敌人组合与高阶修饰节点，驱动玩家根据战况持续迭代法术链路而非一套打通。'],
       ['首领战与构筑检验', '战斗节奏', '六场区域 Boss 战承担阶段性构筑检验：面对高速移动目标与弹幕压迫时，飞剑转向效率、火阵落点与蓝量容错会直接暴露构筑的真实实战 DPS。'],
-      ['Godot Web 独立交付', '工程落地', '本人主导全部法术规则、节点编辑器交互与数值框架，AI 协同完成 Godot 工程与 Web 打包适配，支持浏览器直接键鼠试玩与 5 分钟实机对照。']
+      ['Godot Web 独立交付', '工程落地', '本人主导全部法术规则、节点编辑器交互与数值框架，AI 协同完成 Godot 工程与 Web 打包适配，支持浏览器键鼠试玩，另附 64 秒实机宣传片。']
     ],
     tips: [
-      ['00:12 · 自由工坊', '构筑', '从霜华阵开始，先让八枚冰剑绕身，再接入追踪节点。试着交换两段轨迹的顺序。'],
-      ['03:07 · 完整试射', '消耗', '「星潮·万剑归环」由 35 个节点、34 条连线组成，每次消耗 172 魔力。改变靶子数量，观察雷箭如何从 3 支增加到 7 支。'],
-      ['03:39 · 首领战', '观察', '六段战斗分别录制，使用同一套法术。留意面对移动目标时，飞剑转向和火阵落点如何影响命中。']
+      ['00:06 · 自由工坊', '构筑', '从施法入口沿连线看下去，跟踪一发弹丸怎样分成三路。00:38 可以看到「断层天瀑」完整的 98 个节点和 121 条连线。'],
+      ['00:22 · 六区首领', '观察', '观察首领出手前的站位和弹道。换到狭窄的地形时，留意岩壁被打穿后，哪些位置还能用来躲避攻击。'],
+      ['00:48 · 断层天瀑', '试射', '三枚开山弹挖出通道，六轮流星跟进，最后十二枚火弹从裂口向上喷发。片中只施法一次，消耗 225 法力，实际消耗随法杖变化。']
     ]
   },
   tarot: {
@@ -849,21 +852,23 @@ function renderPreview(card) {
   if (!visible) return;
   slot.dataset.game = id;
   const title = titleOf(card);
+  const previewLabel = data.videoLabel || '五分钟实机演示';
   const bvid = (data.bilibiliBvid || '').trim();
   const hasBili = /^BV[0-9a-zA-Z]{10}$/.test(bvid);
   if (hasBili) {
     external.href = 'https://www.bilibili.com/video/' + bvid + '/';
-    external.setAttribute('aria-label', '在 B 站观看' + title + '五分钟实机演示');
+    external.setAttribute('aria-label', '在 B 站观看' + title + previewLabel);
     textOf('videoCaption', data.videoNote);
+    textOf('videoDuration', data.videoDuration || '05:00');
     external.hidden = false;
   }
   if (data.videoSrc) {
     const vid = document.createElement('video');
-    vid.setAttribute('aria-label', title + ' · 五分钟实机演示');
+    vid.setAttribute('aria-label', title + ' · ' + previewLabel);
     vid.controls = true;
     vid.playsInline = true;
     vid.preload = 'metadata';
-    vid.poster = imageOf(card);
+    vid.poster = data.videoPoster || imageOf(card);
     // 只在创建播放器时设置。部分移动浏览器只允许硬件调音，避免突然大声播放。
     vid.volume = PORTFOLIO_CONFIG.previewVolume;
     if (vid.volume > PORTFOLIO_CONFIG.previewVolume + 0.001) vid.muted = true;
@@ -2341,13 +2346,13 @@ const WORKFLOW_BLUEPRINTS = [
         { step: 'S03B', title: '制作界面与数值反馈表现', role: 'tool', note: '把数值变化映到地图态势、天平倾角、粒子和结算提示上' }
       ]},
       { step: 'S04', title: '实机试玩与极限情况排查', role: 'gate', note: '测试高倍率连携、长周期推演和极端操作，排查卡死与数值溢出' },
-      { step: 'S05', title: '网页端打包与实机录屏交付', role: 'human', note: '压缩包体、适配键鼠与触屏操作，录制 5 分钟实机视频对照' }
+      { step: 'S05', title: '网页端打包与实机录屏交付', role: 'human', note: '压缩包体、适配键鼠与触屏操作，录制实机视频并剪辑宣传片' }
     ],
     specs: [
       ['INPUT // 输入条件', '核心玩法循环、数值配表、关键规则边界与目标运行平台要求。'],
       ['TOOLCHAIN // 常用工具', 'Godot 4（GDScript / Web 导出）· Unity（C# / WebGL）· 原生 HTML5 / Canvas / JS。'],
       ['ACCEPTANCE // 验收标准', '数据表与逻辑解耦、关键局面可复现对照、网页端能稳定启动且控制台无报错。'],
-      ['DELIVERABLES // 最终产出', '3 款中大型独立原型（附 5 分钟实机与档案）以及 9 款在线可玩 H5 小游戏。']
+      ['DELIVERABLES // 最终产出', '3 款中大型独立原型（附实机视频与档案）以及 9 款在线可玩 H5 小游戏。']
     ],
     stages: [
       ['数据解耦', '把法术节点、塔防分支、国家政策等参数放到 JSON 或 Resource 文件中', '改数值不用改动核心逻辑代码'],
@@ -2355,7 +2360,7 @@ const WORKFLOW_BLUEPRINTS = [
       ['跨端适配', '电脑端支持键鼠试玩，手机端对 100MB 以上大包体弹窗提示并保留实机预览', '兼顾打开速度和完整展示']
     ],
     links: [
-      { href: '#library/sigil', label: 'Godot 实机：符码（35 节点链路）' },
+      { href: '#library/sigil', label: 'Godot 实机：符码（98 节点链路）' },
       { href: '#library/tarot', label: 'Unity 实机：黄金黎明（牌阵连锁）' },
       { href: '#library/economy', label: 'Unity 模拟：世界根权限（176 国）' }
     ]

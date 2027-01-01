@@ -7,7 +7,7 @@
 ## 面试官 3 分钟速览
 
 - **联系与简历**：公开邮箱 `3440820590@qq.com` · [查看 PDF 简历](resume.pdf) · [TapTap 开发者](https://www.taptap.cn/developer/531353) · [小红书](https://www.xiaohongshu.com/user/profile/5d123eb50000000016019fd2)
-- **优先查看**：[10 篇数值与系统拆解（附 Excel/CSV 复算模型）](https://nuanyang-math.github.io/Sol-Tepidus/#analysis) · [3 款中大型独立原型与五分钟实机](https://nuanyang-math.github.io/Sol-Tepidus/#library)
+- **优先查看**：[10 篇数值与系统拆解（附 Excel/CSV 复算模型）](https://nuanyang-math.github.io/Sol-Tepidus/#analysis) · [3 款中大型独立原型与实机视频](https://nuanyang-math.github.io/Sol-Tepidus/#library)
 - **分工边界**：本人主导规则架构、数值结构、公式推导与参数校验；AI 用于加速引擎工程落地与大样本测试脚本。
 
 ## 数值与系统拆解（10 篇）
@@ -29,9 +29,9 @@
 
 《符码》和《黄金黎明》支持网页试玩与实机画面预览，《世界根权限》仍在开发中。首次打开《符码》约需下载 149 MB，《黄金黎明》约需 103 MB，建议使用桌面端键盘与鼠标体验（移动端点击试玩会自动弹出体量提示并引导先看实机画面）。
 
-### 五分钟游戏实机
+### 游戏实机与宣传片
 
-- [符码](https://www.bilibili.com/video/BV17Z24z3ECu/) 展示「星潮·万剑归环」的 35 个节点、34 条连线和工坊试射。03:39 起为六场分别录制的首领战选段。
+- [符码](https://www.bilibili.com/video/BV17Z24z3ECu/) 64 秒实机宣传片。00:06 开始连接节点，00:22 进入六区首领战，00:48 一次施放「断层天瀑」，展示岩层被连续击穿的过程。
 - [黄金黎明](https://www.bilibili.com/video/BV1qf24z6EbF/) 前一分钟结合游戏素材制作的宣传镜头与实机结算，随后展示预设牌局、商店和双人对决。
 - [世界根权限](https://www.bilibili.com/video/BV1Zf24z6EpL/) 以两组同起点模拟对比航道干预，随后展示危机决策、能力树和双边整合。网络与曲线根据游戏数据制作，各剧本分别录制。
 
@@ -46,7 +46,7 @@
 
 | 游戏 | 独立开发职责与核心设计 | 其他入口 |
 |:--|:--|:--|
-| [符码](https://nuanyang-math.github.io/Sol-Tepidus/?play=sigil) | Godot · 搭建完整法术节点构筑与伤害/法力数值体系（代表链路 35 节点、34 连线、172 魔力） | [TapTap 预约](https://www.taptap.cn/app/1235483) |
+| [符码](https://nuanyang-math.github.io/Sol-Tepidus/?play=sigil) | Godot · 搭建完整法术节点构筑与伤害/法力数值体系（「断层天瀑」98 节点、121 连线，片中消耗 225 法力） | [TapTap 预约](https://www.taptap.cn/app/1235483) |
 | [黄金黎明](https://nuanyang-math.github.io/Sol-Tepidus/?play=tarot) | Unity · 设计全量卡牌数值与牌阵连锁，并通过自动化分布模拟标定通关分数 | [游戏档案](https://nuanyang-math.github.io/Sol-Tepidus/#library/tarot) |
 | [世界根权限](https://nuanyang-math.github.io/Sol-Tepidus/#library/economy) | Unity · 176 个国家节点、995 条连接、14 部门 72 项政策，按周滞后传导贸易与能源价格 | 开发中 |
 
@@ -75,7 +75,7 @@
 
 - 联系信息与公开简历由 `app.js` 的 `PORTFOLIO_CONFIG` 指定。
 - `NUMERICAL_REPORTS` 管理文章及 `docs/` 下的 Markdown、Excel/CSV 链接，支持 `#analysis/<id>` 深链分享与站内展开全文。仅 `published` 条目会出现在页面上。
-- `designHighlights` 与 `gameDossiers` 管理各项目说明。五分钟实机优先使用 `videoSrc` 指向的 720p 网页版，`bilibiliBvid` 保留 B 站原片入口。仅在实机预览页加载播放器。`PORTFOLIO_CONFIG.previewVolume` 控制初始音量，默认为 10%，可手动调节。只支持硬件调音的设备默认静音。
+- `designHighlights` 与 `gameDossiers` 管理各项目说明。实机视频优先使用 `videoSrc` 指向的网页版，`bilibiliBvid` 保留 B 站原片入口。仅在实机预览页加载播放器。`PORTFOLIO_CONFIG.previewVolume` 控制初始音量，默认为 10%，可手动调节。只支持硬件调音的设备默认静音。
 - 图片、字体、游戏数据包和 [素材署名](credits.txt) 与前端代码分开维护。更新前端不需要重新上传游戏包。
 
 发布前运行 `node --check app.js`、`git diff --check` 和 `git diff --stat`，确认变更范围后从功能分支发起 PR。
