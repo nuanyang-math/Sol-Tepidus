@@ -24,8 +24,8 @@
  <link rel="icon" href="sun.svg" type="image/svg+xml">
  <link rel="preload" href="brand.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" href="type.woff2?v=studio" as="font" type="font/woff2" crossorigin>
- <link rel="stylesheet" href="style.css?v=upgrade-6">
- <script defer src="app.js?v=upgrade-6"></script>
+ <link rel="stylesheet" href="style.css?v=upgrade-7">
+ <script defer src="app.js?v=upgrade-7"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -807,12 +807,14 @@
    </section>
    <section class="wfSpecPane" aria-label="标准化工程规范">
     <div class="wfPaneHead"><span>ENGINEERING SPEC // 输入 · 门控 · 交付规范</span></div>
-    <div id="wfSpecGrid" class="wfSpecGrid"></div>
-    <div class="wfTableWrap">
-     <table class="wfStageTable" aria-label="分阶段质量门控与验收标准">
-      <thead><tr><th>阶段</th><th>核心工程要求</th><th>质量门控 / 验收口径</th></tr></thead>
-      <tbody id="wfStageRows"></tbody>
-     </table>
+    <div class="wfSpecScroll">
+     <div id="wfSpecGrid" class="wfSpecGrid"></div>
+     <div class="wfTableWrap">
+      <table class="wfStageTable" aria-label="分阶段质量门控与验收标准">
+       <thead><tr><th>阶段</th><th>核心工程要求</th><th>质量门控 / 验收口径</th></tr></thead>
+       <tbody id="wfStageRows"></tbody>
+      </table>
+     </div>
     </div>
    </section>
   </div>

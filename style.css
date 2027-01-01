@@ -2799,7 +2799,7 @@ html.motionOff #soundButton .vuMeter .vu3{transform:scaleY(.7)}
   padding:4px 9px;color:#09090a;background:var(--electric);
   clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);
 }
-.skillBandHead.aiBand .bandTag{background:#19dacf}
+.skillBandHead.aiBand .bandTag{background:#f2f2f6;color:#09090a}
 .skillBandHead > b{
   font:900 clamp(13px,1vw,16px)/1.2 var(--strong);color:#f2f2f6;letter-spacing:.01em;
 }
@@ -2814,9 +2814,9 @@ html.motionOff #soundButton .vuMeter .vu3{transform:scaleY(.7)}
 }
 .aiPipeline em{
   font-style:normal;font-size:10.5px;font-weight:900;
-  padding:1px 6px;border-radius:999px;background:#19dacf22;color:#19dacf;
+  padding:1px 6px;border-radius:999px;background:#ffe6001f;color:var(--electric);
 }
-.aiPipeline i{font-style:normal;color:#19dacf;font-weight:900}
+.aiPipeline i{font-style:normal;color:var(--electric);font-weight:900}
 
 #skills .skillCard{
   padding:clamp(12px,1.35dvh,18px) clamp(14px,1.3vw,20px);
@@ -2840,10 +2840,10 @@ html.motionOff #soundButton .vuMeter .vu3{transform:scaleY(.7)}
 }
 .skillPoints strong{color:#f2f2f7;font-weight:800}
 
-#skills .aiCard{border-left-color:#19dacf}
-#skills .aiCard .tasteMeta b{color:#19dacf}
-#skills .aiCard .skillPoints li::before{background:#19dacf}
-#skills .aiCard .skillTags span{border-color:#19dacf44;color:#d8f8f5;background:#132021}
+#skills .aiCard{border-left-color:#e4e4ec}
+#skills .aiCard .tasteMeta b{color:#f4f4f8}
+#skills .aiCard .skillPoints li::before{background:#d4d4de}
+#skills .aiCard .skillTags span{border-color:#444450;color:#e6e6ee;background:#202026}
 #skills .skillTags{gap:5px;padding-top:4px}
 #skills .skillTags span{font-size:11px;padding:2px 8px}
 
@@ -2902,8 +2902,8 @@ html.motionOff .aiPipeline i{animation:none!important}
   padding:2px 6px;border-radius:4px;background:#1c1c23;border:1px solid #353540;
 }
 .miniFlow i{font-style:normal;color:var(--electric);font-weight:900}
-#skills .aiCard .miniFlow i{color:#19dacf}
-#skills .aiCard .miniFlow span{border-color:#19dacf38;background:#111c1d}
+#skills .aiCard .miniFlow i{color:var(--electric)}
+#skills .aiCard .miniFlow span{border-color:#3a3a45;background:#191920}
 
 .skillFoot{
   margin-top:auto;padding-top:6px;
@@ -2921,128 +2921,163 @@ html.motionOff .aiPipeline i{animation:none!important}
 .wfOpenBtn:hover,#skills .skillCard:hover .wfOpenBtn{
   background:var(--electric);color:#09090a;border-color:#09090a;
 }
-#skills .aiCard .wfOpenBtn{color:#19dacf;border-color:#19dacf66;background:#111e1f}
+#skills .aiCard .wfOpenBtn{color:#f2f2f6;border-color:#525260;background:#1c1c23}
 #skills .aiCard .wfOpenBtn:hover,#skills .aiCard:hover .wfOpenBtn{
-  background:#19dacf;color:#09090a;border-color:#09090a;
+  background:var(--electric);color:#09090a;border-color:#09090a;
 }
 .wfOpenBtn:active{scale:.96}
 
-/* Workflow Blueprint Modal (#workflowDialog) */
-.workflowDialog{max-width:min(95vw,1080px)}
-.workflowDialog[data-tier="ai"] .dialogCard{border-top-color:#19dacf}
-.workflowDialog[data-tier="ai"] .dialogTop .flag b{background:#19dacf}
-.workflowCard{gap:12px}
+/* Workflow Blueprint Modal (#workflowDialog): locked outer frame + restrained ZZZ palette */
+.workflowDialog{max-width:min(95vw,1080px);width:min(95vw,1080px)}
+.workflowDialog .dialogCard{
+  border-top:4px solid var(--electric);
+  gap:12px;
+}
+.workflowDialog .dialogTop .flag b{background:var(--electric);color:#09090a}
+.workflowDialog[data-tier="ai"] .dialogTop .flag b{background:#f2f2f6;color:#09090a}
 
 .wfTabs{
+  flex:none;
   display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;
   background:#0f0f13;border:1.5px solid #2e2e37;border-radius:10px;padding:4px;
 }
 .wfTab{
   padding:7px 6px;border-radius:7px;
-  font:850 12.5px/1.2 var(--strong);color:#b6b6c4;white-space:nowrap;
+  font:850 12.5px/1.2 var(--strong);color:#aeb0bc;white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis;
   transition:background-color 140ms,color 140ms;
 }
 .wfTab:hover{background:#23232b;color:#fff}
-.wfTab[aria-selected="true"]{background:var(--electric);color:#09090a}
-.wfTab.isAi[aria-selected="true"]{background:#19dacf;color:#09090a}
+.wfTab[aria-selected="true"],
+.wfTab.isAi[aria-selected="true"]{background:var(--electric);color:#09090a}
 
-.wfBody{
-  display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:18px;
-  max-height:min(58dvh,560px);overflow-y:auto;padding-right:4px;
-  scrollbar-width:thin;scrollbar-color:#4b4b52 transparent;
-  overscroll-behavior:contain;
+/* Lock header, summary, body, and footer heights on desktop so all 6 tabs share exact identical frame */
+@media(min-width:861px){
+  .workflowDialog{overflow:hidden}
+  .workflowCard{
+    height:min(86dvh,780px);
+    overflow:hidden;
+  }
+  #wfModalTitle{
+    flex:none;line-height:1.2;min-height:1.2em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  #wfModalSummary{
+    flex:none;height:3.25em;line-height:1.62;overflow:hidden;
+  }
+  .wfBody{
+    flex:1;min-height:0;overflow:hidden;
+    display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:18px;
+  }
+  .wfChartPane,.wfSpecPane{
+    height:100%;min-height:0;overflow:hidden;
+    display:flex;flex-direction:column;gap:10px;min-width:0;
+  }
+  .wfFlowChart{
+    flex:1;min-height:0;overflow-y:auto;
+    scrollbar-width:thin;scrollbar-color:#4b4b52 transparent;
+    overscroll-behavior:contain;
+  }
+  .wfSpecScroll{
+    flex:1;min-height:0;overflow-y:auto;padding-right:2px;
+    display:flex;flex-direction:column;gap:10px;
+    scrollbar-width:thin;scrollbar-color:#4b4b52 transparent;
+    overscroll-behavior:contain;
+  }
+  #wfModalLinks{flex:none;min-height:36px}
 }
-.wfChartPane,.wfSpecPane{
-  display:flex;flex-direction:column;gap:10px;min-width:0;
+@media(max-width:860px){
+  .wfBody{display:grid;grid-template-columns:1fr;gap:16px}
+  .wfChartPane,.wfSpecPane,.wfSpecScroll{display:flex;flex-direction:column;gap:10px;min-width:0}
 }
+
 .wfPaneHead{
+  flex:none;
   display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding-bottom:6px;border-bottom:1px solid #30303a;
   font:900 11.5px/1 var(--num);letter-spacing:.06em;color:#a8a8b6;
 }
 .wfPaneHead em{font-style:normal;color:var(--electric)}
-.workflowDialog[data-tier="ai"] .wfPaneHead em{color:#19dacf}
 
-/* Visual Pipeline Flowchart with Fork & Merge Brackets */
+/* Restrained ZZZ Flowchart: Black / Charcoal / Crisp White / Electric Yellow only */
 .wfFlowChart{
   display:flex;flex-direction:column;align-items:stretch;gap:0;
   padding:12px;border-radius:10px;
-  background:radial-gradient(#ffffff0c 1px,transparent 1px) 0 0/12px 12px,#0d0d11;
+  background:radial-gradient(#ffffff0b 1px,transparent 1px) 0 0/12px 12px,#0d0d11;
   border:1px solid #2e2e37;
 }
 .wfArrow{
   text-align:center;line-height:1;padding:3px 0;
-  font:900 14px/1 var(--num);color:#7f7f90;user-select:none;
+  font:900 14px/1 var(--num);color:#707080;user-select:none;
 }
 .wfNode{
-  background:#16161c;border:1.5px solid #3a3a46;border-left:3.5px solid #7e7e8f;
+  background:#15151a;border:1.5px solid #34343f;border-left:3.5px solid #5e5e6c;
   border-radius:8px;padding:8px 11px;display:flex;flex-direction:column;gap:3px;
 }
 .wfNode.role-human{border-left-color:var(--electric)}
-.wfNode.role-ai{border-left-color:#19dacf}
-.wfNode.role-tool{border-left-color:#8faeff}
-.wfNode.role-auto{border-left-color:#b69bff}
-.wfNode.role-gate{border-left-color:#ff7254;background:#1c1518;border-color:#5a3734}
+.wfNode.role-gate{border-left-color:var(--electric);border-color:#595328;background:#191813}
+.wfNode.role-ai{border-left-color:#e6e6ef}
+.wfNode.role-tool{border-left-color:#7c7c8c}
+.wfNode.role-auto{border-left-color:#a2a2b2}
 
 .wfNodeTop{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.wfStepCode{font:900 11px/1 var(--num);color:#9f9fae;letter-spacing:.05em}
+.wfStepCode{font:900 11px/1 var(--num);color:#9a9aa8;letter-spacing:.05em}
 .wfRoleBadge{
   font-style:normal;font-size:10.5px;font-weight:800;line-height:1.2;
-  padding:2px 7px;border-radius:999px;background:#23232c;color:#dcdce6;
+  padding:2px 7px;border-radius:999px;
+  background:#22222a;color:#cfd0dc;border:1px solid #383844;
 }
-.wfNode.role-human .wfRoleBadge{background:#ffe60022;color:var(--electric)}
-.wfNode.role-ai .wfRoleBadge{background:#19dacf22;color:#19dacf}
-.wfNode.role-tool .wfRoleBadge{background:#8faeff22;color:#a8c1ff}
-.wfNode.role-auto .wfRoleBadge{background:#b69bff22;color:#cbb8ff}
-.wfNode.role-gate .wfRoleBadge{background:#ff725426;color:#ff937b}
+.wfNode.role-human .wfRoleBadge{background:#ffe6001f;color:var(--electric);border-color:#ffe60055}
+.wfNode.role-gate .wfRoleBadge{background:var(--electric);color:#09090a;border-color:var(--electric)}
+.wfNode.role-ai .wfRoleBadge{background:#f2f2f6;color:#09090a;border-color:#f2f2f6}
+.wfNode.role-tool .wfRoleBadge{background:#22222a;color:#d6d6e2;border-color:#444452}
+.wfNode.role-auto .wfRoleBadge{background:#1b1b22;color:#e4e4ee;border-color:#545464}
 
 .wfNode strong{
   font:900 13.5px/1.28 var(--strong);color:#fff;
 }
 .wfNode p{
-  margin:0;font-size:11.8px;line-height:1.45;color:#bcbcc8;
+  margin:0;font-size:11.8px;line-height:1.45;color:#b8b8c4;
 }
 
-/* Parallel Fork & Merge Brackets (matching user's vertical branching flowchart) */
+/* Parallel Fork & Merge Brackets */
 .wfFork{display:flex;flex-direction:column;align-items:stretch}
 .wfForkCols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .wfBracket{
   position:relative;height:14px;width:50%;margin:0 auto;
 }
 .wfBracket.top{
-  border-top:2px solid #6b6b7a;border-left:2px solid #6b6b7a;border-right:2px solid #6b6b7a;
+  border-top:2px solid #666674;border-left:2px solid #666674;border-right:2px solid #666674;
   border-radius:6px 6px 0 0;
 }
 .wfBracket.bottom{
-  border-bottom:2px solid #6b6b7a;border-left:2px solid #6b6b7a;border-right:2px solid #6b6b7a;
+  border-bottom:2px solid #666674;border-left:2px solid #666674;border-right:2px solid #666674;
   border-radius:0 0 6px 6px;
 }
 
-/* Right Column: 4-Part Standardized Spec Matrix + Stage Standards Table */
+/* Right Column: Restrained Spec Matrix + Stage Standards Table */
 .wfSpecGrid{
   display:grid;grid-template-columns:1fr 1fr;gap:8px;
 }
 .wfSpecCard{
-  background:#121217;border:1px solid #30303b;border-top:2.5px solid var(--electric);
+  background:#121217;border:1px solid #30303b;border-top:2px solid #4c4c5a;
   border-radius:8px;padding:9px 11px;display:flex;flex-direction:column;gap:4px;
 }
-.workflowDialog[data-tier="ai"] .wfSpecCard{border-top-color:#19dacf}
+.wfSpecCard:nth-child(3){border-top-color:var(--electric)}
 .wfSpecCard span{
-  font:900 10.5px/1 var(--num);letter-spacing:.04em;color:var(--electric);
+  font:900 10.5px/1 var(--num);letter-spacing:.04em;color:#d6d6e0;
 }
-.workflowDialog[data-tier="ai"] .wfSpecCard span{color:#19dacf}
-.wfSpecCard p{margin:0;font-size:12.2px;line-height:1.52;color:#d6d6e0}
+.wfSpecCard:nth-child(3) span{color:var(--electric)}
+.wfSpecCard p{margin:0;font-size:12.2px;line-height:1.52;color:#c8c8d4}
 
 .wfTableWrap{
   overflow-x:auto;border:1px solid #30303a;border-radius:8px;background:#101014;
 }
 .wfStageTable{width:100%;border-collapse:collapse;font-size:12px;line-height:1.5}
 .wfStageTable th,.wfStageTable td{padding:8px 9px;border-top:1px solid #282832;text-align:left;vertical-align:top}
-.wfStageTable th{background:#18181f;color:#e8e8f0;font-weight:800;border-top:0;white-space:nowrap}
+.wfStageTable th{background:#18181f;color:#f0f0f6;font-weight:800;border-top:0;white-space:nowrap}
 .wfStageTable td:first-child{font-weight:800;color:var(--electric);white-space:nowrap}
-.workflowDialog[data-tier="ai"] .wfStageTable td:first-child{color:#19dacf}
-.wfStageTable td{color:#ccccd8}
+.wfStageTable td{color:#c8c8d4}
 
 @media(min-width:961px) and (max-height:820px){
   .miniFlow{padding:3px 6px;font-size:10.5px;gap:3px}

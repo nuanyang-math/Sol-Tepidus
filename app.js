@@ -2623,6 +2623,9 @@ function renderWorkflowModal(wfId, withSfx = false) {
 
   const bodyScroll = el('wfBody');
   if (bodyScroll) bodyScroll.scrollTop = 0;
+  if (chart) chart.scrollTop = 0;
+  const specScroll = find('.wfSpecScroll');
+  if (specScroll) specScroll.scrollTop = 0;
   if (withSfx) playSfx('switch');
 }
 
